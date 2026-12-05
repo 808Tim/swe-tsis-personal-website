@@ -53,7 +53,7 @@ flowchart TD
 | Page | File | Shows |
 |---|---|---|
 | Home | [`wireframes/home.svg`](wireframes/home.svg) | Desktop: header, cover + profile card, About, Plans, sidebar (Highlights, Explore). Mobile: one column, menu button. |
-| Education | [`wireframes/education.svg`](wireframes/education.svg) | Timeline (KBTU, school), subject cards grouped by semester, credit progress, link to the locked page. |
+| Education | [`wireframes/education.svg`](wireframes/education.svg) | Timeline (KBTU; the school was later omitted at the owner's decision), subject cards grouped by semester, credit progress, link to the locked page. |
 | Academic progress | [`wireframes/progress.svg`](wireframes/progress.svg) | Locked state (password form, live error area) and unlocked state (SVG chart + data table, Lock button), desktop and mobile. |
 
 Projects, Activities and Contact reuse the same layout: header, a single main column of cards

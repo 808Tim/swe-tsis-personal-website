@@ -26,25 +26,49 @@
     "license": "Code under the MIT licence. Texts © the author."
   },
   "profile": {
-    "name": "⟦NAME⟧",
-    "headline": "⟦MAJOR⟧ · KBTU · ⟦YEAR⟧",
-    "intro": "⟦INTRO⟧"
+    "name": "Timur Ivanov",
+    "headline": "Computer Engineering and Software · KBTU · 3rd year",
+    "intro": "I study Computer Engineering and Software at KBTU. I am most interested in machine learning and web development: I have trained a model and deployed it as an API in Docker, and worked in a team on a full-stack web application. In my free time I play basketball."
   },
   "pages": {
-    "home": { "title": "Home", "description": "Personal website of ⟦NAME⟧, student at Kazakh-British Technical University: education, projects, activities and plans." },
-    "education": { "title": "Education", "description": "Education of ⟦NAME⟧: KBTU, major, previous school and completed subjects." },
-    "projects": { "title": "Projects", "description": "Projects of ⟦NAME⟧ with descriptions, technologies and links." },
-    "activities": { "title": "Activities", "description": "Hobbies, achievements and extracurricular activities of ⟦NAME⟧." },
-    "contact": { "title": "Contact", "description": "How to contact ⟦NAME⟧ and the privacy statement of this website." },
-    "progress": { "title": "Academic progress", "description": "Password-protected page with academic progress by semester." },
-    "notFound": { "title": "Page not found", "description": "The requested page does not exist." }
+    "home": {
+      "title": "Home",
+      "description": "Personal website of Timur Ivanov, student at Kazakh-British Technical University: education, projects, activities and plans."
+    },
+    "education": {
+      "title": "Education",
+      "description": "Education of Timur Ivanov: KBTU, major and completed subjects."
+    },
+    "projects": {
+      "title": "Projects",
+      "description": "Projects of Timur Ivanov with descriptions, technologies and links."
+    },
+    "activities": {
+      "title": "Activities",
+      "description": "Hobbies, achievements and extracurricular activities of Timur Ivanov."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "How to contact Timur Ivanov and the privacy statement of this website."
+    },
+    "progress": {
+      "title": "Academic progress",
+      "description": "Password-protected page with academic progress by semester."
+    },
+    "notFound": {
+      "title": "Page not found",
+      "description": "The requested page does not exist."
+    }
   },
   "home": {
     "contactCta": "Contact me",
     "projectsCta": "See projects",
     "aboutTitle": "About",
     "plansTitle": "Future plans",
-    "plans": ["⟦PLAN_1⟧", "⟦PLAN_2⟧", "⟦PLAN_3⟧"],
+    "plans": [
+      "Go deeper into machine learning",
+      "Find an internship in ML/AI engineering"
+    ],
     "highlightsTitle": "Highlights",
     "creditsLabel": "Credits completed",
     "projectsCount": "Projects: {n}",
@@ -57,13 +81,8 @@
     "university": {
       "label": "University",
       "name": "Kazakh-British Technical University (KBTU)",
-      "major": "⟦MAJOR⟧",
-      "years": "⟦UNI_YEARS⟧"
-    },
-    "school": {
-      "label": "High school",
-      "name": "⟦SCHOOL⟧",
-      "years": "⟦SCHOOL_YEARS⟧"
+      "major": "Computer Engineering and Software",
+      "years": "2024–2028"
     },
     "subjectsTitle": "Completed subjects",
     "semester": "Semester {n}",
@@ -77,28 +96,56 @@
     "lockedCta": "Open page"
   },
   "subjects": {
-    "s1": { "name": "⟦SUBJECT_1⟧", "desc": "⟦SUBJECT_1_DESC⟧" },
-    "s2": { "name": "⟦SUBJECT_2⟧", "desc": "⟦SUBJECT_2_DESC⟧" },
-    "s3": { "name": "⟦SUBJECT_3⟧", "desc": "⟦SUBJECT_3_DESC⟧" },
-    "s4": { "name": "⟦SUBJECT_4⟧", "desc": "⟦SUBJECT_4_DESC⟧" }
+    "s1": {
+      "name": "Algorithms and Data Structures",
+      "desc": "Core data structures (arrays, lists, trees, graphs, hash tables), sorting and searching, and analysis of time and memory complexity."
+    },
+    "s2": {
+      "name": "Web Development",
+      "desc": "Building web applications: HTML, CSS, TypeScript and Angular on the frontend, Django REST Framework on the backend, and REST APIs between them."
+    },
+    "s3": {
+      "name": "Operating Systems and System Programming",
+      "desc": "Processes and threads, scheduling, memory management, file systems, synchronisation and low-level system programming."
+    },
+    "s4": {
+      "name": "Introduction to Machine Learning",
+      "desc": "Supervised and unsupervised learning, training and evaluating models, and practical work with Python libraries."
+    }
   },
   "projects": {
     "intro": "Selected projects that show what I can build. Links lead to public repositories.",
     "tech": "Technologies",
     "open": "Open project",
     "items": {
-      "p1": { "title": "⟦PROJECT_1⟧", "desc": "⟦PROJECT_1_DESC⟧" },
-      "p2": { "title": "⟦PROJECT_2⟧", "desc": "⟦PROJECT_2_DESC⟧" }
+      "p1": {
+        "title": "ML system: Iris classifier API",
+        "desc": "Trains and compares three classification models on the Iris dataset, tracks the experiments in MLflow and serves the best model through a FastAPI REST API in a Docker container. A Streamlit page sends data to the API and shows the prediction."
+      },
+      "p2": {
+        "title": "TaskTracker",
+        "desc": "Team project for the KBTU Web Development course: a personal task manager with sign-in, tasks with subtasks and comments, categories, a calendar view, deadline reminders and a progress dashboard. My part: the frontend in Angular."
+      }
     }
   },
   "activities": {
     "intro": "What I do outside of lectures.",
     "hobbiesTitle": "Hobbies",
-    "hobbies": ["⟦HOBBY_1⟧", "⟦HOBBY_2⟧", "⟦HOBBY_3⟧"],
+    "hobbies": [
+      "Basketball",
+      "Sport and an active lifestyle"
+    ],
     "achievementsTitle": "Achievements",
-    "achievements": ["⟦ACHIEVEMENT_1⟧", "⟦ACHIEVEMENT_2⟧"],
+    "achievements": [
+      "Winner of the city school basketball competition (2023)",
+      "First sports category in swimming"
+    ],
     "extraTitle": "Extracurricular activities",
-    "extra": ["⟦EXTRA_1⟧", "⟦EXTRA_2⟧"]
+    "extra": [
+      "Team work on a course project: frontend of the TaskTracker web application",
+      "Self-study beyond the curriculum: MLflow, Docker and model deployment",
+      "Regular basketball and swimming training"
+    ]
   },
   "contact": {
     "intro": "Write to me using the form or the professional links below.",

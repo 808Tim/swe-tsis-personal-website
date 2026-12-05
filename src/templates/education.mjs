@@ -38,11 +38,6 @@ export function education(ctx) {
           <p>${esc(t('education.university.major'))}</p>
           <p class="muted">${esc(t('education.university.years'))}</p>
         </li>
-        <li>
-          <p class="label">${esc(t('education.school.label'))}</p>
-          <h3>${esc(t('education.school.name'))}</h3>
-          <p class="muted">${esc(t('education.school.years'))}</p>
-        </li>
       </ol>
     </section>
 
@@ -57,8 +52,8 @@ export function education(ctx) {
       <h2 id="credits-title">${esc(t('education.progressTitle'))}</h2>
       ${creditProgress(ctx)}
       <p class="muted small">${esc(t('education.noGrades'))}</p>
-      <h3 class="label">${esc(t('education.perSemester'))}</h3>
-      <ul class="semester-bars">${perSemester}</ul>
+      ${profile.semesters.some((sem) => typeof sem.credits === 'number') ? `<h3 class="label">${esc(t('education.perSemester'))}</h3>
+      <ul class="semester-bars">${perSemester}</ul>` : ''}
     </section>
 
     <section class="card reveal" aria-labelledby="locked-title">

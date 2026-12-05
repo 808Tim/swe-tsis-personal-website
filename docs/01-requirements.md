@@ -74,7 +74,7 @@ Academic grades (GPA) are shown only behind a password, protected by encryption.
 | FR-01 | The Home page shows the owner's name, a one-line headline (major, KBTU), a short introduction, future plans and links to all sections. | Must |
 | FR-02 | Every page offers a language switcher (KK / RU / EN) that opens **the same page** in the chosen language. | Must |
 | FR-03 | Opening the site root selects the language from the browser (`kk`, `ru`, `en`), otherwise Kazakh; a language chosen by the visitor is remembered and used next time. | Should |
-| FR-04 | The Education page shows KBTU, the major, the year of study and the previous high school as a timeline. | Must |
+| FR-04 | The Education page shows KBTU, the major and the year of study as a timeline. The previous high school is omitted at the owner's decision (see `docs/02-content-privacy.md`). | Must |
 | FR-05 | The Education page lists completed subjects with a short accurate description and credits, grouped by semester, and shows credit progress **without grades**. | Must |
 | FR-06 | The Projects page shows project cards (title, description, technologies, safe external link). | Must |
 | FR-07 | The Activities page presents hobbies, achievements and extracurricular activities. | Must |
@@ -115,7 +115,7 @@ Academic grades (GPA) are shown only behind a password, protected by encryption.
 - **AC-05** Given I previously chose English, when I open the site root again, then the English Home page opens.
 
 **US-03 — Education.** *As an assessor, I want to see the student's education and completed subjects, so that I can check the required content.*
-- **AC-06** Given I open the Education page, then KBTU, the major, the year of study and the previous high school are shown in timeline order.
+- **AC-06** Given I open the Education page, then KBTU, the major and the year of study are shown in the education timeline.
 - **AC-07** Given I open the Education page, then each completed subject shows a name, a short description and credits, grouped by semester, together with total credit progress, and no grade appears anywhere on public pages.
 
 **US-04 — Projects.** *As a recruiter, I want to open the student's projects, so that I can judge their skills.*

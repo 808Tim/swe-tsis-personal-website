@@ -2,9 +2,9 @@
   "_note": "FAKE development data. The real file private/gpa.json is git-ignored and never published in plain text.",
   "scale": 4,
   "semesters": [
-    { "n": 1, "gpa": 2.87, "credits": 30 },
-    { "n": 2, "gpa": 3.14, "credits": 31 },
-    { "n": 3, "gpa": 3.06, "credits": 29 },
-    { "n": 4, "gpa": 3.43, "credits": 32 }
+    { "n": 1, "gpa": 2.79, "credits": 34 },
+    { "n": 2, "gpa": 2.62, "credits": 26 },
+    { "n": 3, "gpa": 3.66, "credits": 29 },
+    { "n": 4, "gpa": 3.80, "credits": 31 }
   ]
 }

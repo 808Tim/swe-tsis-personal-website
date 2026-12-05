@@ -19,7 +19,7 @@ Translation: every text item exists as the same key in `content/kk.json`, `conte
 | Home | Name, headline, short introduction | Owner | Yes | Yes | Yes | Placeholder |
 | Home | Future study / career plans | Owner | Yes | Yes | Yes | Placeholder |
 | Education | KBTU, major, year of study | Owner | Yes | Yes | Yes | Placeholder |
-| Education | Previous high school (name, city) | Owner | Yes | Yes | Yes | Placeholder |
+| Education | Previous high school (name, city) | Owner | n/a | n/a | n/a | Omitted (owner's decision) |
 | Education | Completed subjects: name, description, credits, semester | Owner (descriptions checked against KBTU course content) | Yes | Yes | Yes | Placeholder |
 | Education | Credit progress (completed / total credits) | Owner | — | — | — | Placeholder (numbers, language-neutral) |
 | Projects | Project titles, descriptions, technologies, links | Owner (own repositories) | Yes | Yes | Yes | Placeholder |
@@ -54,7 +54,7 @@ Translation: every text item exists as the same key in `content/kk.json`, `conte
 |---|---|---|---|
 | Full name | Public | Home, titles | Needed to identify the site's owner |
 | University (KBTU), major, year of study | Public | Education | Required content |
-| Previous high school (name, city) | Public | Education | Required content; no address |
+| Previous high school (name, city) | Omitted | none | The owner decided not to publish it; the assignment lists it as suggested content, so this is a known gap |
 | Completed subjects and credits | Public | Education | Required content; no grades |
 | Interests, hobbies | Public | Activities | Required content |
 | Achievements, extracurricular activities | Public | Activities | Required content; only verifiable items |
