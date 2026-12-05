@@ -20,6 +20,7 @@
   var tbody = vault.querySelector('.data-table tbody');
 
   form.hidden = false;
+  form.noValidate = true; // show the translated message instead of the browser bubble
 
   function setStatus(message, isError) {
     status.textContent = message || '';
@@ -82,7 +83,10 @@
     var scale = data.scale || 4;
     var list = data.semesters;
     var plotW = W - left - right, plotH = H - top - bottom;
-    var x = function (i) { return list.length === 1 ? left + plotW / 2 : left + (plotW * i) / (list.length - 1); };
+    var inset = 32; // keeps the first/last point and its value label away from the axis labels
+    var x = function (i) {
+      return list.length === 1 ? left + plotW / 2 : left + inset + ((plotW - 2 * inset) * i) / (list.length - 1);
+    };
     var y = function (v) { return top + plotH - (plotH * v) / scale; };
 
     for (var g = 0; g <= scale; g++) {

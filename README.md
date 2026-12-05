@@ -16,7 +16,8 @@ AI workflow and review, launch and reflection.
 ## Requirements
 
 - Node.js 20 or newer (developed with Node 24). No packages are needed to build.
-- For browser tests only: `npm install` (Playwright + axe-core, dev dependencies) and Google Chrome.
+- For browser tests only: `npm install` (Playwright + axe-core, dev dependencies), Google Chrome, and
+  `npx playwright install firefox webkit` for the cross-browser projects.
 
 ## Commands
 
@@ -26,7 +27,9 @@ AI workflow and review, launch and reflection.
 | `npm run check -- --allow-placeholders` | Development checks (placeholders and example GPA data allowed) |
 | `npm run check` | Release checks — fails while any `⟦…⟧` placeholder or example GPA data remains |
 | `npm run serve` | Serves `dist/` at http://localhost:8080 with the production security headers |
-| `npm test` | Browser test suite (added in iteration 2) |
+| `npm test` | Builds, serves on port 8181 and runs the Playwright + axe suite in Chrome, Firefox and WebKit (see `docs/04-testing.md`) |
+| `npm run screenshots` | Regenerates the screenshots in `evidence/screenshots/local/` |
+| `BASE_URL=https://… npx playwright test --project=chrome` | Runs the suite against the live site |
 
 ## Private data
 

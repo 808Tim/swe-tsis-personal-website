@@ -12,7 +12,8 @@
     "build": "node tools/build.mjs",
     "check": "node tools/check.mjs",
     "serve": "node tools/serve.mjs",
-    "test": "echo \"Automated browser tests are added in iteration 2\" && exit 0"
+    "test": "playwright test",
+    "screenshots": "playwright test --project=screens"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
