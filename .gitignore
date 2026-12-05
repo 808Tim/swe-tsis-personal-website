@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+private/gpa.json
+test-results/
+playwright-report/
+PLAN.md
