@@ -1,0 +1,133 @@
+/* Page layouts. */
+.page { padding-top: var(--space-5); padding-bottom: var(--space-6); }
+
+.page-title { margin-bottom: var(--space-4); }
+.lead { font-size: 1.0625rem; color: var(--muted); max-width: 70ch; margin-bottom: var(--space-5); }
+
+.layout-grid { display: grid; gap: 0 var(--space-4); }
+.three-col { display: grid; gap: 0 var(--space-4); }
+.card-grid { display: grid; gap: var(--space-4); list-style: none; }
+.card-grid > .card { margin-bottom: 0; display: flex; flex-direction: column; }
+.card-grid .btn { align-self: flex-start; margin-top: auto; }
+
+@media (min-width: 600px) {
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 960px) {
+  .layout-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .three-col { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---------- Home: profile card ---------- */
+.profile-card { padding: 0; overflow: hidden; }
+
+.profile-cover {
+  height: 120px;
+  background: linear-gradient(120deg, var(--cover-from), var(--cover-to));
+}
+
+.profile-body { padding: 0 var(--space-5) var(--space-5); }
+.profile-body .monogram--large { margin-top: -56px; margin-bottom: var(--space-3); }
+.profile-body h1 { margin-bottom: var(--space-1); }
+.headline { color: var(--muted); font-size: 1.0625rem; }
+
+@media (max-width: 599px) {
+  .profile-cover { height: 88px; }
+  .profile-body .monogram--large { width: 88px; height: 88px; margin-top: -44px; font-size: 1.6rem; }
+}
+
+/* ---------- Education ---------- */
+.timeline { list-style: none; position: relative; padding-left: var(--space-6); }
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  background: var(--border);
+  border-radius: 2px;
+}
+.timeline li { position: relative; padding-bottom: var(--space-5); }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--space-6) + 3px);
+  top: 4px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 3px solid var(--accent);
+}
+.timeline p { margin-bottom: var(--space-1); }
+
+.semester + .semester { margin-top: var(--space-5); }
+.subject-grid { display: grid; gap: var(--space-3); list-style: none; }
+@media (min-width: 600px) {
+  .subject-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.subject-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  padding: var(--space-4);
+}
+.subject-card h4 { margin-bottom: var(--space-1); }
+.subject-card .muted { font-size: 0.8125rem; margin-bottom: var(--space-2); }
+.subject-card .credits { margin: 0; font-size: 0.875rem; font-weight: 600; color: var(--accent); }
+
+.semester-bars { list-style: none; }
+.semester-bars li { margin-bottom: var(--space-3); font-size: 0.875rem; }
+.semester-bars span { display: block; margin-bottom: var(--space-1); }
+
+/* ---------- Contact ---------- */
+#privacy:focus { outline: none; }
+
+/* ---------- Academic progress ---------- */
+.vault-intro { display: flex; align-items: center; gap: var(--space-2); }
+.notice { padding: var(--space-3); border-left: 4px solid var(--danger); background: var(--bg); }
+.vault-form label { display: block; margin-bottom: var(--space-1); font-weight: 600; }
+.password-row { display: flex; gap: var(--space-2); margin-bottom: var(--space-4); max-width: 480px; }
+.password-row input { flex: 1 1 auto; min-width: 0; }
+
+.vault-result-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.vault-result-head h2 { margin: 0; }
+
+.chart-figure { margin: 0 0 var(--space-5); }
+.chart { width: 100%; height: auto; display: block; }
+.chart-grid { stroke: var(--border); stroke-width: 1; }
+.chart-line { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.chart-point { fill: var(--surface); stroke: var(--accent); stroke-width: 3; }
+.chart-axis { fill: var(--muted); font-size: 13px; font-family: var(--font); }
+.chart-value { fill: var(--text); font-size: 13px; font-weight: 600; font-family: var(--font); }
+
+.table-wrap { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table caption { text-align: left; font-weight: 600; margin-bottom: var(--space-2); }
+.data-table th,
+.data-table td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border); text-align: left; }
+.data-table thead th { color: var(--muted); font-size: 0.875rem; }
+
+/* ---------- Root chooser and 404 ---------- */
+.standalone {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-6);
+}
+.chooser { max-width: 560px; width: 100%; text-align: center; }
+.chooser .monogram--large { margin-bottom: var(--space-4); border-color: var(--accent-soft); }
+.chooser-list { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); list-style: none; margin-top: var(--space-4); }
+.error-code { font-size: 4rem; font-weight: 800; color: var(--accent); margin: 0; line-height: 1; }
+.nf-block + .nf-block { border-top: 1px solid var(--border); padding-top: var(--space-4); margin-top: var(--space-4); }

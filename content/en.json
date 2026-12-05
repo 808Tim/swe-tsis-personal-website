@@ -1,0 +1,159 @@
+{
+  "meta": {
+    "locale": "en_US",
+    "langName": "English",
+    "langShort": "EN",
+    "siteTagline": "student at KBTU"
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "navLabel": "Main navigation",
+    "langLabel": "Language",
+    "menu": "Menu",
+    "themeToggle": "Switch colour theme",
+    "newTab": "(opens in a new tab)"
+  },
+  "nav": {
+    "home": "Home",
+    "education": "Education",
+    "projects": "Projects",
+    "activities": "Activities",
+    "contact": "Contact",
+    "progress": "Academic progress"
+  },
+  "footer": {
+    "privacy": "Privacy",
+    "license": "Code under the MIT licence. Texts © the author."
+  },
+  "profile": {
+    "name": "⟦NAME⟧",
+    "headline": "⟦MAJOR⟧ · KBTU · ⟦YEAR⟧",
+    "intro": "⟦INTRO⟧"
+  },
+  "pages": {
+    "home": { "title": "Home", "description": "Personal website of ⟦NAME⟧, student at Kazakh-British Technical University: education, projects, activities and plans." },
+    "education": { "title": "Education", "description": "Education of ⟦NAME⟧: KBTU, major, previous school and completed subjects." },
+    "projects": { "title": "Projects", "description": "Projects of ⟦NAME⟧ with descriptions, technologies and links." },
+    "activities": { "title": "Activities", "description": "Hobbies, achievements and extracurricular activities of ⟦NAME⟧." },
+    "contact": { "title": "Contact", "description": "How to contact ⟦NAME⟧ and the privacy statement of this website." },
+    "progress": { "title": "Academic progress", "description": "Password-protected page with academic progress by semester." },
+    "notFound": { "title": "Page not found", "description": "The requested page does not exist." }
+  },
+  "home": {
+    "contactCta": "Contact me",
+    "projectsCta": "See projects",
+    "aboutTitle": "About",
+    "plansTitle": "Future plans",
+    "plans": ["⟦PLAN_1⟧", "⟦PLAN_2⟧", "⟦PLAN_3⟧"],
+    "highlightsTitle": "Highlights",
+    "creditsLabel": "Credits completed",
+    "projectsCount": "Projects: {n}",
+    "activitiesCount": "Activities: {n}",
+    "languages": "Languages: Kazakh · Russian · English",
+    "exploreTitle": "Explore"
+  },
+  "education": {
+    "timelineTitle": "Education path",
+    "university": {
+      "label": "University",
+      "name": "Kazakh-British Technical University (KBTU)",
+      "major": "⟦MAJOR⟧",
+      "years": "⟦UNI_YEARS⟧"
+    },
+    "school": {
+      "label": "High school",
+      "name": "⟦SCHOOL⟧",
+      "years": "⟦SCHOOL_YEARS⟧"
+    },
+    "subjectsTitle": "Completed subjects",
+    "semester": "Semester {n}",
+    "credits": "Credits: {n}",
+    "progressTitle": "Credit progress",
+    "progressText": "{done} of {total} credits",
+    "noGrades": "Grades are not published on this website.",
+    "perSemester": "Credits per semester",
+    "lockedTitle": "Academic progress",
+    "lockedText": "GPA is private and available with a password only.",
+    "lockedCta": "Open page"
+  },
+  "subjects": {
+    "s1": { "name": "⟦SUBJECT_1⟧", "desc": "⟦SUBJECT_1_DESC⟧" },
+    "s2": { "name": "⟦SUBJECT_2⟧", "desc": "⟦SUBJECT_2_DESC⟧" },
+    "s3": { "name": "⟦SUBJECT_3⟧", "desc": "⟦SUBJECT_3_DESC⟧" },
+    "s4": { "name": "⟦SUBJECT_4⟧", "desc": "⟦SUBJECT_4_DESC⟧" }
+  },
+  "projects": {
+    "intro": "Selected projects that show what I can build. Links lead to public repositories.",
+    "tech": "Technologies",
+    "open": "Open project",
+    "items": {
+      "p1": { "title": "⟦PROJECT_1⟧", "desc": "⟦PROJECT_1_DESC⟧" },
+      "p2": { "title": "⟦PROJECT_2⟧", "desc": "⟦PROJECT_2_DESC⟧" }
+    }
+  },
+  "activities": {
+    "intro": "What I do outside of lectures.",
+    "hobbiesTitle": "Hobbies",
+    "hobbies": ["⟦HOBBY_1⟧", "⟦HOBBY_2⟧", "⟦HOBBY_3⟧"],
+    "achievementsTitle": "Achievements",
+    "achievements": ["⟦ACHIEVEMENT_1⟧", "⟦ACHIEVEMENT_2⟧"],
+    "extraTitle": "Extracurricular activities",
+    "extra": ["⟦EXTRA_1⟧", "⟦EXTRA_2⟧"]
+  },
+  "contact": {
+    "intro": "Write to me using the form or the professional links below.",
+    "formTitle": "Write a message",
+    "name": "Your name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send",
+    "hint": "The button opens your email app with a prepared message. No data is stored or sent by this website.",
+    "summary": "The form has errors. Please fix the marked fields.",
+    "success": "Opening your email app…",
+    "errors": {
+      "nameRequired": "Please enter your name.",
+      "nameLength": "Name must be 2–60 characters long.",
+      "emailRequired": "Please enter your email.",
+      "emailInvalid": "Enter a valid email address, for example name@example.com.",
+      "messageRequired": "Please write a message.",
+      "messageLength": "Message must be 10–2000 characters long."
+    },
+    "mailSubject": "Message from your website",
+    "mailName": "Name",
+    "mailEmail": "Email",
+    "linksTitle": "Professional links",
+    "emailLabel": "Email"
+  },
+  "privacy": {
+    "title": "Privacy statement",
+    "text": "This website is a personal portfolio. It does not use cookies, analytics or trackers and does not collect personal data. The contact form sends nothing by itself: it only opens your own email app with a prepared message, and you decide whether to send it. Your language and theme choice are stored only in your browser. The hosting provider (InfinityFree) may keep standard server logs. Academic grades are not public: the Academic progress page is encrypted and readable only with a password given by the owner."
+  },
+  "progress": {
+    "lockedText": "Grades are private. Enter the password to view them.",
+    "password": "Password",
+    "show": "Show",
+    "hide": "Hide",
+    "unlock": "Unlock",
+    "lock": "Lock",
+    "working": "Decrypting…",
+    "unlocked": "Data unlocked.",
+    "locked": "Data locked.",
+    "emptyPassword": "Please enter the password.",
+    "error": "Wrong password or damaged data.",
+    "loadError": "Could not load the data. Please try again later.",
+    "noJs": "This page needs JavaScript to decrypt the data.",
+    "chartTitle": "GPA by semester",
+    "tableCaption": "GPA by semester (table)",
+    "semester": "Semester",
+    "gpa": "GPA",
+    "credits": "Credits",
+    "semesterShort": "S{n}"
+  },
+  "notFound": {
+    "text": "The page you are looking for does not exist or has been moved.",
+    "home": "Go to the home page"
+  },
+  "root": {
+    "choose": "Choose a language"
+  }
+}

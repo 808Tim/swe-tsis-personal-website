@@ -1,0 +1,28 @@
+{
+  "siteUrl": "https://⟦SUBDOMAIN⟧",
+  "initials": "⟦IN⟧",
+  "email": "⟦EMAIL⟧",
+  "links": [
+    { "id": "github", "label": "GitHub", "url": "https://github.com/⟦GITHUB_USER⟧" },
+    { "id": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/⟦LINKEDIN_USER⟧" },
+    { "id": "telegram", "label": "Telegram", "url": "https://t.me/⟦TELEGRAM_USER⟧" }
+  ],
+  "credits": {
+    "completed": null,
+    "total": 240
+  },
+  "semesters": [
+    { "n": 1, "credits": null, "subjects": ["s1", "s2"] },
+    { "n": 2, "credits": null, "subjects": ["s3", "s4"] }
+  ],
+  "subjects": {
+    "s1": { "code": "⟦CODE_1⟧", "credits": null },
+    "s2": { "code": "⟦CODE_2⟧", "credits": null },
+    "s3": { "code": "⟦CODE_3⟧", "credits": null },
+    "s4": { "code": "⟦CODE_4⟧", "credits": null }
+  },
+  "projects": [
+    { "id": "p1", "url": "https://github.com/⟦GITHUB_USER⟧/⟦PROJECT_1_REPO⟧", "tags": ["⟦TECH_1⟧", "⟦TECH_2⟧"] },
+    { "id": "p2", "url": "https://github.com/⟦GITHUB_USER⟧/⟦PROJECT_2_REPO⟧", "tags": ["⟦TECH_1⟧"] }
+  ]
+}
