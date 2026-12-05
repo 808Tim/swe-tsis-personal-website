@@ -23,6 +23,8 @@ const HEADERS = {
   'Content-Security-Policy': "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'",
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'X-Frame-Options': 'DENY',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
   'Cache-Control': 'no-store',
 };
 
@@ -30,11 +32,12 @@ async function resolveFile(urlPath) {
   let decoded;
   try { decoded = decodeURIComponent(urlPath.split('?')[0]); } catch { return null; }
   const file = path.normalize(path.join(DIST, decoded));
-  if (!file.startsWith(DIST)) return null; // block path traversal
+  if (file !== DIST && !file.startsWith(DIST + path.sep)) return null; // block path traversal
   try {
     const info = await stat(file);
     if (info.isDirectory()) {
-      if (!decoded.endsWith('/')) return { redirect: `${decoded}/` };
+      // Re-encode and keep a single leading slash, so "/%2Fen" cannot become "//en/" (another host).
+      if (!decoded.endsWith('/')) return { redirect: `/${encodeURI(decoded.replace(/^\/+/, ''))}/` };
       return { file: path.join(file, 'index.html') };
     }
     return { file };

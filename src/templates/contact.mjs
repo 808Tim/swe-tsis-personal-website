@@ -33,7 +33,9 @@ export function contact(ctx) {
         data-err-message-required="${e('messageRequired')}"
         data-err-message-length="${e('messageLength')}"
         data-msg-summary="${esc(t('contact.summary'))}"
-        data-msg-success="${esc(t('contact.success'))}">
+        data-msg-success="${esc(t('contact.success'))}"
+        data-msg-fallback="${esc(t('contact.fallback'))}"
+        data-msg-fallback-link="${esc(t('contact.fallbackLink'))}">
       ${field(ctx, { id: 'cf-name', name: 'name', type: 'text', label: t('contact.name'), autocomplete: 'name', rules: 'required minlength="2" maxlength="60"' })}
       ${field(ctx, { id: 'cf-email', name: 'email', type: 'email', label: t('contact.email'), autocomplete: 'email', rules: 'required maxlength="254"' })}
       ${field(ctx, { id: 'cf-message', name: 'message', label: t('contact.message'), rules: 'required minlength="10" maxlength="2000"', textarea: true })}

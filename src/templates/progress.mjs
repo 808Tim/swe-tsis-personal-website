@@ -15,6 +15,7 @@ export function progress(ctx) {
   data-msg-empty="${p('emptyPassword')}"
   data-msg-error="${p('error')}"
   data-msg-load="${p('loadError')}"
+  data-msg-unsupported="${p('unsupported')}"
   data-label-show="${p('show')}"
   data-label-hide="${p('hide')}"
   data-label-semester="${p('semester')}"
@@ -34,7 +35,7 @@ export function progress(ctx) {
       <button class="btn btn--primary" type="submit">${p('unlock')}</button>
     </form>
   </div>
-  <p class="vault-status" role="status" aria-live="polite"></p>
+  <p class="vault-status" id="vault-status" role="status" aria-live="polite"></p>
   <div class="vault-result" hidden>
     <div class="vault-result-head">
       <h2 id="chart-title">${p('chartTitle')}</h2>

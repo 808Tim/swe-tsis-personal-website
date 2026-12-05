@@ -20,7 +20,7 @@ test.describe('TC-01 navigation (AC-01, AC-02, FR-14)', () => {
     for (const size of [{ width: 1440, height: 900 }, { width: 375, height: 812 }]) {
       await page.setViewportSize(size);
       await page.goto(url('home', 'en'));
-      for (const sel of ['h1', '.headline', '.site-header']) await expect(page.locator(sel)).toBeInViewport();
+      for (const sel of ['h1', '.headline', '#about-title + p', '.site-header']) await expect(page.locator(sel)).toBeInViewport();
     }
   });
 

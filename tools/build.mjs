@@ -3,6 +3,7 @@
 import { readFile, writeFile, mkdir, rm, cp, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 import { layout } from '../src/templates/layout.mjs';
 import { home } from '../src/templates/home.mjs';
@@ -52,9 +53,23 @@ function makeT(strings, lang) {
   };
 }
 
+// One version for all CSS/JS, from their content: a redeploy changes the asset URLs,
+// so browsers never mix new HTML with week-old cached scripts.
+let assetVersion = '';
+async function computeAssetVersion() {
+  const hash = createHash('sha256');
+  for (const dir of ['styles', 'scripts']) {
+    for (const f of (await readdir(path.join(SRC, dir))).sort()) hash.update(await readFile(path.join(SRC, dir, f)));
+  }
+  return hash.digest('hex').slice(0, 8);
+}
+
 async function write(relPath, content) {
   const file = path.join(DIST, relPath);
   await mkdir(path.dirname(file), { recursive: true });
+  if (relPath.endsWith('.html')) {
+    content = content.replace(/(\/assets\/(?:css|js)\/[\w.-]+\.(?:css|js))"/g, `$1?v=${assetVersion}"`);
+  }
   await writeFile(file, content, 'utf8');
 }
 
@@ -80,6 +95,7 @@ async function build() {
   const tFor = (lang, key, vars) => makeT(strings[lang], lang)(key, vars);
 
   await rm(DIST, { recursive: true, force: true });
+  assetVersion = await computeAssetVersion();
 
   let pages = 0;
   for (const lang of LANGS) {

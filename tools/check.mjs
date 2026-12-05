@@ -4,6 +4,7 @@
 import { readFile, readdir, access } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { decryptProgress, DEV_PASSWORD } from './encrypt.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -83,7 +84,8 @@ async function checkDist() {
     for (const [, attr] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
       if (/^(https?:|mailto:|data:)/.test(attr)) continue;
       linkCount++;
-      const [target, fragment] = attr.split('#');
+      const [withQuery, fragment] = attr.split('#');
+      const target = withQuery.split('?')[0];
       let targetFile = file;
       if (target) {
         const resolved = target.startsWith('/') ? path.join(DIST, target) : path.join(path.dirname(file), target);
@@ -134,6 +136,11 @@ async function checkDist() {
     const valid = blob.v === 1 && blob.iterations >= 600000 && blob.salt && blob.iv && blob.ciphertext;
     if (!valid) fail('progress.enc.json has an invalid format');
     else passed.push(`progress.enc.json valid (PBKDF2 ${blob.iterations} iterations)`);
+    if (blob.source === 'real' && valid) {
+      const opensWithDev = await decryptProgress(blob, DEV_PASSWORD).then(() => true, () => false);
+      if (opensWithDev) fail('real GPA data is encrypted with the public development password');
+      else passed.push('real GPA data does not open with the development password');
+    }
     if (blob.source !== 'real') {
       const msg = 'progress.enc.json was built from FAKE example data (create private/gpa.json for a release)';
       if (allowPlaceholders) passed.push(`(allowed) ${msg}`);

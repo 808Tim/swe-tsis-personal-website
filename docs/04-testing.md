@@ -2,7 +2,8 @@
 
 This document covers Task 6. Every acceptance criterion in `docs/01-requirements.md` is linked to at
 least one test case, and every test case is linked to a recorded result. Automated tests live in
-`tests/`. The latest full run is saved in `evidence/test-logs/iteration-2-run.txt`.
+`tests/`. The run before the agentic review is saved in `evidence/test-logs/iteration-2-run.txt`, and the run
+after the review fixes in `evidence/test-logs/iteration-2-review-run.txt`.
 
 ## 1. Test approach
 
@@ -31,8 +32,8 @@ npm run check                             # release checks (no placeholders, rea
 
 ## 2. Test cases and results
 
-Result of the latest run (iteration 2, 5 December 2026): **129 passed, 0 failed** (Chrome 78,
-Firefox 22, WebKit 22, screenshot generation 7). Static checks: passed in development mode.
+Result of the latest run (iteration 2 after the agentic review, 5 December 2026): **131 passed,
+0 failed** (Chrome 80, Firefox 22, WebKit 22, screenshot generation 7). Static checks: passed in development mode.
 
 | TC | Description | Type | Spec / tool | Browsers | Result |
 |---|---|---|---|---|---|
@@ -44,7 +45,7 @@ Firefox 22, WebKit 22, screenshot generation 7). Static checks: passed in develo
 | TC-06 | Every internal link and asset returns 200 | Auto | `navigation.spec.mjs` | C | Pass |
 | TC-07 | Empty form, invalid e-mail and short message give field errors in the page language; focus moves to the first invalid field; error clears after correction | Auto | `form.spec.mjs` | C, F, W | Pass |
 | TC-08 | Valid form builds a `mailto:` link with recipient, translated subject and message | Auto | `form.spec.mjs` | C | Pass |
-| TC-09 | axe-core: no serious or critical violations on every page, 3 languages x 2 themes, plus unlocked page, form errors, root and 404 | Auto | `a11y.spec.mjs` | C | Pass |
+| TC-09 | axe-core: no serious or critical violations on every page, 3 languages x 2 themes, plus unlocked page, form errors, root language chooser and 404 | Auto | `a11y.spec.mjs` | C | Pass |
 | TC-10 | First Tab stop is the skip link and Enter moves to main content; every control reachable by Tab with a visible outline of at least 2 px | Auto | `a11y.spec.mjs` | C, F, W (see note 1) | Pass |
 | TC-11 | Without the password no GPA value is in the page, scripts or network responses | Auto | `progress.spec.mjs` | C | Pass |
 | TC-12 | Wrong password gives a generic error in the page language; empty password asks for input | Auto | `progress.spec.mjs` | C, F, W | Pass |
@@ -58,7 +59,7 @@ Firefox 22, WebKit 22, screenshot generation 7). Static checks: passed in develo
 | TC-20 | Education timeline and subjects per semester with descriptions and credits; project cards with technologies and safe external links; three labelled activity sections | Auto | `content.spec.mjs` | C | Pass |
 | TC-21 | No GPA value appears on any public page | Auto | `content.spec.mjs` | C | Pass |
 | TC-22 | No Content-Security-Policy violations or script errors on any page | Auto | `a11y.spec.mjs` | C | Pass |
-| TC-23 | Public pages and navigation work with JavaScript disabled; missing encrypted file shows a load error | Auto | `responsive.spec.mjs`, `progress.spec.mjs` | C | Pass |
+| TC-23 | Public pages and navigation work with JavaScript disabled; missing encrypted file shows a load error; without WebCrypto (plain HTTP) the progress page explains why | Auto | `responsive.spec.mjs`, `progress.spec.mjs` | C | Pass |
 
 C = Chrome, F = Firefox, W = WebKit.
 
@@ -103,6 +104,7 @@ theme toggle, language links, navigation links, buttons and footer links are at 
 | DEF-04 | Writing TC-08 | After a valid submit there was no visible way to open the message if the mail app did not start | Status message now includes a "write by e-mail" link with the same `mailto:` URL | TC-08 |
 | DEF-05 | TC-12 (first run) | Empty password showed the browser's untranslated bubble because of `required`; the translated message was never shown | Script sets `noValidate` on the vault form, as the contact form already did | TC-12 |
 | DEF-06 | TC-16 and TC-10 (first run) | Test defects, not site defects: an ambiguous `[lang] h1` locator matched the whole document; WebKit Tab behaviour | Locator scoped to `.nf-block`; WebKit branch described in note 1 | TC-16, TC-10 |
+| DEF-07 to DEF-18 | Agentic review | Twelve findings R-1 to R-12, for example: real data accepted with the public development password, tests able to copy real GPA into screenshots, touch targets narrower than 44 px, language links without their visible text in the accessible name, silent failure on plain HTTP | See `docs/05-ai-review.md` for each decision and change | Run after review: 131 passed |
 
 ## 5. Manual test with another person (TC-19)
 
@@ -163,11 +165,11 @@ The automated suite also runs against the live site:
 | Input validation | Malformed or abusive form input | Required fields, e-mail format and length limits checked in the browser; the form only opens the visitor's own mail app, so nothing is stored or sent by the site | TC-07, TC-08 |
 | Private data | GPA visible to everyone | GPA is not in any public page; the progress data is encrypted with AES-256-GCM, key derived with PBKDF2-SHA256 at 600 000 iterations, random salt and IV per build; only the ciphertext is deployed | TC-11, TC-14, TC-15, TC-21 |
 | Wrong password | Information leak through error messages | One generic error for every failure (wrong password, tampered data, invalid structure) | TC-12, TC-15 |
-| Secrets in the repository | Password or raw data committed | `.env` and `private/gpa.json` are git-ignored; `check.mjs` fails if they are present in `dist/`; the password is at least 16 characters and is never submitted with the assignment | TC-14 |
+| Secrets in the repository | Password or raw data committed | `.env` and `private/gpa.json` are git-ignored; `check.mjs` fails if they are present in `dist/`; the password is at least 16 characters, may not be the public development password (build and `check.mjs` both refuse it) and is never submitted with the assignment; tests always build from the fake example data, so screenshots and logs cannot contain real values | TC-14, `check.mjs` |
 | Brute force on the ciphertext | Offline password guessing | Slow key derivation (600 000 iterations) and a long random password; the data is low-impact (grades only, no identifiers) | Design decision DD-04 |
 | Hosting account | Site defaced through the account | Strong unique password and two-factor authentication where offered; credentials are never written in the repository or the report | Owner checklist |
 | Third parties | Tracking or supply-chain risk | No analytics, cookies, CDNs, external fonts or runtime packages; development tools only in `devDependencies` | `package.json`, CSP |
-| Graceful failure | Broken page when JS or data is missing | Public pages work without JavaScript; missing or invalid encrypted file shows a translated error | TC-23 |
+| Graceful failure | Broken page when JS, WebCrypto or data is missing | Public pages work without JavaScript; missing or invalid encrypted file, or a browser without WebCrypto, shows a translated message | TC-23 |
 | Directory and file exposure | Listing or reading files on the host | `Options -Indexes`; only `dist/` is uploaded | TC-18 |
 | Backup and recovery | Loss of the site or source | Source in the GitHub repository and on the owner's computer; the site can be rebuilt with `npm run build` and uploaded again; the private GPA file and password are kept offline by the owner | `docs/03-design.md` storage table |
 

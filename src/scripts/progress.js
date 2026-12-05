@@ -4,7 +4,14 @@
 // when the page is left. Data is rendered with DOM APIs only (no innerHTML).
 (function () {
   var vault = document.querySelector('.vault');
-  if (!vault || !window.crypto || !window.crypto.subtle) return;
+  if (!vault) return;
+  if (!window.crypto || !window.crypto.subtle) {
+    // WebCrypto exists only on HTTPS (secure contexts): explain instead of showing nothing.
+    var note = vault.querySelector('.vault-status');
+    note.textContent = vault.dataset.msgUnsupported;
+    note.classList.add('is-error');
+    return;
+  }
 
   var d = vault.dataset;
   var SVG_NS = 'http://www.w3.org/2000/svg';
@@ -25,6 +32,14 @@
   function setStatus(message, isError) {
     status.textContent = message || '';
     status.classList.toggle('is-error', Boolean(isError));
+    // Link an error to the password field, as the contact form does.
+    if (isError) {
+      input.setAttribute('aria-invalid', 'true');
+      input.setAttribute('aria-describedby', status.id);
+    } else {
+      input.removeAttribute('aria-invalid');
+      input.removeAttribute('aria-describedby');
+    }
   }
 
   function fromBase64(text) {
@@ -56,7 +71,8 @@
 
   function isValidBlob(b) {
     return b && b.v === 1 && typeof b.salt === 'string' && typeof b.iv === 'string' &&
-      typeof b.ciphertext === 'string' && Number.isInteger(b.iterations) && b.iterations >= 100000;
+      typeof b.ciphertext === 'string' && Number.isInteger(b.iterations) &&
+      b.iterations >= 600000 && b.iterations <= 5000000; // same floor as the build; a cap stops a frozen tab
   }
 
   function isValidData(data) {

@@ -6,13 +6,13 @@ import path from 'node:path';
 import { webcrypto as crypto } from 'node:crypto';
 
 export const ITERATIONS = 600_000;
-const DEV_PASSWORD = 'demo-password-2026';
+export const DEV_PASSWORD = 'demo-password-2026';
 
 const exists = (p) => access(p).then(() => true, () => false);
 const toBase64 = (bytes) => Buffer.from(bytes).toString('base64');
 
 // Reads KEY=VALUE pairs from .env without any dependency.
-async function readDotEnv(root) {
+export async function readDotEnv(root) {
   const file = path.join(root, '.env');
   if (!(await exists(file))) return {};
   const vars = {};
@@ -46,20 +46,44 @@ export async function encryptProgress(data, password) {
   };
 }
 
+// Decrypts a blob made by encryptProgress (used by check.mjs to reject the dev password).
+export async function decryptProgress(blob, password) {
+  const enc = new TextEncoder();
+  const bytes = (b64) => new Uint8Array(Buffer.from(b64, 'base64'));
+  const material = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey(
+    { name: 'PBKDF2', hash: 'SHA-256', salt: bytes(blob.salt), iterations: blob.iterations },
+    material,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['decrypt'],
+  );
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(blob.iv) }, key, bytes(blob.ciphertext));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+
 // Chooses the data source and password, validates them and returns the blob.
+// GPA_FORCE_EXAMPLE=1 (set by the test runner) always uses the fake data and the dev password,
+// so real values never reach screenshots or test logs.
 export async function buildEncryptedProgress(root) {
   const realFile = path.join(root, 'private', 'gpa.json');
   const exampleFile = path.join(root, 'private', 'gpa.example.json');
   const env = { ...(await readDotEnv(root)), ...process.env };
-  const isReal = await exists(realFile);
-  let password = env.GPA_PASSWORD || '';
+  const forceExample = env.GPA_FORCE_EXAMPLE === '1';
+  const isReal = !forceExample && (await exists(realFile));
+  let password = forceExample ? DEV_PASSWORD : env.GPA_PASSWORD || '';
 
   if (isReal) {
     if (password.length < 16) {
       throw new Error('private/gpa.json found, but GPA_PASSWORD is missing or shorter than 16 characters (set it in .env).');
     }
+    if (password === DEV_PASSWORD) {
+      throw new Error('GPA_PASSWORD is the public development password; choose a private one for real data.');
+    }
   } else {
-    console.warn('WARNING: private/gpa.json not found — encrypting FAKE data from private/gpa.example.json.');
+    console.warn(forceExample
+      ? 'NOTE: GPA_FORCE_EXAMPLE=1 — encrypting FAKE data from private/gpa.example.json (test build).'
+      : 'WARNING: private/gpa.json not found — encrypting FAKE data from private/gpa.example.json.');
     if (!password) {
       password = DEV_PASSWORD;
       console.warn(`WARNING: GPA_PASSWORD not set — using development password "${DEV_PASSWORD}". Never use it for a release.`);

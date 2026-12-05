@@ -1,10 +1,10 @@
 // TC-11 … TC-15 encrypted Academic progress page (FR-11, AC-13 … AC-15, NFR-05).
 import { test, expect } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
-import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { LANGS, url, strings, gpaValues, PASSWORD, ROOT } from './helpers.mjs';
-import { encryptProgress } from '../tools/encrypt.mjs';
+import { encryptProgress, readDotEnv } from '../tools/encrypt.mjs';
 
 const valueRegex = (v) => new RegExp(`(?<![\\d.])${v.replace('.', '\\.')}(?!\\d)`);
 
@@ -41,6 +41,7 @@ test.describe('TC-12 wrong password (AC-14)', () => {
 });
 
 test('TC-13 correct password shows chart and table; Lock and reload hide them (AC-15) @cross', async ({ page }) => {
+  test.skip(Boolean(process.env.BASE_URL), 'the live site holds real data; TC-13 is checked by hand there');
   await page.goto(url('progress', 'en'));
   await page.fill('#vault-password', PASSWORD);
   await page.locator('.vault-form button[type="submit"]').click();
@@ -62,7 +63,7 @@ test('TC-13 correct password shows chart and table; Lock and reload hide them (A
   await expect(page.locator('.vault-result')).toBeHidden();
 });
 
-test('TC-14 raw GPA data and the password never reach dist/ (release safety)', () => {
+test('TC-14 raw GPA data and the password never reach dist/ (release safety)', async () => {
   const dist = path.join(ROOT, 'dist');
   const walk = (dir) => readdirSync(dir).flatMap((f) => {
     const p = path.join(dir, f);
@@ -70,17 +71,17 @@ test('TC-14 raw GPA data and the password never reach dist/ (release safety)', (
   });
   const files = walk(dist);
   expect(files.some((f) => /gpa(\.example)?\.json$|\.env$/.test(f))).toBe(false);
-  const envFile = path.join(ROOT, '.env');
-  const secret = existsSync(envFile) ? (readFileSync(envFile, 'utf8').match(/GPA_PASSWORD=(.+)/) ?? [])[1] : PASSWORD;
+  const secrets = [PASSWORD, (await readDotEnv(ROOT)).GPA_PASSWORD, process.env.GPA_PASSWORD].filter(Boolean);
   for (const f of files) {
     const text = readFileSync(f, 'utf8');
-    if (secret) expect(text.includes(secret.trim()), path.relative(dist, f)).toBe(false);
+    for (const secret of secrets) expect(text.includes(secret.trim()), path.relative(dist, f)).toBe(false);
   }
   // The project's own release checker must pass in development mode.
   expect(() => execFileSync(process.execPath, [path.join(ROOT, 'tools', 'check.mjs'), '--allow-placeholders'])).not.toThrow();
 });
 
 test('TC-15 tampered ciphertext is rejected; salt and IV differ on every encryption', async ({ page }) => {
+  test.skip(Boolean(process.env.BASE_URL), 'needs the development password');
   await page.route('**/progress.enc.json', async (route) => {
     const res = await route.fetch();
     const blob = await res.json();
@@ -101,6 +102,13 @@ test('TC-15 tampered ciphertext is rejected; salt and IV differ on every encrypt
   expect(a.iv).not.toBe(b.iv);
   expect(a.ciphertext).not.toBe(b.ciphertext);
   expect(a.iterations).toBe(600000);
+});
+
+test('without WebCrypto (plain HTTP) the page explains why instead of showing nothing (NFR-10)', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(window.crypto, 'subtle', { value: undefined }));
+  await page.goto(url('progress', 'ru'));
+  await expect(page.locator('.vault-status')).toHaveText(strings.ru.progress.unsupported);
+  await expect(page.locator('.vault-form')).toBeHidden();
 });
 
 test('missing encrypted file shows a load error instead of breaking (NFR-10)', async ({ page }) => {

@@ -14,10 +14,10 @@ function header(ctx, pageId) {
     return `<li><a href="${esc(url(id, lang))}"${current}>${esc(t(`nav.${id}`))}</a></li>`;
   });
   // The switcher always points to the same page in the other languages.
-  const target = pageId === 'notFound' ? 'home' : pageId;
+  const target = pageId;
   const langLinks = each(langs, (l) => {
     const current = l === lang ? ' aria-current="true"' : '';
-    return `<li><a href="${esc(url(target, l))}" hreflang="${l}" lang="${l}" data-lang="${l}"${current}><span aria-hidden="true">${esc(ctx.tFor(l, 'meta.langShort'))}</span><span class="visually-hidden">${esc(ctx.tFor(l, 'meta.langName'))}</span></a></li>`;
+    return `<li><a href="${esc(url(target, l))}" hreflang="${l}" lang="${l}" data-lang="${l}"${current}><span>${esc(ctx.tFor(l, 'meta.langShort'))}</span><span class="visually-hidden"> ${esc(ctx.tFor(l, 'meta.langName'))}</span></a></li>`;
   });
 
   return `<header class="site-header">
@@ -27,7 +27,7 @@ function header(ctx, pageId) {
       <span class="brand-name">${esc(t('profile.name'))}</span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
-      ${icons.menu}<span>${esc(t('a11y.menu'))}</span>
+      ${icons.menu}<span class="nav-toggle-label">${esc(t('a11y.menu'))}</span>
     </button>
     <nav id="site-nav" class="site-nav" aria-label="${esc(t('a11y.navLabel'))}">
       <ul>${navLinks}</ul>
@@ -87,7 +87,7 @@ export function layout(ctx, { pageId, body, scripts = [] }) {
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:locale" content="${esc(t('meta.locale'))}">
-  ${pageId === 'notFound' ? '' : `<meta property="og:url" content="${esc(profile.siteUrl + url(pageId, lang))}">`}
+  <meta property="og:url" content="${esc(profile.siteUrl + url(pageId, lang))}">
   ${alternates}
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/site.css">

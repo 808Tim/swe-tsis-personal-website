@@ -1,6 +1,10 @@
 // TC-07 validation messages in the page language, TC-08 mailto message (AC-10, AC-11, AC-12).
 import { test, expect } from '@playwright/test';
-import { LANGS, url, strings } from './helpers.mjs';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { LANGS, url, strings, ROOT } from './helpers.mjs';
+
+const profile = JSON.parse(readFileSync(path.join(ROOT, 'content', 'profile.json'), 'utf8'));
 
 test.describe('TC-07 contact form validation (AC-10)', () => {
   for (const lang of LANGS) {
@@ -48,7 +52,7 @@ test('TC-08 valid form prepares a mailto message (AC-11)', async ({ page }) => {
   // The fallback link carries the same mailto URL the script opens.
   await page.locator('.contact-form button[type="submit"]').click();
   const href = await page.locator('.mailto-fallback').getAttribute('href');
-  expect(href).toMatch(/^mailto:/);
+  expect(href.split('?')[0]).toBe(`mailto:${profile.email}`);
   const params = new URLSearchParams(href.split('?')[1]);
   expect(params.get('subject')).toBe(strings.kk.contact.mailSubject);
   expect(params.get('body')).toContain('Сәлеметсіз бе!');

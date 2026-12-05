@@ -79,7 +79,12 @@
       '?subject=' + encodeURIComponent(data.subject) +
       '&body=' + encodeURIComponent(body);
     status.classList.remove('is-error');
-    status.textContent = data.msgSuccess;
+    status.textContent = data.msgSuccess + ' ' + data.msgFallback + ' ';
+    var link = document.createElement('a');
+    link.className = 'mailto-fallback';
+    link.href = href;
+    link.textContent = data.msgFallbackLink;
+    status.appendChild(link);
     window.location.href = href;
   });
 })();

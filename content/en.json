@@ -110,6 +110,8 @@
     "hint": "The button opens your email app with a prepared message. No data is stored or sent by this website.",
     "summary": "The form has errors. Please fix the marked fields.",
     "success": "Opening your email app…",
+    "fallback": "If your email app did not open, use this link:",
+    "fallbackLink": "open the prepared email",
     "errors": {
       "nameRequired": "Please enter your name.",
       "nameLength": "Name must be 2–60 characters long.",
@@ -139,6 +141,7 @@
     "unlocked": "Data unlocked.",
     "locked": "Data locked.",
     "emptyPassword": "Please enter the password.",
+    "unsupported": "This browser cannot decrypt the data on this connection. Open the page over HTTPS in a current browser.",
     "error": "Wrong password or damaged data.",
     "loadError": "Could not load the data. Please try again later.",
     "noJs": "This page needs JavaScript to decrypt the data.",

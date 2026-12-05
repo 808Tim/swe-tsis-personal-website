@@ -1,4 +1,4 @@
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -17,7 +17,8 @@ export const strings = Object.fromEntries(
   LANGS.map((l) => [l, JSON.parse(readFileSync(path.join(ROOT, 'content', `${l}.json`), 'utf8'))]),
 );
 
-const realGpa = path.join(ROOT, 'private', 'gpa.json');
-const gpaFile = existsSync(realGpa) ? realGpa : path.join(ROOT, 'private', 'gpa.example.json');
+// Tests always run on the fake example data (GPA_FORCE_EXAMPLE=1 in playwright.config.mjs),
+// so real GPA values can never appear in screenshots or test logs.
+const gpaFile = path.join(ROOT, 'private', 'gpa.example.json');
 export const gpaValues = JSON.parse(readFileSync(gpaFile, 'utf8')).semesters.map((s) => s.gpa.toFixed(2));
-export const PASSWORD = process.env.GPA_PASSWORD || 'demo-password-2026';
+export { DEV_PASSWORD as PASSWORD } from '../tools/encrypt.mjs';

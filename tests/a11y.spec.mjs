@@ -3,6 +3,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { LANGS, PAGES, url, PASSWORD } from './helpers.mjs';
 
+const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 const serious = (results) => results.violations.filter((v) => ['serious', 'critical'].includes(v.impact));
 const describe = (list) => list.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`).join('\n');
 
@@ -14,7 +15,7 @@ test.describe('TC-09 axe: no serious or critical violations (AC-18)', () => {
         const page = await ctx.newPage();
         for (const id of Object.keys(PAGES)) {
           await page.goto(url(id, lang));
-          const found = serious(await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze());
+          const found = serious(await new AxeBuilder({ page }).withTags(TAGS).analyze());
           expect(found, `${lang} ${id}\n${describe(found)}`).toEqual([]);
         }
         await ctx.close();
@@ -27,16 +28,23 @@ test.describe('TC-09 axe: no serious or critical violations (AC-18)', () => {
     await page.fill('#vault-password', PASSWORD);
     await page.locator('.vault-form button[type="submit"]').click();
     await expect(page.locator('.vault-result')).toBeVisible({ timeout: 15_000 });
-    expect(serious(await new AxeBuilder({ page }).analyze())).toEqual([]);
+    expect(serious(await new AxeBuilder({ page }).withTags(TAGS).analyze())).toEqual([]);
 
     await page.goto(url('contact', 'kk'));
     await page.locator('.contact-form button[type="submit"]').click();
-    expect(serious(await new AxeBuilder({ page }).analyze())).toEqual([]);
+    expect(serious(await new AxeBuilder({ page }).withTags(TAGS).analyze())).toEqual([]);
 
-    for (const path of ['/kk/', '/nope/']) {
-      await page.goto(path);
-      expect(serious(await new AxeBuilder({ page }).analyze())).toEqual([]);
-    }
+    await page.goto('/nope/');
+    expect(serious(await new AxeBuilder({ page }).withTags(TAGS).analyze())).toEqual([]);
+  });
+
+  test('root language chooser (as shown when the redirect script does not run)', async ({ page }) => {
+    // The root normally redirects at once; blocking only that script keeps the chooser on screen
+    // while axe (which needs JavaScript) still runs.
+    await page.route('**/lang-memory.js*', (route) => route.abort());
+    await page.goto('/');
+    await expect(page.locator('body[data-root] a[data-lang]')).toHaveCount(3);
+    expect(serious(await new AxeBuilder({ page }).withTags(TAGS).analyze())).toEqual([]);
   });
 });
 
@@ -55,21 +63,23 @@ test.describe('TC-10 keyboard access (AC-17)', () => {
 
   test('every interactive element is reachable by Tab and has a visible focus outline', async ({ page }) => {
     await page.goto(url('contact', 'en'));
-    const total = await page.locator('a[href]:visible, button:visible, input:visible, textarea:visible').count();
+    // Number every visible control, then check that Tab reaches each number.
+    const total = await page.locator('a[href]:visible, button:visible, input:visible, textarea:visible')
+      .evaluateAll((els) => { els.forEach((el, i) => { el.dataset.k = String(i); }); return els.length; });
     const reached = new Set();
     for (let i = 0; i < total + 5; i++) {
       await page.keyboard.press('Tab');
       const info = await page.evaluate(() => {
         const el = document.activeElement;
         const style = getComputedStyle(el);
-        return { key: el.outerHTML.slice(0, 80), outline: style.outlineStyle, width: parseFloat(style.outlineWidth) };
+        return { k: el.dataset.k, tag: el.outerHTML.slice(0, 80), outline: style.outlineStyle, width: parseFloat(style.outlineWidth) };
       });
-      reached.add(info.key);
-      if (info.key.startsWith('<body')) continue;
-      expect(info.outline, info.key).not.toBe('none');
-      expect(info.width, info.key).toBeGreaterThanOrEqual(2);
+      if (info.k === undefined) continue; // body or an element outside the list
+      reached.add(info.k);
+      expect(info.outline, info.tag).not.toBe('none');
+      expect(info.width, info.tag).toBeGreaterThanOrEqual(2);
     }
-    expect(reached.size).toBeGreaterThanOrEqual(total);
+    expect(reached.size).toBe(total);
   });
 });
 

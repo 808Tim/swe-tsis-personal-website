@@ -18,7 +18,7 @@ export default defineConfig({
   webServer: LIVE ? undefined : {
     command: 'node tools/build.mjs && node tools/serve.mjs',
     url: `http://localhost:${PORT}/kk/`,
-    env: { PORT: String(PORT) },
+    env: { PORT: String(PORT), GPA_FORCE_EXAMPLE: '1' },
     reuseExistingServer: false,
     timeout: 60_000,
   },

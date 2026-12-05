@@ -23,7 +23,7 @@ test.describe('TC-05 no horizontal scrolling', () => {
   }
 });
 
-test('AC-16 mobile: menu button opens navigation, targets are at least 44 px', async ({ page }) => {
+test('AC-16 mobile: menu button opens navigation, targets are at least 44 x 44 px', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto(url('education', 'en'));
   const toggle = page.locator('.nav-toggle');
@@ -43,6 +43,7 @@ test('AC-16 mobile: menu button opens navigation, targets are at least 44 px', a
     for (const box of await page.locator(sel).evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON()))) {
       if (box.width === 0) continue;
       expect(box.height, sel).toBeGreaterThanOrEqual(44);
+      expect(box.width, sel).toBeGreaterThanOrEqual(44);
     }
   }
 });
