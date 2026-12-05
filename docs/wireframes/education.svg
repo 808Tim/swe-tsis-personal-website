@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 780" font-family="Arial, sans-serif" font-size="14">
+  <title>Wireframe — Education page, desktop and mobile</title>
+  <style>
+    .frame{fill:#fff;stroke:#333;stroke-width:2}
+    .box{fill:#eee;stroke:#888}
+    .dark{fill:#ccc;stroke:#888}
+    .btn{fill:#fff;stroke:#333;stroke-width:1.5}
+    .t{fill:#333}
+    .s{fill:#666;font-size:12px}
+    .h{font-size:18px;font-weight:bold;fill:#222}
+    .c{text-anchor:middle}
+    .e{text-anchor:end}
+  </style>
+  <rect width="1400" height="780" fill="#fafafa"/>
+  <text x="20" y="32" class="h">Education — desktop (1440 px)</text>
+  <text x="1060" y="32" class="h">Education — mobile (375 px)</text>
+
+  <!-- ===== DESKTOP ===== -->
+  <rect x="20" y="50" width="1000" height="710" class="frame"/>
+  <rect x="20" y="50" width="1000" height="50" class="box"/>
+  <text x="40" y="80" class="t">[TI] Full name</text>
+  <text x="520" y="80" class="t c">Home · [Education] · Projects · Activities · Contact</text>
+  <text x="1000" y="80" class="t e">[KK | RU | EN]  [Theme]</text>
+
+  <text x="60" y="135" class="h">Education</text>
+
+  <!-- timeline -->
+  <rect x="60" y="150" width="640" height="180" class="box"/>
+  <line x1="95" y1="175" x2="95" y2="305" stroke="#888" stroke-width="3"/>
+  <circle cx="95" cy="195" r="8" class="dark"/>
+  <text x="120" y="193" class="t">KBTU — major</text>
+  <text x="120" y="213" class="s">Years · faculty · year of study</text>
+  <circle cx="95" cy="275" r="8" class="dark"/>
+  <text x="120" y="273" class="t">High school — name, city</text>
+  <text x="120" y="293" class="s">Years · focus</text>
+
+  <!-- subjects -->
+  <rect x="60" y="350" width="640" height="350" class="box"/>
+  <text x="80" y="377" class="h">Completed subjects</text>
+  <text x="80" y="400" class="s">[Semester 1]  [Semester 2]  [Semester 3]  …  (grouped by semester)</text>
+  <rect x="80" y="415" width="295" height="130" class="btn"/>
+  <text x="95" y="440" class="t">Subject name</text>
+  <text x="95" y="462" class="s">Short accurate description</text>
+  <text x="95" y="530" class="s">N credits</text>
+  <rect x="385" y="415" width="295" height="130" class="btn"/>
+  <text x="400" y="440" class="t">Subject name</text>
+  <text x="400" y="462" class="s">Short accurate description</text>
+  <text x="400" y="530" class="s">N credits</text>
+  <rect x="80" y="555" width="295" height="130" class="btn"/>
+  <text x="95" y="580" class="t">Subject name</text>
+  <text x="95" y="602" class="s">Short accurate description</text>
+  <text x="95" y="670" class="s">N credits</text>
+  <rect x="385" y="555" width="295" height="130" class="btn"/>
+  <text x="400" y="580" class="t">Subject name</text>
+  <text x="400" y="602" class="s">Short accurate description</text>
+  <text x="400" y="670" class="s">N credits</text>
+
+  <!-- sidebar: credit progress -->
+  <rect x="720" y="150" width="260" height="180" class="box"/>
+  <text x="740" y="178" class="h">Credit progress</text>
+  <text x="740" y="202" class="s">X / 240 credits (no grades)</text>
+  <rect x="740" y="212" width="220" height="12" class="btn"/>
+  <rect x="740" y="212" width="120" height="12" class="dark"/>
+  <text x="740" y="248" class="s">Credits per semester</text>
+  <line x1="740" y1="312" x2="960" y2="312" stroke="#888"/>
+  <rect x="752" y="292" width="28" height="20" class="dark"/>
+  <rect x="796" y="282" width="28" height="30" class="dark"/>
+  <rect x="840" y="272" width="28" height="40" class="dark"/>
+  <rect x="884" y="267" width="28" height="45" class="dark"/>
+  <rect x="928" y="262" width="28" height="50" class="dark"/>
+
+  <!-- sidebar: locked page link -->
+  <rect x="720" y="350" width="260" height="150" class="box"/>
+  <text x="740" y="378" class="h">Academic progress</text>
+  <text x="740" y="400" class="s">[Locked] GPA is private,</text>
+  <text x="740" y="418" class="s">password required</text>
+  <rect x="740" y="440" width="140" height="34" class="btn"/>
+  <text x="810" y="462" class="t c">Open page →</text>
+
+  <rect x="20" y="720" width="1000" height="40" class="box"/>
+  <text x="40" y="745" class="s">Footer: © name · Privacy · professional links</text>
+
+  <!-- ===== MOBILE ===== -->
+  <rect x="1060" y="50" width="320" height="710" class="frame"/>
+  <rect x="1060" y="50" width="320" height="50" class="box"/>
+  <text x="1075" y="80" class="t">[TI] Name</text>
+  <text x="1365" y="80" class="t e">[KK v]  [Menu]</text>
+
+  <text x="1075" y="130" class="h">Education</text>
+  <rect x="1075" y="145" width="290" height="130" class="box"/>
+  <line x1="1097" y1="165" x2="1097" y2="255" stroke="#888" stroke-width="3"/>
+  <circle cx="1097" cy="180" r="7" class="dark"/>
+  <text x="1115" y="178" class="t">KBTU — major</text>
+  <text x="1115" y="196" class="s">Years · year of study</text>
+  <circle cx="1097" cy="240" r="7" class="dark"/>
+  <text x="1115" y="238" class="t">High school</text>
+  <text x="1115" y="256" class="s">Name, city</text>
+
+  <rect x="1075" y="290" width="290" height="75" class="box"/>
+  <text x="1090" y="315" class="h">Credit progress</text>
+  <rect x="1090" y="332" width="260" height="12" class="btn"/>
+  <rect x="1090" y="332" width="150" height="12" class="dark"/>
+
+  <text x="1075" y="398" class="h">Completed subjects</text>
+  <rect x="1075" y="412" width="290" height="62" class="btn"/>
+  <text x="1090" y="435" class="t">Subject name</text>
+  <text x="1090" y="456" class="s">Description · N credits</text>
+  <rect x="1075" y="484" width="290" height="62" class="btn"/>
+  <text x="1090" y="507" class="t">Subject name</text>
+  <text x="1090" y="528" class="s">Description · N credits</text>
+  <rect x="1075" y="556" width="290" height="62" class="btn"/>
+  <text x="1090" y="579" class="t">Subject name</text>
+  <text x="1090" y="600" class="s">Description · N credits</text>
+
+  <rect x="1075" y="632" width="290" height="74" class="box"/>
+  <text x="1090" y="656" class="t">Academic progress [Locked]</text>
+  <rect x="1090" y="666" width="130" height="30" class="btn"/>
+  <text x="1155" y="686" class="t c">Open page →</text>
+
+  <rect x="1060" y="720" width="320" height="40" class="box"/>
+  <text x="1075" y="745" class="s">Footer · Privacy</text>
+</svg>

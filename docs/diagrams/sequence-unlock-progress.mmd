@@ -1,0 +1,27 @@
+%% Sequence diagram — unlocking the encrypted Academic progress page (FR-11, AC-13..AC-15)
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant B as Browser<br/>(progress.js)
+    participant WC as WebCrypto API
+    participant H as InfinityFree<br/>(static HTTPS)
+
+    V->>H: GET /{lang}/progress/
+    H-->>B: HTML (password form only, no GPA data)
+    V->>B: enters password, presses "Unlock"
+    B->>H: GET /assets/data/progress.enc.json
+    H-->>B: {salt, iv, iterations, ciphertext}
+    B->>WC: importKey(password) + deriveKey(PBKDF2-SHA256, salt, 600 000)
+    WC-->>B: AES-256-GCM key (non-extractable, memory only)
+    B->>WC: decrypt(AES-GCM, key, iv, ciphertext)
+    alt correct password
+        WC-->>B: plaintext JSON (GPA per semester)
+        B->>B: render SVG chart + data table (textContent, no innerHTML)
+        B-->>V: chart and table visible, "Lock" button shown
+        V->>B: presses "Lock" (or reloads page)
+        B->>B: drop key and data from memory, clear DOM
+        B-->>V: password form again
+    else wrong password or modified file
+        WC-->>B: OperationError (GCM tag check failed)
+        B-->>V: generic error in current language, no data
+    end

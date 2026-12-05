@@ -1,0 +1,25 @@
+%% Sitemap — every page exists as /kk/, /ru/ and /en/ versions
+flowchart TD
+    root["/ (index.html)<br/>language detection"]
+    root --> kk["/kk/"]
+    root --> ru["/ru/"]
+    root --> en["/en/"]
+
+    subgraph L["Each language: /{lang}/"]
+        home["Home<br/>intro · plans · highlights"]
+        edu["Education<br/>timeline · subjects · credit progress"]
+        proj["Projects<br/>project cards"]
+        act["Activities<br/>hobbies · achievements · extracurricular"]
+        contact["Contact<br/>links · form · #privacy"]
+        progress["Academic progress (locked)<br/>password → GPA chart + table"]
+        home --- edu
+        home --- proj
+        home --- act
+        home --- contact
+        edu -. "link: view GPA" .-> progress
+    end
+
+    kk --> home
+    ru --> home
+    en --> home
+    nf["/404.html<br/>three languages"]

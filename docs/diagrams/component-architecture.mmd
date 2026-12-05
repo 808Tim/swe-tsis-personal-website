@@ -1,0 +1,31 @@
+%% Component view — from source to the deployed site
+flowchart LR
+    subgraph Repo["GitHub repository (public)"]
+        content["content/*.json<br/>texts kk · ru · en"]
+        profile["content/profile.json<br/>links, subjects, credits"]
+        tpl["src/templates/*.mjs"]
+        css["src/styles/*.css"]
+        js["src/scripts/*.js"]
+        static["src/static/.htaccess, robots.txt"]
+        tools["tools/build.mjs · encrypt.mjs · check.mjs"]
+        tests["tests/*.spec.mjs<br/>Playwright + axe"]
+    end
+
+    subgraph Local["Owner's computer only (git-ignored)"]
+        gpa["private/gpa.json"]
+        env[".env → GPA_PASSWORD"]
+    end
+
+    content --> tools
+    profile --> tools
+    tpl --> tools
+    css --> tools
+    js --> tools
+    static --> tools
+    gpa --> tools
+    env --> tools
+
+    tools --> dist["dist/<br/>{kk,ru,en}/…/index.html<br/>assets/ · progress.enc.json"]
+    tests -. "test against" .-> dist
+    dist -- "File Manager / FTP upload" --> host["InfinityFree htdocs<br/>HTTPS subdomain"]
+    host --> browser["Visitor's browser"]

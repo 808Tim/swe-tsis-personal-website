@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 780" font-family="Arial, sans-serif" font-size="14">
+  <title>Wireframe — Academic progress page (locked and unlocked), desktop and mobile</title>
+  <style>
+    .frame{fill:#fff;stroke:#333;stroke-width:2}
+    .box{fill:#eee;stroke:#888}
+    .dark{fill:#ccc;stroke:#888}
+    .btn{fill:#fff;stroke:#333;stroke-width:1.5}
+    .t{fill:#333}
+    .s{fill:#666;font-size:12px}
+    .h{font-size:18px;font-weight:bold;fill:#222}
+    .c{text-anchor:middle}
+    .e{text-anchor:end}
+    .ax{stroke:#888;stroke-width:1}
+    .ln{fill:none;stroke:#333;stroke-width:3}
+  </style>
+  <rect width="1400" height="780" fill="#fafafa"/>
+  <text x="20" y="32" class="h">Academic progress — desktop (1440 px)</text>
+  <text x="1060" y="32" class="h">Mobile (375 px) — unlocked</text>
+
+  <!-- ===== DESKTOP ===== -->
+  <rect x="20" y="50" width="1000" height="710" class="frame"/>
+  <rect x="20" y="50" width="1000" height="50" class="box"/>
+  <text x="40" y="80" class="t">[TI] Full name</text>
+  <text x="520" y="80" class="t c">Home · Education · Projects · Activities · Contact</text>
+  <text x="1000" y="80" class="t e">[KK | RU | EN]  [Theme]</text>
+
+  <text x="60" y="125" class="s">State A — locked (initial, after Lock, after reload)</text>
+  <text x="500" y="125" class="s">State B — unlocked (correct password)</text>
+
+  <!-- state A: locked -->
+  <rect x="60" y="135" width="420" height="265" class="box"/>
+  <text x="80" y="165" class="h">Academic progress</text>
+  <text x="80" y="190" class="s">[Locked] Grades are private. Enter the password.</text>
+  <text x="80" y="228" class="t">Password</text>
+  <rect x="80" y="238" width="380" height="36" class="btn"/>
+  <text x="92" y="261" class="s">••••••••••••••••</text>
+  <text x="450" y="261" class="s e">[Show]</text>
+  <rect x="80" y="288" width="120" height="36" class="dark"/>
+  <text x="140" y="311" class="t c">Unlock</text>
+  <rect x="80" y="340" width="380" height="36" class="btn" stroke-dasharray="4"/>
+  <text x="92" y="363" class="s">Error area (aria-live): "Wrong password or damaged data"</text>
+
+  <!-- state B: unlocked -->
+  <rect x="500" y="135" width="480" height="565" class="box"/>
+  <text x="520" y="165" class="h">Academic progress</text>
+  <rect x="860" y="146" width="100" height="30" class="btn"/>
+  <text x="910" y="166" class="t c">Lock</text>
+
+  <!-- chart -->
+  <rect x="520" y="190" width="440" height="250" class="btn"/>
+  <line x1="570" y1="210" x2="570" y2="400" class="ax"/>
+  <line x1="570" y1="400" x2="940" y2="400" class="ax"/>
+  <text x="562" y="214" class="s e">4.0</text>
+  <text x="562" y="309" class="s e">2.0</text>
+  <text x="562" y="404" class="s e">0</text>
+  <polyline points="610,330 690,300 770,310 850,262 930,244" class="ln"/>
+  <circle cx="610" cy="330" r="4" fill="#333"/>
+  <circle cx="690" cy="300" r="4" fill="#333"/>
+  <circle cx="770" cy="310" r="4" fill="#333"/>
+  <circle cx="850" cy="262" r="4" fill="#333"/>
+  <circle cx="930" cy="244" r="4" fill="#333"/>
+  <text x="610" y="418" class="s c">S1</text>
+  <text x="690" y="418" class="s c">S2</text>
+  <text x="770" y="418" class="s c">S3</text>
+  <text x="850" y="418" class="s c">S4</text>
+  <text x="930" y="418" class="s c">S5</text>
+  <text x="740" y="434" class="s c">SVG line chart: GPA per semester (0–4)</text>
+
+  <!-- table -->
+  <rect x="520" y="460" width="440" height="220" class="btn"/>
+  <text x="540" y="486" class="t">Table — same data, for screen readers</text>
+  <text x="540" y="516" class="s">Semester</text>
+  <text x="700" y="516" class="s">GPA</text>
+  <text x="840" y="516" class="s">Credits</text>
+  <line x1="540" y1="526" x2="940" y2="526" class="ax"/>
+  <text x="540" y="548" class="s">S1</text><text x="700" y="548" class="s">x.xx</text><text x="840" y="548" class="s">xx</text>
+  <text x="540" y="574" class="s">S2</text><text x="700" y="574" class="s">x.xx</text><text x="840" y="574" class="s">xx</text>
+  <text x="540" y="600" class="s">S3</text><text x="700" y="600" class="s">x.xx</text><text x="840" y="600" class="s">xx</text>
+  <text x="540" y="626" class="s">…</text>
+
+  <rect x="20" y="720" width="1000" height="40" class="box"/>
+  <text x="40" y="745" class="s">Footer: © name · Privacy · professional links</text>
+
+  <!-- ===== MOBILE ===== -->
+  <rect x="1060" y="50" width="320" height="710" class="frame"/>
+  <rect x="1060" y="50" width="320" height="50" class="box"/>
+  <text x="1075" y="80" class="t">[TI] Name</text>
+  <text x="1365" y="80" class="t e">[KK v]  [Menu]</text>
+
+  <text x="1075" y="132" class="h">Academic progress</text>
+  <rect x="1285" y="112" width="80" height="30" class="btn"/>
+  <text x="1325" y="132" class="t c">Lock</text>
+
+  <rect x="1075" y="158" width="290" height="222" class="btn"/>
+  <line x1="1105" y1="175" x2="1105" y2="330" class="ax"/>
+  <line x1="1105" y1="330" x2="1350" y2="330" class="ax"/>
+  <polyline points="1125,290 1180,270 1235,276 1290,236 1340,222" class="ln"/>
+  <text x="1125" y="347" class="s c">S1</text>
+  <text x="1180" y="347" class="s c">S2</text>
+  <text x="1235" y="347" class="s c">S3</text>
+  <text x="1290" y="347" class="s c">S4</text>
+  <text x="1340" y="347" class="s c">S5</text>
+  <text x="1220" y="370" class="s c">Chart scales to screen width</text>
+
+  <rect x="1075" y="395" width="290" height="180" class="btn"/>
+  <text x="1090" y="420" class="t">Table</text>
+  <text x="1090" y="446" class="s">Semester</text>
+  <text x="1190" y="446" class="s">GPA</text>
+  <text x="1280" y="446" class="s">Credits</text>
+  <line x1="1090" y1="456" x2="1350" y2="456" class="ax"/>
+  <text x="1090" y="478" class="s">S1</text><text x="1190" y="478" class="s">x.xx</text><text x="1280" y="478" class="s">xx</text>
+  <text x="1090" y="502" class="s">S2</text><text x="1190" y="502" class="s">x.xx</text><text x="1280" y="502" class="s">xx</text>
+  <text x="1090" y="526" class="s">…</text>
+
+  <rect x="1060" y="720" width="320" height="40" class="box"/>
+  <text x="1075" y="745" class="s">Footer · Privacy</text>
+</svg>

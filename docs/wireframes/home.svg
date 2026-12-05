@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 780" font-family="Arial, sans-serif" font-size="14">
+  <title>Wireframe — Home page, desktop and mobile</title>
+  <style>
+    .frame{fill:#fff;stroke:#333;stroke-width:2}
+    .box{fill:#eee;stroke:#888}
+    .dark{fill:#ccc;stroke:#888}
+    .btn{fill:#fff;stroke:#333;stroke-width:1.5}
+    .t{fill:#333}
+    .s{fill:#666;font-size:12px}
+    .h{font-size:18px;font-weight:bold;fill:#222}
+    .c{text-anchor:middle}
+    .e{text-anchor:end}
+  </style>
+  <rect width="1400" height="780" fill="#fafafa"/>
+  <text x="20" y="32" class="h">Home — desktop (1440 px)</text>
+  <text x="1060" y="32" class="h">Home — mobile (375 px)</text>
+
+  <!-- ===== DESKTOP ===== -->
+  <rect x="20" y="50" width="1000" height="710" class="frame"/>
+  <!-- header -->
+  <rect x="20" y="50" width="1000" height="50" class="box"/>
+  <text x="40" y="80" class="t">[TI] Full name</text>
+  <text x="520" y="80" class="t c">Home · Education · Projects · Activities · Contact</text>
+  <text x="1000" y="80" class="t e">[KK | RU | EN]  [Theme]</text>
+
+  <!-- profile card -->
+  <rect x="60" y="120" width="640" height="250" class="box"/>
+  <rect x="60" y="120" width="640" height="90" class="dark"/>
+  <text x="684" y="140" class="s e">cover banner (CSS gradient)</text>
+  <circle cx="140" cy="210" r="45" class="frame"/>
+  <text x="140" y="215" class="t c">TI</text>
+  <text x="80" y="290" class="h">Full name</text>
+  <text x="80" y="314" class="t">Headline: major · KBTU · year of study</text>
+  <rect x="80" y="330" width="130" height="30" class="dark"/>
+  <text x="145" y="350" class="t c">Contact me</text>
+  <rect x="222" y="330" width="130" height="30" class="btn"/>
+  <text x="287" y="350" class="t c">See projects</text>
+
+  <!-- about -->
+  <rect x="60" y="390" width="640" height="130" class="box"/>
+  <text x="80" y="418" class="h">About</text>
+  <text x="80" y="444" class="s">Short introduction paragraph (2–4 lines)</text>
+
+  <!-- plans -->
+  <rect x="60" y="540" width="640" height="160" class="box"/>
+  <text x="80" y="568" class="h">Future plans</text>
+  <text x="80" y="594" class="s">• Study plan</text>
+  <text x="80" y="616" class="s">• Career plan</text>
+  <text x="80" y="638" class="s">• Next step</text>
+
+  <!-- sidebar: highlights -->
+  <rect x="720" y="120" width="260" height="250" class="box"/>
+  <text x="740" y="148" class="h">Highlights</text>
+  <text x="740" y="176" class="s">Credits completed</text>
+  <rect x="740" y="186" width="220" height="12" class="btn"/>
+  <rect x="740" y="186" width="140" height="12" class="dark"/>
+  <text x="740" y="228" class="s">Projects: N</text>
+  <text x="740" y="250" class="s">Activities: N</text>
+  <text x="740" y="272" class="s">Languages: KK · RU · EN</text>
+
+  <!-- sidebar: explore -->
+  <rect x="720" y="390" width="260" height="310" class="box"/>
+  <text x="740" y="418" class="h">Explore</text>
+  <text x="740" y="446" class="s">→ Education</text>
+  <text x="740" y="470" class="s">→ Projects</text>
+  <text x="740" y="494" class="s">→ Activities</text>
+  <text x="740" y="518" class="s">→ Contact</text>
+  <text x="740" y="542" class="s">→ Academic progress (locked)</text>
+
+  <!-- footer -->
+  <rect x="20" y="720" width="1000" height="40" class="box"/>
+  <text x="40" y="745" class="s">Footer: © name · Privacy · professional links</text>
+
+  <!-- ===== MOBILE ===== -->
+  <rect x="1060" y="50" width="320" height="710" class="frame"/>
+  <rect x="1060" y="50" width="320" height="50" class="box"/>
+  <text x="1075" y="80" class="t">[TI] Name</text>
+  <text x="1365" y="80" class="t e">[KK v]  [Menu]</text>
+
+  <rect x="1075" y="115" width="290" height="70" class="dark"/>
+  <circle cx="1125" cy="185" r="32" class="frame"/>
+  <text x="1125" y="190" class="t c">TI</text>
+  <text x="1075" y="245" class="h">Full name</text>
+  <text x="1075" y="266" class="s">Headline: major · KBTU</text>
+  <rect x="1075" y="280" width="290" height="40" class="dark"/>
+  <text x="1220" y="305" class="t c">Contact me</text>
+  <rect x="1075" y="330" width="290" height="40" class="btn"/>
+  <text x="1220" y="355" class="t c">See projects</text>
+
+  <rect x="1075" y="385" width="290" height="95" class="box"/>
+  <text x="1090" y="410" class="h">About</text>
+  <text x="1090" y="432" class="s">Short introduction</text>
+  <rect x="1075" y="495" width="290" height="95" class="box"/>
+  <text x="1090" y="520" class="h">Highlights</text>
+  <rect x="1090" y="534" width="260" height="10" class="btn"/>
+  <rect x="1090" y="534" width="160" height="10" class="dark"/>
+  <rect x="1075" y="605" width="290" height="100" class="box"/>
+  <text x="1090" y="630" class="h">Future plans</text>
+  <text x="1090" y="652" class="s">• Study · Career · Next step</text>
+
+  <rect x="1060" y="720" width="320" height="40" class="box"/>
+  <text x="1075" y="745" class="s">Footer · Privacy</text>
+</svg>

@@ -1,0 +1,87 @@
+%% Class diagram — build-time tools and runtime browser modules
+classDiagram
+    direction LR
+
+    namespace BuildTime {
+        class Build {
+            +LANGS: kk, ru, en
+            +PAGES: home, education, projects, activities, contact, progress
+            +loadContent() Content
+            +renderPage(page, lang) string
+            +writeDist() void
+        }
+        class I18n {
+            +t(lang, key) string
+            +alternates(page) Link[]
+        }
+        class Templates {
+            +layout(ctx, body) string
+            +home(ctx) string
+            +education(ctx) string
+            +projects(ctx) string
+            +activities(ctx) string
+            +contact(ctx) string
+            +progress(ctx) string
+            +notFound(ctx) string
+            +esc(text) string
+        }
+        class Encrypt {
+            +encryptProgress(data, password) EncryptedBlob
+        }
+        class Check {
+            +sameKeys(kk, ru, en) bool
+            +noPlaceholders(dist) bool
+            +noBrokenLinks(dist) bool
+            +noPrivateDataLeak(dist) bool
+        }
+    }
+
+    namespace Runtime {
+        class LangMemory {
+            +detect() lang
+            +remember(lang) void
+        }
+        class ThemeToggle {
+            +init() void
+            +toggle() void
+        }
+        class NavMenu {
+            +open() void
+            +close() void
+        }
+        class ContactForm {
+            +validate() Error[]
+            +buildMailto() string
+            +showErrors(errors) void
+        }
+        class ProgressVault {
+            -key: CryptoKey
+            +unlock(password) Progress
+            +lock() void
+        }
+        class GpaChart {
+            +render(progress, svg) void
+            +renderTable(progress, table) void
+        }
+    }
+
+    class Content {
+        +profile: ProfileData
+        +strings: StringsByLang
+    }
+    class EncryptedBlob {
+        +v: int
+        +iterations: int
+        +salt: base64
+        +iv: base64
+        +ciphertext: base64
+    }
+
+    Build --> I18n : uses
+    Build --> Templates : uses
+    Build --> Content : reads
+    Build --> Encrypt : calls
+    Encrypt --> EncryptedBlob : produces
+    Check ..> Build : verifies output of
+    ProgressVault --> EncryptedBlob : fetches + decrypts
+    ProgressVault --> GpaChart : passes data

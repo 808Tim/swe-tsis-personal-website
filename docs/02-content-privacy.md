@@ -7,29 +7,29 @@ This review was completed before code generation. It decides **what** may appear
 
 ## 2.1 Content inventory (all three languages)
 
-Status legend: ⟦P⟧ — placeholder until the owner supplies the real text; ✍ — text written by the
-owner; 🤖→✍ — drafted with AI, then reviewed and approved by the owner.
+Status legend: *Placeholder* — waiting for the real text from the owner; *Owner* — text written by the
+owner; *AI draft, approved* — drafted with AI, then reviewed and approved by the owner.
 Translation: every text item exists as the same key in `content/kk.json`, `content/ru.json` and
 `content/en.json`. Kazakh strings are reviewed by the owner (R-01).
 
 | Page | Content item | Source / author | KK | RU | EN | Status |
 |---|---|---|---|---|---|---|
-| All | Navigation labels, buttons, footer, language names | Owner + AI draft | ✔ | ✔ | ✔ | 🤖→✍ |
-| All | Page `<title>`, meta description, Open Graph text | Owner + AI draft | ✔ | ✔ | ✔ | 🤖→✍ |
-| Home | Name, headline, short introduction | Owner | ✔ | ✔ | ✔ | ⟦P⟧ |
-| Home | Future study / career plans | Owner | ✔ | ✔ | ✔ | ⟦P⟧ |
-| Education | KBTU, major, year of study | Owner | ✔ | ✔ | ✔ | ⟦P⟧ |
-| Education | Previous high school (name, city) | Owner | ✔ | ✔ | ✔ | ⟦P⟧ |
-| Education | Completed subjects: name, description, credits, semester | Owner (descriptions checked against KBTU course content) | ✔ | ✔ | ✔ | ⟦P⟧ |
-| Education | Credit progress (completed / total credits) | Owner | — | — | — | ⟦P⟧ (numbers, language-neutral) |
-| Projects | Project titles, descriptions, technologies, links | Owner (own repositories) | ✔ | ✔ | ✔ | ⟦P⟧ |
-| Activities | Hobbies, achievements, extracurricular activities | Owner | ✔ | ✔ | ✔ | ⟦P⟧ |
-| Contact | Professional links (GitHub, LinkedIn, Telegram) | Owner | — | — | — | ⟦P⟧ |
-| Contact | Form labels, placeholders, validation messages | Owner + AI draft | ✔ | ✔ | ✔ | 🤖→✍ |
-| Contact | Privacy statement | Owner + AI draft | ✔ | ✔ | ✔ | 🤖→✍ |
-| Progress | Password form, error, lock texts, chart labels | Owner + AI draft | ✔ | ✔ | ✔ | 🤖→✍ |
-| Progress | GPA per semester (**private**, encrypted) | Owner | — | — | — | ⟦P⟧ |
-| 404 | Error message in all three languages | Owner + AI draft | ✔ | ✔ | ✔ | 🤖→✍ |
+| All | Navigation labels, buttons, footer, language names | Owner + AI draft | Yes | Yes | Yes | AI draft, approved |
+| All | Page `<title>`, meta description, Open Graph text | Owner + AI draft | Yes | Yes | Yes | AI draft, approved |
+| Home | Name, headline, short introduction | Owner | Yes | Yes | Yes | Placeholder |
+| Home | Future study / career plans | Owner | Yes | Yes | Yes | Placeholder |
+| Education | KBTU, major, year of study | Owner | Yes | Yes | Yes | Placeholder |
+| Education | Previous high school (name, city) | Owner | Yes | Yes | Yes | Placeholder |
+| Education | Completed subjects: name, description, credits, semester | Owner (descriptions checked against KBTU course content) | Yes | Yes | Yes | Placeholder |
+| Education | Credit progress (completed / total credits) | Owner | — | — | — | Placeholder (numbers, language-neutral) |
+| Projects | Project titles, descriptions, technologies, links | Owner (own repositories) | Yes | Yes | Yes | Placeholder |
+| Activities | Hobbies, achievements, extracurricular activities | Owner | Yes | Yes | Yes | Placeholder |
+| Contact | Professional links (GitHub, LinkedIn, Telegram) | Owner | — | — | — | Placeholder |
+| Contact | Form labels, placeholders, validation messages | Owner + AI draft | Yes | Yes | Yes | AI draft, approved |
+| Contact | Privacy statement | Owner + AI draft | Yes | Yes | Yes | AI draft, approved |
+| Progress | Password form, error, lock texts, chart labels | Owner + AI draft | Yes | Yes | Yes | AI draft, approved |
+| Progress | GPA per semester (**private**, encrypted) | Owner | — | — | — | Placeholder |
+| 404 | Error message in all three languages | Owner + AI draft | Yes | Yes | Yes | AI draft, approved |
 
 ### Visual and external items
 
