@@ -13,6 +13,7 @@ after the review fixes in `evidence/test-logs/iteration-2-review-run.txt`.
 | End-to-end | Playwright 1.65.2 | Navigation, language switching, form, encrypted page, responsive layout, keyboard, 404, theme, content pages |
 | Accessibility | @axe-core/playwright 4.14.1 (WCAG 2.0/2.1 A and AA rules) | Every page, each language, light and dark theme, plus unlocked and error states |
 | Cross-browser | Playwright projects `chrome` (installed Google Chrome 158), `firefox`, `webkit` | Tests tagged `@cross` run in all three engines |
+| Phone emulation | Playwright project `iphone` (built-in iPhone 17 profile: WebKit, 402 x 874 screen, touch, mobile user agent) | Tests tagged `@iphone` (TC-26). This is emulation, not a real device and not a person |
 | Manual | Another person, scenario in section 5 | Real use of the site by someone who did not build it |
 | Live | Manual checks on the public URL (section 6) | HTTPS, redirect, headers, encoding and mobile layout on InfinityFree |
 
@@ -25,6 +26,7 @@ How to run:
 ```
 npm test                                  # build, start the server, run all projects
 npx playwright test --project=chrome      # one browser only
+npx playwright test --project=iphone      # emulated iPhone 17 (TC-26)
 npm run screenshots                       # only the screenshot set
 npm run check -- --allow-placeholders     # static checks during development
 npm run check                             # release checks (no placeholders, real encrypted data)
@@ -32,9 +34,9 @@ npm run check                             # release checks (no placeholders, rea
 
 ## 2. Test cases and results
 
-Result of the latest run (iteration 3, after the redesign, 6 December 2026): **145 passed,
-0 failed** (Chrome 88, Firefox 25, WebKit 25, screenshot generation 7). Log:
-`evidence/test-logs/iteration-3-run.txt`. Static checks: passed in development mode.
+Result of the latest run (iteration 3, after the redesign, 6 December 2026): **149 passed,
+0 failed** (Chrome 88, Firefox 25, WebKit 25, screenshot generation 7, emulated iPhone 17 4). Log:
+`evidence/test-logs/iteration-3-run.txt`. Static checks: passed in release mode after rebuilding with the real data.
 
 | TC | Description | Type | Spec / tool | Browsers | Result |
 |---|---|---|---|---|---|
@@ -56,13 +58,14 @@ Result of the latest run (iteration 3, after the redesign, 6 December 2026): **1
 | TC-16 | Unknown URL returns status 404 and a page in three languages with links to each Home page | Auto | `navigation.spec.mjs` | C, F, W | Pass |
 | TC-17 | Cross-browser run of all `@cross` tests | Auto | Playwright projects | C, F, W | Pass |
 | TC-18 | Live site: HTTPS, HTTP redirect, security headers, encoding, mobile layout, automated suite on the public URL | Manual + auto | Section 6 | C, owner's phone | Pass, with host limitations L-1 to L-4 |
-| TC-19 | Manual test with another person (five tasks) | Manual | Section 5 | Their device | Pending |
+| TC-19 | Manual test with another person (five tasks) | Manual | Section 5 | Tester's iPhone 17 | Pass (all five tasks, about 7 minutes, no problems reported) |
 | TC-20 | Education timeline and subjects per semester with descriptions and credits; full curriculum of every semester with credit totals (240 in four years); project cards with technologies and safe external links; three labelled activity sections | Auto | `content.spec.mjs` | C | Pass |
 | TC-21 | No GPA value appears on any public page | Auto | `content.spec.mjs` | C | Pass |
 | TC-22 | No Content-Security-Policy violations or script errors on any page | Auto | `a11y.spec.mjs` | C | Pass |
 | TC-23 | Public pages and navigation work with JavaScript disabled; missing encrypted file shows a load error; without WebCrypto (plain HTTP) the progress page explains why | Auto | `responsive.spec.mjs`, `progress.spec.mjs` | C | Pass |
 | TC-24 | Study-path building: floor buttons and drawing select a semester and stay in sync; one panel shown at a time; arrow keys move between floors; with JavaScript the 3D model is shown and dragging turns it without selecting a floor; statuses match the plan (built, scaffolding, outline); without JavaScript the flat drawing is shown instead of the 3D model and all panels are listed | Auto | `content.spec.mjs` | C, F, W | Pass |
-| TC-25 | Projects: each card opens an architecture drawing with the right number of components and connections, the owner's part marked, and a text alternative; opened drawings pass axe. Activities: milestones in time order with their status | Auto | `content.spec.mjs` | C, F, W | Pass |
+| TC-25 | Projects: each card opens an architecture drawing with the right number of components and connections, the owner's part marked, and a text alternative; opened drawings pass axe; phones get a tall version of each drawing, wider screens the wide one. Activities: milestones in time order with their status | Auto | `content.spec.mjs` | C, F, W | Pass |
+| TC-26 | Emulated iPhone 17: every page in every language shows its heading, has no horizontal scroll and loads all assets; a scripted run of the five TC-19 tasks with taps (menu, education with schools and the 3D model, a floor's curriculum, language switch to Projects, each architecture drawing in its tall phone version without sideways scrolling, a hobby and an achievement, form with a wrong and then a correct e-mail, privacy link in the footer). Screenshots in `evidence/screenshots/iphone17-emulated-local/` | Auto (emulation) | `iphone.spec.mjs` | iPhone 17 profile (WebKit) | Pass after DEF-20 and DEF-21 |
 
 C = Chrome, F = Firefox, W = WebKit.
 
@@ -82,12 +85,12 @@ Enter moves to the main content. Buttons and form fields are still reached by Ta
 | FR-06 | AC-08 | TC-20, TC-25, TC-06 | Pass (link targets are placeholders until real project URLs are added; re-check in TC-18) |
 | FR-07 | AC-09 | TC-20, TC-25 | Pass |
 | FR-09 | AC-10, AC-11 | TC-07, TC-08 | Pass |
-| FR-10 | AC-12 | `form.spec.mjs` AC-12 test, TC-19 | Pass (auto); manual pending |
+| FR-10 | AC-12 | `form.spec.mjs` AC-12 test, TC-26, TC-19 | Pass (auto and manual) |
 | FR-11 | AC-13, AC-14, AC-15 | TC-11, TC-12, TC-13, TC-15 | Pass |
 | FR-12 | AC-20 | `responsive.spec.mjs` AC-20 test | Pass |
 | FR-13 | AC-19 | TC-16 | Pass |
 | FR-14 | AC-16, AC-17 | TC-05, AC-16 mobile test, TC-10 | Pass |
-| NFR-01 (responsive) | AC-16 | TC-05, TC-18 | Pass |
+| NFR-01 (responsive) | AC-16 | TC-05, TC-18, TC-26 | Pass (real phone: owner, section 6) |
 | NFR-03 (accessibility) | AC-17, AC-18 | TC-09, TC-10 | Pass |
 | NFR-05 (security, privacy) | AC-13, AC-14 | TC-11, TC-14, TC-15, TC-21, TC-22 | Pass |
 | NFR-10 (graceful degradation) | none | TC-23 | Pass locally; on the live host JavaScript is required by InfinityFree (L-1) |
@@ -109,6 +112,8 @@ theme toggle, language links, navigation links, buttons and footer links are at 
 | DEF-06 | TC-16 and TC-10 (first run) | Test defects, not site defects: an ambiguous `[lang] h1` locator matched the whole document; WebKit Tab behaviour | Locator scoped to `.nf-block`; WebKit branch described in note 1 | TC-16, TC-10 |
 | DEF-07 to DEF-18 | Agentic review | Twelve findings R-1 to R-12, for example: real data accepted with the public development password, tests able to copy real GPA into screenshots, touch targets narrower than 44 px, language links without their visible text in the accessible name, silent failure on plain HTTP | See `docs/05-ai-review.md` for each decision and change | Run after review: 131 passed |
 | DEF-19 | Owner review after launch | The design looked generic (LinkedIn-like cards, system fonts); the owner expected a more distinctive site | Iteration 3: interactive study-path building, drawing palette, Geologica font, reveal animation removed, project architecture drawings, milestones timeline (`docs/03-design.md` 3.7, DD-06 to DD-08) | TC-24, TC-25, axe in both themes, 142 passed |
+| DEF-20 | TC-26 (first run, emulated iPhone 17) | After a wrong e-mail was corrected, the first tap on Send did nothing: the error was cleared only when the field lost focus, so the message disappeared during the tap, the button moved up and the tap missed it | The form also re-checks a field with an error while the visitor types and clears the error as soon as the value is valid (`contact-form.js`) | TC-26, TC-07, TC-08; 149 passed |
+| DEF-21 | Owner's check on a real phone (iPhone 16 Pro Max) | An opened architecture drawing kept its desktop width (about 1000 px), so on a phone it had to be scrolled sideways or zoomed out | Each drawing is built in two orientations from the same data: wide for screens of 600 px and more, tall (columns turned into rows) for phones, scaled to the card width; edge labels in the tall version are placed so they do not overlap boxes or the Docker frame (`arch.mjs`, `pages.css`) | TC-25 (checks the visible version), TC-26 (no sideways scroll), screenshots in kk and ru; 149 passed |
 
 ## 5. Manual test with another person (TC-19)
 
@@ -127,13 +132,20 @@ Record form (one row per task):
 
 | Task | Completed (yes / no) | Time (approx.) | Problems observed | Tester's comment |
 |---|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
+| 1 | Yes | Not timed per task | None reported | Everything is fine and works |
+| 2 | Yes | Not timed per task | None reported | |
+| 3 | Yes | Not timed per task | None reported | |
+| 4 | Yes | Not timed per task | None reported | |
+| 5 | Yes | Not timed per task | None reported | |
 
-Tester (first name or initials only, with consent): ____ Date: ____ Device and browser: ____
+Tester: a friend of the owner who has not seen the code and does not study on this course (name
+not published). Date: 6 December 2026. Device: the tester's own iPhone 17, on the public site.
+All five tasks took about 7 minutes in total.
+
+Result: all tasks completed without problems. The tester's summary was that everything is fine
+and works; no confusing places or unclear text were named, so no change to the site followed
+from this test. The run was done before the upload with the phone version of the architecture
+drawings (DEF-21), which task 2 does not depend on.
 
 Closing questions: What was confusing? Was any text unclear in the language you used? Would you
 change anything?
@@ -156,9 +168,9 @@ with Google Chrome through Playwright (scripted) and by the owner on a phone.
 | Directory listing | Open `/assets/` | No file list | Pass (403) |
 | Raw files | Open `/private/gpa.json`, `/.env`, `/.htaccess` | Not served | Pass (404 for `private/`; the host refuses dot-files) |
 | Encrypted file | Open `/assets/data/progress.enc.json` | Only ciphertext is served | Pass |
-| Automated suite on the live URL | `BASE_URL=https://swe-tsis.freedev.app npx playwright test --project=chrome` | Same results as locally | 83 passed, 5 skipped (need no JavaScript or the dev password, L-1), 0 failed; rerun after the iteration-3 upload (`evidence/test-logs/live-run.txt`) |
-| Encrypted page with the real password | Owner on a phone: wrong password, then the real one, then Lock | Error, then chart and table, then hidden | Pending (owner; the password is never given to tools or other people) |
-| Mobile | Owner's phone, all pages | No horizontal scroll, menu works | Pass in the automated 375 px run; owner's phone check pending |
+| Automated suite on the live URL | `BASE_URL=https://swe-tsis.freedev.app npx playwright test --project=chrome` | Same results as locally | 83 passed, 5 skipped (need no JavaScript or the dev password, L-1), 0 failed, after the final upload on 6 December 2026. The emulated iPhone 17 project (TC-26) on the live URL: 4 passed, screenshots in `evidence/screenshots/iphone17-emulated-live/` (`evidence/test-logs/live-run.txt`) |
+| Encrypted page with the real password | Owner on a phone: wrong password, then the real one, then Lock | Error, then chart and table, then hidden | Pass (owner on a real iPhone 16 Pro Max, 6 December 2026; the password is never given to tools or other people) |
+| Mobile | Owner's phone, all pages | No horizontal scroll, menu works | Owner on a real iPhone 16 Pro Max (Safari), about 5 minutes: all pages fine except the architecture drawings, which needed sideways scrolling (DEF-21, fixed; re-check after the next upload). Also passes the automated 375 px run and the emulated iPhone 17 run (TC-26) |
 
 Skipped on the live site, with reasons recorded in the tests:
 

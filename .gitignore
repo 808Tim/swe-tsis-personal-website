@@ -5,3 +5,5 @@ private/gpa.json
 test-results/
 playwright-report/
 PLAN.md
+# contains the owner's page password: never commit
+submission/04_Demo.txt

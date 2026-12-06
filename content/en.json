@@ -84,6 +84,17 @@
       "major": "Computer Engineering and Software",
       "years": "2024–2028"
     },
+    "schools": [
+      {
+        "name": "Dostar International School-Lyceum",
+        "years": "2019–2024"
+      },
+      {
+        "name": "Gymnasium No. 56",
+        "years": "2013–2019"
+      }
+    ],
+    "schoolLabel": "School",
     "subjectsTitle": "Completed subjects",
     "semester": "Semester {n}",
     "credits": "Credits: {n}",

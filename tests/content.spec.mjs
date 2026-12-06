@@ -13,7 +13,7 @@ test.describe('TC-20 content pages', () => {
       const s = strings[lang];
       await page.goto(url('education', lang));
       const steps = page.locator('.timeline > li h3');
-      await expect(steps).toHaveText([s.education.university.name]);
+      await expect(steps).toHaveText([s.education.university.name, ...s.education.schools.map((sc) => sc.name)]);
       await expect(page.locator('.timeline')).toContainText(s.education.university.major);
 
       const semesters = page.locator('section.semester');
@@ -161,8 +161,9 @@ test.describe('TC-25 project architecture drawings and milestones (AC-08, AC-09)
     await page.goto(url('projects', 'en'));
     for (const [i, p] of profile.projects.entries()) {
       const card = page.locator('.project-card').nth(i);
-      const svg = card.locator('svg.arch');
-      await expect(svg).toBeHidden();
+      const svg = card.locator('svg.arch').filter({ visible: true }); // wide or tall, whichever the screen shows
+      await expect(card.locator('svg.arch')).toHaveCount(2);
+      for (const closed of await card.locator('svg.arch').all()) await expect(closed).toBeHidden();
       await card.locator('summary').click();
       await expect(svg).toBeVisible();
       await expect(svg.locator('.arch-node')).toHaveCount(p.arch.nodes.length);

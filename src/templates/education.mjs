@@ -76,6 +76,11 @@ export function education(ctx) {
       <p>${esc(t('education.university.major'))}</p>
       <p class="muted">${esc(t('education.university.years'))}</p>
     </li>
+    ${each(t('education.schools'), (sc) => `<li>
+      <h3>${esc(sc.name)}</h3>
+      <p>${esc(t('education.schoolLabel'))}</p>
+      <p class="muted">${esc(sc.years)}</p>
+    </li>`)}
   </ol>
 </section>
 

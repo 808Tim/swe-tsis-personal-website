@@ -53,7 +53,7 @@ flowchart TD
 | Page | File | Shows |
 |---|---|---|
 | Home | [`wireframes/home.svg`](wireframes/home.svg) | Desktop: header, cover + profile card, About, Plans, sidebar (Highlights, Explore). Mobile: one column, menu button. |
-| Education | [`wireframes/education.svg`](wireframes/education.svg) | Timeline (KBTU; the school was later omitted at the owner's decision), subject cards grouped by semester, credit progress, link to the locked page. Iteration 3 replaced the semester list with the interactive building (DD-06). |
+| Education | [`wireframes/education.svg`](wireframes/education.svg) | Timeline (KBTU, then the previous schools), subject cards grouped by semester, credit progress, link to the locked page. Iteration 3 replaced the semester list with the interactive building (DD-06). |
 | Academic progress | [`wireframes/progress.svg`](wireframes/progress.svg) | Locked state (password form, live error area) and unlocked state (SVG chart + data table, Lock button), desktop and mobile. |
 
 Projects, Activities and Contact reuse the same layout: header, a single main column of cards
@@ -131,7 +131,7 @@ Every page is assembled from the same components:
 | `Card` / `Section` | Heading + content | Shared by all pages |
 | `Timeline` | University, major and years | Education |
 | `Building` (`building.mjs`, `building.js`) | SVG study-path building, floor buttons, one panel per semester | Education (full), Home (small, not interactive) |
-| `ArchDiagram` (`arch.mjs`) | Project architecture drawing: components, connections, container, owner's part | Projects (inside `<details>`) |
+| `ArchDiagram` (`arch.mjs`) | Project architecture drawing: components, connections, container, owner's part. Built twice from the same data: wide (left to right) for screens of 600 px and more, tall (top to bottom) for phones, so it fits without sideways scrolling (DEF-21) | Projects (inside `<details>`) |
 | `Milestones` | Ordered timeline of dated milestones with done / now / planned marks | Activities |
 | `SubjectCard` | Name, description, credits | Education |
 | `ProgressBar` | Completed / total credits | Education, Home sidebar (`role="progressbar"` with values) |

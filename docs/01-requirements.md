@@ -74,7 +74,7 @@ Academic grades (GPA) are shown only behind a password, protected by encryption.
 | FR-01 | The Home page shows the owner's name, a one-line headline (major, KBTU), a short introduction, future plans and links to all sections. | Must |
 | FR-02 | Every page offers a language switcher (KK / RU / EN) that opens **the same page** in the chosen language. | Must |
 | FR-03 | Opening the site root selects the language from the browser (`kk`, `ru`, `en`), otherwise Kazakh; a language chosen by the visitor is remembered and used next time. | Should |
-| FR-04 | The Education page shows KBTU, the major and the year of study as a timeline. The previous high school is omitted at the owner's decision (see `docs/02-content-privacy.md`). | Must |
+| FR-04 | The Education page shows KBTU, the major and the years of study, followed by the previous schools with their years, as a timeline. | Must |
 | FR-05 | The Education page lists completed subjects with a short accurate description and credits, grouped by semester, and shows credit progress **without grades**. | Must |
 | FR-06 | The Projects page shows project cards (title, description, technologies, safe external link). | Must |
 | FR-07 | The Activities page presents hobbies, achievements and extracurricular activities. | Must |
@@ -199,6 +199,7 @@ recorded as an ordered timeline of stages and two iterations, without dates.
 |---|---|---|---|
 | 1 — Build | Requirements, privacy review and design approved by the owner; first AI-generated version extended to cover all Must items | B-01 … B-10 | All pages exist in three languages and build without errors |
 | 2 — Verify and launch | Tests, agentic review, manual user test, fixes, deployment | B-11 … B-16 | All acceptance criteria pass on the deployed HTTPS site |
+| 3 — Redesign after launch review | Owner review of the live site: distinctive design, interactive study-path building (later 3D), project architecture drawings, milestones, full curriculum per semester, load animations | DEF-19, DD-06 … DD-08 | All tests pass again locally and on the live site; redeployed |
 
 What changed between iterations is recorded in the testing and review documents
 (`04-testing.md`, `05-ai-review.md`).

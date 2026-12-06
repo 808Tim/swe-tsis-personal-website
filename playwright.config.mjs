@@ -23,9 +23,11 @@ export default defineConfig({
     timeout: 60_000,
   },
   projects: [
-    { name: 'chrome', use: { ...devices['Desktop Chrome'], channel: 'chrome' }, grepInvert: /@screens/ },
+    { name: 'chrome', use: { ...devices['Desktop Chrome'], channel: 'chrome' }, grepInvert: /@screens|@iphone/ },
     { name: 'firefox', use: { ...devices['Desktop Firefox'] }, grep: /@cross/ },
     { name: 'webkit', use: { ...devices['Desktop Safari'] }, grep: /@cross/ },
+    // TC-26: Playwright's iPhone 17 profile (WebKit, touch, 402 x 874); emulation, not a real device.
+    { name: 'iphone', use: { ...devices['iPhone 17'] }, grep: /@iphone/ },
     { name: 'screens', use: { ...devices['Desktop Chrome'], channel: 'chrome' }, grep: /@screens/ },
   ],
 });

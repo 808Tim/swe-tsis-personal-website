@@ -268,6 +268,13 @@
   background-size: 24px 24px;
 }
 .arch { display: block; max-width: none; height: auto; }
+/* Phones get the tall drawing, scaled to the width of the card; wider screens the wide one. */
+.arch--tall { display: none; }
+@media (max-width: 599px) {
+  .arch-scroll { padding: var(--space-3); }
+  .arch--wide { display: none; }
+  .arch--tall { display: block; width: 100%; max-width: 420px; margin-inline: auto; }
+}
 .arch .arch-node rect { fill: var(--surface); stroke: var(--text); stroke-width: 1.25; }
 .arch .is-mine rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.5; }
 .arch text { font-family: var(--font); }

@@ -62,6 +62,17 @@
     }
   });
 
+  // Also re-check while typing, so a fixed field loses its error before the visitor
+  // taps Send. Otherwise the message disappears on blur, the button moves up and a
+  // tap on a phone misses it (found by TC-26).
+  form.addEventListener('input', function (event) {
+    var input = event.target;
+    if (rules[input.name] && input.getAttribute('aria-invalid') === 'true' &&
+        !rules[input.name](input.value.trim())) {
+      showError(input, '');
+    }
+  });
+
   form.addEventListener('submit', function (event) {
     event.preventDefault();
     var firstInvalid = validate();

@@ -16,19 +16,20 @@ Translation: every text item exists as the same key in `content/kk.json`, `conte
 |---|---|---|---|---|---|---|
 | All | Navigation labels, buttons, footer, language names | Owner + AI draft | Yes | Yes | Yes | AI draft, approved |
 | All | Page `<title>`, meta description, Open Graph text | Owner + AI draft | Yes | Yes | Yes | AI draft, approved |
-| Home | Name, headline, short introduction | Owner | Yes | Yes | Yes | Placeholder |
-| Home | Future study / career plans | Owner | Yes | Yes | Yes | Placeholder |
-| Education | KBTU, major, year of study | Owner | Yes | Yes | Yes | Placeholder |
-| Education | Previous high school (name, city) | Owner | n/a | n/a | n/a | Omitted (owner's decision) |
-| Education | Completed subjects: name, description, credits, semester | Owner (descriptions checked against KBTU course content) | Yes | Yes | Yes | Placeholder |
-| Education | Credit progress (completed / total credits) | Owner | — | — | — | Placeholder (numbers, language-neutral) |
-| Projects | Project titles, descriptions, technologies, links | Owner (own repositories) | Yes | Yes | Yes | Placeholder |
-| Activities | Hobbies, achievements, extracurricular activities | Owner | Yes | Yes | Yes | Placeholder |
-| Contact | Professional links (GitHub, LinkedIn, Telegram) | Owner | — | — | — | Placeholder |
+| Home | Name, headline, short introduction | Owner | Yes | Yes | Yes | AI draft from the owner's facts, approved |
+| Home | Future study / career plans | Owner | Yes | Yes | Yes | AI draft from the owner's facts, approved |
+| Education | KBTU, major, year of study | Owner | Yes | Yes | Yes | AI draft from the owner's facts, approved |
+| Education | Previous schools: Dostar International School-Lyceum (2019–2024), Gymnasium No. 56 (2013–2019) | Owner | Yes | Yes | Yes | Owner |
+| Education | Completed subjects: name, description, credits, semester | Owner (descriptions checked against KBTU course content) | Yes | Yes | Yes | AI draft from the owner's facts, approved |
+| Education | Full curriculum of each semester (course names, codes, credits, assessment) | KBTU working curriculum, programme 6B06102, intake 2024 (official names in kk, ru, en) | Yes | Yes | Yes | Transcribed with AI, totals checked, approved by the owner |
+| Education | Credit progress (completed / total credits) | Owner | — | — | — | Owner (numbers, language-neutral) |
+| Projects | Project titles, descriptions, technologies, links | Owner (own repositories) | Yes | Yes | Yes | AI draft from the owner's facts, approved |
+| Activities | Hobbies, achievements, extracurricular activities | Owner | Yes | Yes | Yes | AI draft from the owner's facts, approved |
+| Contact | Professional links (GitHub, LinkedIn) and public university e-mail | Owner | — | — | — | Owner |
 | Contact | Form labels, placeholders, validation messages | Owner + AI draft | Yes | Yes | Yes | AI draft, approved |
 | Contact | Privacy statement | Owner + AI draft | Yes | Yes | Yes | AI draft, approved |
 | Progress | Password form, error, lock texts, chart labels | Owner + AI draft | Yes | Yes | Yes | AI draft, approved |
-| Progress | GPA per semester (**private**, encrypted) | Owner | — | — | — | Placeholder |
+| Progress | GPA per semester (**private**, encrypted) | Owner | — | — | — | Owner (private, never in git) |
 | 404 | Error message in all three languages | Owner + AI draft | Yes | Yes | Yes | AI draft, approved |
 
 ### Visual and external items
@@ -54,7 +55,7 @@ Translation: every text item exists as the same key in `content/kk.json`, `conte
 |---|---|---|---|
 | Full name | Public | Home, titles | Needed to identify the site's owner |
 | University (KBTU), major, year of study | Public | Education | Required content |
-| Previous high school (name, city) | Omitted | none | The owner decided not to publish it; the assignment lists it as suggested content, so this is a known gap |
+| Previous schools (name, years) | Public | Education page | Required content of the assignment; the owner first omitted it, then decided to publish names and years. The city is not published |
 | Completed subjects and credits | Public | Education | Required content; no grades |
 | Interests, hobbies | Public | Activities | Required content |
 | Achievements, extracurricular activities | Public | Activities | Required content; only verifiable items |
