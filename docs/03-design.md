@@ -444,6 +444,8 @@ slowly). Motion was revised at the owner's request ("objects should load, not ju
 - Activities: the timeline line is drawn and the milestones are marked in order.
 - Progress: after unlocking, the chart line is drawn and the points follow.
 - Education: the selected semester's panel slides in.
+- Dark theme: once the building stands, the windows of the built floors light up floor by floor
+  (warm `--window-lit` token); two masks with different periods leave some windows dark.
 
 Each semester panel also lists the full plan of that semester from the KBTU working
 curriculum (programme 6B06102, intake 2024) as a table with codes, credits, assessment and the

@@ -455,22 +455,27 @@
 .face-right { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
 .face-top { left: 0; top: calc((var(--h) - var(--d)) / 2); width: var(--w); height: var(--d); transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); }
 
-/* Built floors: stone with a row of windows. */
+/* Built floors: stone with a row of windows. Each face holds a whole number of
+   window bays (6 on the long sides, 3 on the short ones), so no window is cut at a corner. */
 .f3d.is-done .face-front,
-.f3d.is-done .face-back,
+.f3d.is-done .face-back { --tile: calc(var(--w) / 6); }
 .f3d.is-done .face-left,
-.f3d.is-done .face-right {
+.f3d.is-done .face-right { --tile: calc(var(--d) / 3); }
+.f3d.is-done .face:not(.face-top) {
   background:
     linear-gradient(to bottom, var(--stone) 0 28%, transparent 28% 72%, var(--stone) 72%),
-    repeating-linear-gradient(to right, var(--stone) 0 12px, var(--window) 12px 30px, var(--stone) 30px 38px);
+    linear-gradient(to right, var(--stone) 0 25%, var(--window) 25% 75%, var(--stone) 75%) 0 0 / var(--tile) 100% repeat-x,
+    var(--stone);
 }
-/* Ground floor: an entrance with columns in the middle of the front. */
+/* Ground floor: an entrance with five columns in place of the four middle windows. */
 .f3d[data-sem="1"].is-done .face-front {
   background:
     linear-gradient(to bottom, var(--stone) 0 18%, transparent 18%),
-    repeating-linear-gradient(to right, var(--stone-top) 0 6px, var(--window) 6px 19px) 50% 0 / 46% 100% no-repeat,
+    repeating-linear-gradient(to right, var(--window) 0 calc(var(--tile) * 0.25), var(--stone-top) 0 calc(var(--tile) * 0.45), var(--window) 0 calc(var(--tile) * 0.7))
+      calc(var(--tile) * 1.25) 0 / calc(var(--tile) * 3.5) 100% no-repeat,
     linear-gradient(to bottom, var(--stone) 0 28%, transparent 28% 72%, var(--stone) 72%),
-    repeating-linear-gradient(to right, var(--stone) 0 12px, var(--window) 12px 30px, var(--stone) 30px 38px);
+    linear-gradient(to right, var(--stone) 0 25%, var(--window) 25% 75%, var(--stone) 75%) 0 0 / var(--tile) 100% repeat-x,
+    var(--stone);
 }
 .f3d.is-done .face-left,
 .f3d.is-done .face-right { filter: brightness(0.86); }
@@ -487,6 +492,29 @@
     color-mix(in srgb, var(--stone) 45%, transparent);
 }
 .f3d.is-current .face-top { background: color-mix(in srgb, var(--stone-top) 45%, transparent); }
+
+/* Dark theme: the built floors have lit windows, as in the evening. Two masks with
+   different periods leave some windows dark, so the rows do not look uniform. */
+.f3d[data-sem="1"] { --k1: 0; --k2: 2; --lit: 0s; }
+.f3d[data-sem="2"] { --k1: 2; --k2: 1; --lit: 0.3s; }
+.f3d[data-sem="3"] { --k1: 1; --k2: 4; --lit: 0.6s; }
+.f3d[data-sem="4"] { --k1: 0; --k2: 3; --lit: 0.9s; }
+.f3d[data-sem="5"] { --k1: 2; --k2: 0; --lit: 1.2s; }
+.f3d[data-sem="6"] { --k1: 1; --k2: 2; --lit: 1.5s; }
+.f3d[data-sem="7"] { --k1: 0; --k2: 4; --lit: 1.8s; }
+.f3d[data-sem="8"] { --k1: 2; --k2: 1; --lit: 2.1s; }
+:root[data-theme="dark"] .f3d.is-done .face:not(.face-top)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, var(--stone) 0 28%, transparent 28% 72%, var(--stone) 72%),
+    linear-gradient(to right, transparent 0 calc(var(--k1) * 33.333% + 8.333%), var(--window) 0 calc(var(--k1) * 33.333% + 25%), transparent 0) 0 0 / calc(var(--tile) * 3) 100% repeat-x,
+    linear-gradient(to right, transparent 0 calc(var(--k2) * 20% + 5%), var(--window) 0 calc(var(--k2) * 20% + 15%), transparent 0) 0 0 / calc(var(--tile) * 5) 100% repeat-x,
+    linear-gradient(to right, transparent 0 25%, var(--window-lit) 25% 75%, transparent 75%) 0 0 / var(--tile) 100% repeat-x;
+}
+/* The entrance keeps its columns. */
+:root[data-theme="dark"] .f3d[data-sem="1"].is-done .face-front::after { content: none; }
 
 /* Planned floors: blueprint outlines only. */
 .f3d.is-planned .face { background: transparent; border: 1.5px dashed var(--accent); }
@@ -553,6 +581,9 @@
   .r3d > span { animation: b3d-fade 0.35s ease var(--delay) both; }
   .f3d.is-planned .face,
   .r3d > span { animation-duration: 0.6s; }
+
+  /* Dark theme: once the building stands, the lights come on floor by floor. */
+  :root[data-theme="dark"] .f3d.is-done .face::after { animation: b3d-fade 0.5s ease calc(2.5s + var(--lit)) both; }
 
   /* Education: the selected semester's panel slides in. */
   .campus.is-interactive .floor-panel:not([hidden]) { animation: panel-in 0.35s ease-out both; }
