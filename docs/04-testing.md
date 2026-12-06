@@ -156,7 +156,7 @@ with Google Chrome through Playwright (scripted) and by the owner on a phone.
 | Directory listing | Open `/assets/` | No file list | Pass (403) |
 | Raw files | Open `/private/gpa.json`, `/.env`, `/.htaccess` | Not served | Pass (404 for `private/`; the host refuses dot-files) |
 | Encrypted file | Open `/assets/data/progress.enc.json` | Only ciphertext is served | Pass |
-| Automated suite on the live URL | `BASE_URL=https://swe-tsis.freedev.app npx playwright test --project=chrome` | Same results as locally | 76 passed, 4 skipped, 0 failed (`evidence/test-logs/live-run.txt`) |
+| Automated suite on the live URL | `BASE_URL=https://swe-tsis.freedev.app npx playwright test --project=chrome` | Same results as locally | 83 passed, 5 skipped (need no JavaScript or the dev password, L-1), 0 failed; rerun after the iteration-3 upload (`evidence/test-logs/live-run.txt`) |
 | Encrypted page with the real password | Owner on a phone: wrong password, then the real one, then Lock | Error, then chart and table, then hidden | Pending (owner; the password is never given to tools or other people) |
 | Mobile | Owner's phone, all pages | No horizontal scroll, menu works | Pass in the automated 375 px run; owner's phone check pending |
 
