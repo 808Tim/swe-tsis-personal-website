@@ -32,8 +32,8 @@ npm run check                             # release checks (no placeholders, rea
 
 ## 2. Test cases and results
 
-Result of the latest run (iteration 3, after the redesign, 6 December 2026): **136 passed,
-0 failed** (Chrome 83, Firefox 23, WebKit 23, screenshot generation 7). Log:
+Result of the latest run (iteration 3, after the redesign, 6 December 2026): **142 passed,
+0 failed** (Chrome 85, Firefox 25, WebKit 25, screenshot generation 7). Log:
 `evidence/test-logs/iteration-3-run.txt`. Static checks: passed in development mode.
 
 | TC | Description | Type | Spec / tool | Browsers | Result |
@@ -62,6 +62,7 @@ Result of the latest run (iteration 3, after the redesign, 6 December 2026): **1
 | TC-22 | No Content-Security-Policy violations or script errors on any page | Auto | `a11y.spec.mjs` | C | Pass |
 | TC-23 | Public pages and navigation work with JavaScript disabled; missing encrypted file shows a load error; without WebCrypto (plain HTTP) the progress page explains why | Auto | `responsive.spec.mjs`, `progress.spec.mjs` | C | Pass |
 | TC-24 | Study-path building: floor buttons and drawing select a semester and stay in sync; one panel shown at a time; arrow keys move between floors; statuses match the plan (built, scaffolding, outline); without JavaScript the drawing is static and all panels are listed | Auto | `content.spec.mjs` | C, F, W | Pass |
+| TC-25 | Projects: each card opens an architecture drawing with the right number of components and connections, the owner's part marked, and a text alternative; opened drawings pass axe. Activities: milestones in time order with their status | Auto | `content.spec.mjs` | C, F, W | Pass |
 
 C = Chrome, F = Firefox, W = WebKit.
 
@@ -78,8 +79,8 @@ Enter moves to the main content. Buttons and form fields are still reached by Ta
 | FR-03 | AC-04, AC-05 | TC-03 (root detection) | Pass |
 | FR-04 | AC-06 | TC-20, TC-24 | Pass |
 | FR-05 | AC-07 | TC-20, TC-21 | Pass |
-| FR-06 | AC-08 | TC-20, TC-06 | Pass (link targets are placeholders until real project URLs are added; re-check in TC-18) |
-| FR-07 | AC-09 | TC-20 | Pass |
+| FR-06 | AC-08 | TC-20, TC-25, TC-06 | Pass (link targets are placeholders until real project URLs are added; re-check in TC-18) |
+| FR-07 | AC-09 | TC-20, TC-25 | Pass |
 | FR-09 | AC-10, AC-11 | TC-07, TC-08 | Pass |
 | FR-10 | AC-12 | `form.spec.mjs` AC-12 test, TC-19 | Pass (auto); manual pending |
 | FR-11 | AC-13, AC-14, AC-15 | TC-11, TC-12, TC-13, TC-15 | Pass |
@@ -107,7 +108,7 @@ theme toggle, language links, navigation links, buttons and footer links are at 
 | DEF-05 | TC-12 (first run) | Empty password showed the browser's untranslated bubble because of `required`; the translated message was never shown | Script sets `noValidate` on the vault form, as the contact form already did | TC-12 |
 | DEF-06 | TC-16 and TC-10 (first run) | Test defects, not site defects: an ambiguous `[lang] h1` locator matched the whole document; WebKit Tab behaviour | Locator scoped to `.nf-block`; WebKit branch described in note 1 | TC-16, TC-10 |
 | DEF-07 to DEF-18 | Agentic review | Twelve findings R-1 to R-12, for example: real data accepted with the public development password, tests able to copy real GPA into screenshots, touch targets narrower than 44 px, language links without their visible text in the accessible name, silent failure on plain HTTP | See `docs/05-ai-review.md` for each decision and change | Run after review: 131 passed |
-| DEF-19 | Owner review after launch | The design looked generic (LinkedIn-like cards, system fonts); the owner expected a more distinctive site | Iteration 3: interactive study-path building, drawing palette, Geologica font, reveal animation removed (`docs/03-design.md` 3.7, DD-06, DD-07) | TC-24, axe in both themes, 136 passed |
+| DEF-19 | Owner review after launch | The design looked generic (LinkedIn-like cards, system fonts); the owner expected a more distinctive site | Iteration 3: interactive study-path building, drawing palette, Geologica font, reveal animation removed, project architecture drawings, milestones timeline (`docs/03-design.md` 3.7, DD-06 to DD-08) | TC-24, TC-25, axe in both themes, 142 passed |
 
 ## 5. Manual test with another person (TC-19)
 

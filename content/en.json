@@ -23,7 +23,7 @@
   },
   "footer": {
     "privacy": "Privacy",
-    "license": "Code under the MIT licence. Texts © the author."
+    "license": "Site code under the MIT licence. Texts © Timur Ivanov."
   },
   "profile": {
     "name": "Timur Ivanov",
@@ -106,7 +106,8 @@
     "floorCurrent": "This semester is in progress. Its subjects will appear here once it is completed.",
     "floorPlanned": "This semester is still ahead.",
     "floorsLabel": "Choose a semester",
-    "seePath": "See the study path"
+    "seePath": "See the study path",
+    "floorHint": "Select a floor to see the subjects of that semester."
   },
   "subjects": {
     "s1": {
@@ -133,12 +134,36 @@
     "items": {
       "p1": {
         "title": "ML system: Iris classifier API",
-        "desc": "Trains and compares three classification models on the Iris dataset, tracks the experiments in MLflow and serves the best model through a FastAPI REST API in a Docker container. A Streamlit page sends data to the API and shows the prediction."
+        "desc": "Trains and compares three classification models on the Iris dataset, tracks the experiments in MLflow and serves the best model through a FastAPI REST API in a Docker container. A Streamlit page sends data to the API and shows the prediction.",
+        "nodes": {
+          "train": "trains 3 models",
+          "model": "best model",
+          "api": "/predict endpoint",
+          "ui": "web form",
+          "mlflow": "experiment tracking"
+        },
+        "archSummary": "train.py trains three models, logs the runs to MLflow and saves the best one as model.joblib. In a Docker container, FastAPI loads the model and answers /predict requests; the Streamlit page sends the user's input to this API."
       },
       "p2": {
         "title": "TaskTracker",
-        "desc": "Team project for the KBTU Web Development course: a personal task manager with sign-in, tasks with subtasks and comments, categories, a calendar view, deadline reminders and a progress dashboard. My part: the frontend in Angular."
+        "desc": "Team project for the KBTU Web Development course: a personal task manager with sign-in, tasks with subtasks and comments, categories, a calendar view, deadline reminders and a progress dashboard. My part: the frontend in Angular.",
+        "nodes": {
+          "angular": "frontend",
+          "api": "API, JWT sign-in",
+          "sqlite": "database"
+        },
+        "archSummary": "The Angular frontend (my part) calls the Django REST Framework API over REST with JWT sign-in; the API keeps tasks, categories and comments in SQLite."
       }
+    },
+    "archShow": "Show architecture",
+    "myPart": "my part",
+    "edges": {
+      "save": "saves",
+      "load": "loads",
+      "request": "HTTP request",
+      "log": "logs runs",
+      "rest": "REST + JWT",
+      "orm": "ORM"
     }
   },
   "activities": {
@@ -151,14 +176,45 @@
     "achievementsTitle": "Achievements",
     "achievements": [
       "Winner of the city school basketball competition (2023)",
-      "First sports category in swimming"
+      "First sports category in swimming (2021)"
     ],
     "extraTitle": "Extracurricular activities",
     "extra": [
       "Team work on a course project: frontend of the TaskTracker web application",
       "Self-study beyond the curriculum: MLflow, Docker and model deployment",
       "Regular basketball and swimming training"
-    ]
+    ],
+    "milestonesTitle": "Milestones",
+    "milestones": {
+      "swim": {
+        "when": "2021",
+        "text": "First sports category in swimming"
+      },
+      "basketball": {
+        "when": "2023",
+        "text": "Won the city school basketball competition"
+      },
+      "kbtu": {
+        "when": "2024",
+        "text": "Started Computer Engineering and Software at KBTU"
+      },
+      "tasktracker": {
+        "when": "Spring 2026",
+        "text": "TaskTracker team project: frontend in Angular"
+      },
+      "ml": {
+        "when": "Fall 2026",
+        "text": "ML system with MLflow, FastAPI and Docker"
+      },
+      "now": {
+        "when": "Now",
+        "text": "3rd year, semester 5 of 8"
+      },
+      "graduation": {
+        "when": "2028",
+        "text": "Planned graduation"
+      }
+    }
   },
   "contact": {
     "intro": "Write to me using the form or the professional links below.",

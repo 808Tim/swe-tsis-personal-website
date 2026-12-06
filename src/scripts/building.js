@@ -9,6 +9,7 @@
   var buttons = Array.prototype.slice.call(root.querySelectorAll('.floor-btn'));
   var panels = root.querySelectorAll('.floor-panel');
   var floors = root.querySelectorAll('.building .floor');
+  var hint = root.querySelector('.floor-hint');
 
   nav.hidden = false;
   root.classList.add('is-interactive');
@@ -23,6 +24,7 @@
     });
     each(panels, function (p) { p.hidden = p.getAttribute('data-sem') !== n; });
     each(floors, function (f) { f.classList.toggle('is-selected', f.getAttribute('data-sem') === n); });
+    hint.hidden = n !== null;
   }
 
   // Hovering a button points at its floor, and the other way round.
@@ -54,5 +56,6 @@
     f.addEventListener('mouseleave', function () { hover(n, false); });
   });
 
-  select(root.getAttribute('data-selected'), false);
+  // Nothing is selected at first: the visitor picks a floor.
+  select(null, false);
 })();

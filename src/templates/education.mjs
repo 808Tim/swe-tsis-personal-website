@@ -38,8 +38,6 @@ function panel(ctx, sem) {
 export function education(ctx) {
   const { t, lang, url, profile } = ctx;
   const sems = semesterList(profile);
-  const withSubjects = sems.filter((s) => s.subjects.length);
-  const selected = (withSubjects[withSubjects.length - 1] || sems[0]).n;
   const top = [...sems].reverse();
 
   return `<h1 class="page-title">${esc(t('pages.education.title'))}</h1>
@@ -55,7 +53,7 @@ export function education(ctx) {
   </ol>
 </section>
 
-<section class="campus" aria-labelledby="subjects-title" data-selected="${selected}">
+<section class="campus" aria-labelledby="subjects-title">
   <div class="campus-head">
     <h2 id="subjects-title">${esc(t('education.buildingTitle'))}</h2>
     <p class="muted">${esc(t('education.buildingText'))}</p>
@@ -72,6 +70,7 @@ export function education(ctx) {
       </ol>
     </nav>
   </div>
+  <p class="floor-hint" hidden>${esc(t('education.floorHint'))}</p>
   <div class="floor-panels">
     ${each(sems, (s) => panel(ctx, s))}
   </div>

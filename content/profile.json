@@ -65,7 +65,72 @@
         "MLflow",
         "Streamlit",
         "Docker"
-      ]
+      ],
+      "arch": {
+        "nodes": [
+          {
+            "id": "train",
+            "name": "train.py",
+            "col": 0,
+            "row": 0
+          },
+          {
+            "id": "model",
+            "name": "model.joblib",
+            "col": 1,
+            "row": 0
+          },
+          {
+            "id": "api",
+            "name": "FastAPI",
+            "col": 2,
+            "row": 0
+          },
+          {
+            "id": "ui",
+            "name": "Streamlit",
+            "col": 3,
+            "row": 0
+          },
+          {
+            "id": "mlflow",
+            "name": "MLflow",
+            "col": 0,
+            "row": 1
+          }
+        ],
+        "edges": [
+          {
+            "from": "train",
+            "to": "model",
+            "label": "save"
+          },
+          {
+            "from": "model",
+            "to": "api",
+            "label": "load"
+          },
+          {
+            "from": "ui",
+            "to": "api",
+            "label": "request"
+          },
+          {
+            "from": "train",
+            "to": "mlflow",
+            "label": "log"
+          }
+        ],
+        "group": {
+          "label": "Docker",
+          "cols": [
+            1,
+            2
+          ],
+          "row": 0
+        },
+        "mine": []
+      }
     },
     {
       "id": "p2",
@@ -76,12 +141,79 @@
         "Django REST Framework",
         "JWT",
         "SQLite"
-      ]
+      ],
+      "arch": {
+        "nodes": [
+          {
+            "id": "angular",
+            "name": "Angular",
+            "col": 0,
+            "row": 0
+          },
+          {
+            "id": "api",
+            "name": "Django + DRF",
+            "col": 1,
+            "row": 0
+          },
+          {
+            "id": "sqlite",
+            "name": "SQLite",
+            "col": 2,
+            "row": 0
+          }
+        ],
+        "edges": [
+          {
+            "from": "angular",
+            "to": "api",
+            "label": "rest"
+          },
+          {
+            "from": "api",
+            "to": "sqlite",
+            "label": "orm"
+          }
+        ],
+        "mine": [
+          "angular"
+        ]
+      }
     }
   ],
   "study": {
     "startYear": 2024,
     "totalSemesters": 8,
     "current": 5
-  }
+  },
+  "milestones": [
+    {
+      "key": "swim",
+      "status": "done"
+    },
+    {
+      "key": "basketball",
+      "status": "done"
+    },
+    {
+      "key": "kbtu",
+      "status": "done"
+    },
+    {
+      "key": "tasktracker",
+      "status": "done"
+    },
+    {
+      "key": "ml",
+      "status": "done"
+    },
+    {
+      "key": "now",
+      "status": "current"
+    },
+    {
+      "key": "graduation",
+      "status": "planned"
+    }
+  ]
 }

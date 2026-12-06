@@ -131,6 +131,8 @@ Every page is assembled from the same components:
 | `Card` / `Section` | Heading + content | Shared by all pages |
 | `Timeline` | University, major and years | Education |
 | `Building` (`building.mjs`, `building.js`) | SVG study-path building, floor buttons, one panel per semester | Education (full), Home (small, not interactive) |
+| `ArchDiagram` (`arch.mjs`) | Project architecture drawing: components, connections, container, owner's part | Projects (inside `<details>`) |
+| `Milestones` | Ordered timeline of dated milestones with done / now / planned marks | Activities |
 | `SubjectCard` | Name, description, credits | Education |
 | `ProgressBar` | Completed / total credits | Education, Home sidebar (`role="progressbar"` with values) |
 | `ProjectCard` | Title, description, tags, link | Projects |
@@ -425,6 +427,17 @@ alternative that states the progress in words.
 | Google Fonts CDN | Easy | Sends visitor IP addresses to a third party; breaks the privacy statement and CSP |
 
 ---
+
+**DD-08 — Architecture drawings for projects and a milestones timeline (iteration 3)**
+
+| Option | Pros | Cons |
+|---|---|---|
+| **Build-time SVG architecture drawing per project inside `<details>`, plus a milestones list styled as a timeline (chosen)** | Shows how each system is built and which part is the owner's, in the same drawing language as the building; `<details>` opens without JavaScript; each drawing has a text alternative and a written summary; the timeline is a real sequence, so a line and order are meaningful | Layout of each drawing is described by hand in `profile.json` (grid positions) |
+| Screenshots of the projects | Shows the user interface | Images to maintain; says nothing about architecture; heavier |
+| Technology filter on Projects | Common pattern | Pointless with two projects |
+
+---
+
 
 ## 3.9 Reuse and licences
 

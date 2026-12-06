@@ -41,7 +41,7 @@ export function contact(ctx) {
       ${field(ctx, { id: 'cf-message', name: 'message', label: t('contact.message'), rules: 'required minlength="10" maxlength="2000"', textarea: true })}
         <p class="form-status" role="status" aria-live="polite"></p>
         <button class="btn btn--primary" type="submit">${icons.mail}<span>${esc(t('contact.send'))}</span></button>
-        <p class="muted small">${esc(t('contact.hint'))}</p>
+        <p class="muted small form-hint">${esc(t('contact.hint'))}</p>
       </form>
     </section>
   </div>

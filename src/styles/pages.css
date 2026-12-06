@@ -168,6 +168,16 @@
 .floor-btn.is-hover { border-color: var(--accent); }
 .floor-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 4px 0 0 var(--accent); }
 
+/* Shown while no floor is selected. */
+.floor-hint {
+  margin-top: var(--space-5);
+  padding: var(--space-5);
+  border: 1px dashed var(--accent);
+  border-radius: var(--radius);
+  color: var(--muted);
+  text-align: center;
+}
+
 /* Semester panels (all listed without JavaScript; one at a time with it). */
 .floor-panels { margin-top: var(--space-5); }
 .floor-panel {
@@ -209,7 +219,102 @@
   .education-aside { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* ---------- Projects: cards with architecture drawings ---------- */
+.project-list { display: grid; gap: var(--space-4); list-style: none; }
+.project-card { margin-bottom: 0; }
+.project-main { max-width: 75ch; }
+.project-arch { margin-top: var(--space-4); border-top: 1px solid var(--border); }
+.project-arch summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap);
+  list-style: none;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+.project-arch summary::-webkit-details-marker { display: none; }
+.project-arch summary::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+}
+.project-arch[open] summary::before { transform: rotate(45deg); }
+.arch-scroll {
+  overflow-x: auto;
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background-color: var(--surface);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.arch { display: block; max-width: none; height: auto; }
+.arch .arch-node rect { fill: var(--surface); stroke: var(--text); stroke-width: 1.25; }
+.arch .is-mine rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.5; }
+.arch text { font-family: var(--font); }
+.arch .arch-name { font-size: 15px; font-weight: 650; fill: var(--text); }
+.arch .arch-sub { font-size: 12.5px; fill: var(--muted); }
+.arch .arch-mine { font-size: 12.5px; font-weight: 650; fill: var(--accent); }
+.arch .arch-edge line { stroke: var(--accent); stroke-width: 1.5; }
+.arch .arch-edge text { font-size: 12.5px; fill: var(--muted); }
+.arch .arch-arrow path { fill: var(--accent); }
+.arch .arch-group rect { fill: none; stroke: var(--muted); stroke-dasharray: 6 4; }
+.arch .arch-group text { font-size: 12.5px; font-weight: 650; fill: var(--muted); }
+.arch-text { margin: var(--space-3) 0 var(--space-2); color: var(--muted); max-width: 75ch; }
+
+/* ---------- Activities: milestones (same marks as the building) ---------- */
+.milestones-section {
+  margin-bottom: var(--space-6);
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.milestones { position: relative; list-style: none; display: grid; gap: var(--space-4); padding-left: 34px; }
+.milestones::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: var(--text);
+}
+.milestone { position: relative; }
+.milestone p { margin: 0; }
+.milestone-mark {
+  position: absolute;
+  left: -34px;
+  top: 5px;
+  width: 20px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--stone);
+  border: 1px solid var(--window);
+}
+.milestone.is-current .milestone-mark { border-color: var(--scaffold); background: repeating-linear-gradient(45deg, var(--scaffold) 0 3px, var(--surface) 3px 6px); }
+.milestone.is-planned .milestone-mark { background: var(--surface); border: 2px dashed var(--accent); }
+.milestone-when { font-size: 1.125rem; font-weight: 700; letter-spacing: -0.01em; }
+.milestone.is-planned .milestone-when { color: var(--accent); }
+.milestone-text { color: var(--muted); font-size: 0.9375rem; line-height: 1.45; }
+
+@media (min-width: 960px) {
+  .milestones { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-4); padding-left: 0; padding-top: 34px; }
+  .milestones::before { left: 0; right: 0; top: 11px; bottom: auto; width: auto; height: 2px; }
+  .milestone-mark { left: 0; top: -30px; }
+  .milestones-section .milestone.is-planned::before { content: none; }
+}
+
 /* ---------- Contact ---------- */
+.form-hint { margin-top: var(--space-4); }
 #privacy:focus { outline: none; }
 
 /* ---------- Academic progress ---------- */

@@ -1,5 +1,6 @@
 // TC-20 content pages (AC-06 … AC-09), TC-21 no grades on public pages (AC-07, C-03).
 import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { LANGS, PAGES, url, strings, gpaValues, ROOT } from './helpers.mjs';
@@ -77,11 +78,15 @@ test.describe('TC-24 study-path building (FR-04, AC-06, AC-07)', () => {
     await page.goto(url('education', 'en'));
     await expect(page.locator('.building .floor')).toHaveCount(sems);
     await expect(page.locator('.floor-btn')).toHaveCount(sems);
-    // Default: the latest semester with listed subjects.
+    // Nothing is selected at first; a hint invites the visitor to pick a floor.
+    await expect(page.locator('.floor-btn[aria-pressed="true"]')).toHaveCount(0);
+    await expect(page.locator('.floor-panel:visible')).toHaveCount(0);
+    await expect(page.locator('.floor-hint')).toHaveText(strings.en.education.floorHint);
     const latest = String(Math.max(...profile.semesters.map((s) => s.n)));
-    await expect(page.locator(`.floor-btn[data-sem="${latest}"]`)).toHaveAttribute('aria-pressed', 'true');
+    await page.locator(`.floor-btn[data-sem="${latest}"]`).click();
     await expect(page.locator(`#sem-${latest}`)).toBeVisible();
     await expect(page.locator('.floor-panel:visible')).toHaveCount(1);
+    await expect(page.locator('.floor-hint')).toBeHidden();
 
     // Button selects; panel and drawing follow.
     await page.locator('.floor-btn[data-sem="2"]').click();
@@ -119,5 +124,39 @@ test.describe('TC-24 study-path building (FR-04, AC-06, AC-07)', () => {
     await expect(page.locator('.floor-nav')).toBeHidden();
     await expect(page.locator('.floor-panel:visible')).toHaveCount(profile.study.totalSemesters);
     await ctx.close();
+  });
+});
+
+test.describe('TC-25 project architecture drawings and milestones (AC-08, AC-09)', () => {
+  test('each project opens an architecture drawing; the owner\'s part is marked @cross', async ({ page }) => {
+    await page.goto(url('projects', 'en'));
+    for (const [i, p] of profile.projects.entries()) {
+      const card = page.locator('.project-card').nth(i);
+      const svg = card.locator('svg.arch');
+      await expect(svg).toBeHidden();
+      await card.locator('summary').click();
+      await expect(svg).toBeVisible();
+      await expect(svg.locator('.arch-node')).toHaveCount(p.arch.nodes.length);
+      await expect(svg.locator('.arch-edge')).toHaveCount(p.arch.edges.length);
+      await expect(svg.locator('.arch-node.is-mine')).toHaveCount((p.arch.mine || []).length);
+      await expect(svg.locator('title')).toHaveText(strings.en.projects.items[p.id].archSummary);
+      await expect(card.locator('.arch-text')).toHaveText(strings.en.projects.items[p.id].archSummary);
+    }
+    // Opened drawings pass the accessibility scan too.
+    const found = (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze())
+      .violations.filter((v) => ['serious', 'critical'].includes(v.impact));
+    expect(found).toEqual([]);
+  });
+
+  test('milestones are listed in order with their status @cross', async ({ page }) => {
+    await page.goto(url('activities', 'ru'));
+    const items = page.locator('.milestones > li');
+    await expect(items).toHaveCount(profile.milestones.length);
+    for (const [i, m] of profile.milestones.entries()) {
+      await expect(items.nth(i)).toHaveClass(new RegExp(`is-${m.status}`));
+      await expect(items.nth(i).locator('.milestone-when')).toHaveText(strings.ru.activities.milestones[m.key].when);
+      await expect(items.nth(i).locator('.milestone-text')).toHaveText(strings.ru.activities.milestones[m.key].text);
+    }
+    await expect(page.locator('.milestone.is-current')).toHaveCount(1);
   });
 });
