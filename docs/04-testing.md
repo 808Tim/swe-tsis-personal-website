@@ -61,7 +61,7 @@ Result of the latest run (iteration 3, after the redesign, 6 December 2026): **1
 | TC-21 | No GPA value appears on any public page | Auto | `content.spec.mjs` | C | Pass |
 | TC-22 | No Content-Security-Policy violations or script errors on any page | Auto | `a11y.spec.mjs` | C | Pass |
 | TC-23 | Public pages and navigation work with JavaScript disabled; missing encrypted file shows a load error; without WebCrypto (plain HTTP) the progress page explains why | Auto | `responsive.spec.mjs`, `progress.spec.mjs` | C | Pass |
-| TC-24 | Study-path building: floor buttons and drawing select a semester and stay in sync; one panel shown at a time; arrow keys move between floors; statuses match the plan (built, scaffolding, outline); without JavaScript the drawing is static and all panels are listed | Auto | `content.spec.mjs` | C, F, W | Pass |
+| TC-24 | Study-path building: floor buttons and drawing select a semester and stay in sync; one panel shown at a time; arrow keys move between floors; with JavaScript the 3D model is shown and dragging turns it without selecting a floor; statuses match the plan (built, scaffolding, outline); without JavaScript the flat drawing is shown instead of the 3D model and all panels are listed | Auto | `content.spec.mjs` | C, F, W | Pass |
 | TC-25 | Projects: each card opens an architecture drawing with the right number of components and connections, the owner's part marked, and a text alternative; opened drawings pass axe. Activities: milestones in time order with their status | Auto | `content.spec.mjs` | C, F, W | Pass |
 
 C = Chrome, F = Firefox, W = WebKit.

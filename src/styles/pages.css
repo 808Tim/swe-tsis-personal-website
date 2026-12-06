@@ -52,7 +52,6 @@
   text-decoration: none;
 }
 .hero-building:hover span { text-decoration: underline; }
-.building--mini { width: 100%; max-width: 340px; height: auto; }
 
 .home-sections { display: grid; gap: var(--space-6); }
 .home-block { border-top: 2px solid var(--text); padding-top: var(--space-4); }
@@ -379,3 +378,210 @@
     white-space: nowrap;
   }
 }
+
+/* ---------- The building in real 3D (CSS 3D transforms) ----------
+   Education: shown by building.js; the SVG drawing is the fallback without JavaScript.
+   Home: a small decorative copy in the hero. */
+.campus-drawing.is-3d .building { display: none; }
+.b3d-scene {
+  --bw: 240px;   /* building width */
+  --bd: 130px;   /* depth */
+  --bh: 34px;    /* floor height */
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 500px;
+  padding-bottom: 84px;
+  perspective: 1100px;
+  perspective-origin: 50% 30%;
+}
+.campus .b3d-scene { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.campus .b3d-scene.is-dragging { cursor: grabbing; }
+.b3d-scene--mini { --bw: 170px; --bd: 96px; --bh: 23px; width: 100%; height: 330px; padding-bottom: 54px; }
+.b3d {
+  position: relative;
+  width: var(--bw);
+  height: calc(8 * var(--bh));
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, -16deg)) rotateY(var(--ry, -34deg));
+}
+.b3d-body { position: absolute; inset: 0; transform-style: preserve-3d; }
+.f3d,
+.b3d-plinth,
+.r3d {
+  --w: var(--bw);
+  --d: var(--bd);
+  --h: var(--bh);
+  position: absolute;
+  left: 0;
+  width: var(--w);
+  height: var(--h);
+  transform-style: preserve-3d;
+  transform-origin: 50% 100%;
+}
+.b3d-plinth { --w: calc(var(--bw) + 36px); --d: calc(var(--bd) + 36px); --h: 10px; left: -18px; bottom: -10px; --delay: 0.15s; }
+.b3d-plinth--low { --w: calc(var(--bw) + 64px); --d: calc(var(--bd) + 64px); left: -32px; bottom: -20px; --delay: 0s; }
+.f3d[data-sem="1"] { bottom: 0; --delay: 0.35s; }
+.f3d[data-sem="2"] { bottom: var(--bh); --delay: 0.55s; }
+.f3d[data-sem="3"] { bottom: calc(2 * var(--bh)); --delay: 0.75s; }
+.f3d[data-sem="4"] { bottom: calc(3 * var(--bh)); --delay: 0.95s; }
+.f3d[data-sem="5"] { bottom: calc(4 * var(--bh)); --delay: 1.2s; }
+.f3d[data-sem="6"] { bottom: calc(5 * var(--bh)); --delay: 1.75s; }
+.f3d[data-sem="7"] { bottom: calc(6 * var(--bh)); --delay: 1.9s; }
+.f3d[data-sem="8"] { bottom: calc(7 * var(--bh)); --delay: 2.05s; }
+
+.face { position: absolute; display: block; box-sizing: border-box; border: 1px solid var(--window); }
+.face-front,
+.face-back { left: 0; top: 0; width: var(--w); height: var(--h); }
+.face-front { transform: translateZ(calc(var(--d) / 2)); }
+.face-back { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+.face-left,
+.face-right { top: 0; left: calc((var(--w) - var(--d)) / 2); width: var(--d); height: var(--h); }
+.face-left { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+.face-right { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
+.face-top { left: 0; top: calc((var(--h) - var(--d)) / 2); width: var(--w); height: var(--d); transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); }
+
+/* Built floors: stone with a row of windows. */
+.f3d.is-done .face-front,
+.f3d.is-done .face-back,
+.f3d.is-done .face-left,
+.f3d.is-done .face-right {
+  background:
+    linear-gradient(to bottom, var(--stone) 0 28%, transparent 28% 72%, var(--stone) 72%),
+    repeating-linear-gradient(to right, var(--stone) 0 12px, var(--window) 12px 30px, var(--stone) 30px 38px);
+}
+/* Ground floor: an entrance with columns in the middle of the front. */
+.f3d[data-sem="1"].is-done .face-front {
+  background:
+    linear-gradient(to bottom, var(--stone) 0 18%, transparent 18%),
+    repeating-linear-gradient(to right, var(--stone-top) 0 6px, var(--window) 6px 19px) 50% 0 / 46% 100% no-repeat,
+    linear-gradient(to bottom, var(--stone) 0 28%, transparent 28% 72%, var(--stone) 72%),
+    repeating-linear-gradient(to right, var(--stone) 0 12px, var(--window) 12px 30px, var(--stone) 30px 38px);
+}
+.f3d.is-done .face-left,
+.f3d.is-done .face-right { filter: brightness(0.86); }
+.f3d.is-done .face-top,
+.b3d-plinth .face { background: var(--stone-top); }
+.b3d-plinth .face-left,
+.b3d-plinth .face-right { filter: brightness(0.86); }
+
+/* Current floor: half-built stone with scaffolding braces. */
+.f3d.is-current .face {
+  border-color: var(--scaffold);
+  background:
+    repeating-linear-gradient(60deg, transparent 0 22px, var(--scaffold) 22px 25px),
+    color-mix(in srgb, var(--stone) 45%, transparent);
+}
+.f3d.is-current .face-top { background: color-mix(in srgb, var(--stone-top) 45%, transparent); }
+
+/* Planned floors: blueprint outlines only. */
+.f3d.is-planned .face { background: transparent; border: 1.5px dashed var(--accent); }
+
+/* Gable roof: slopes at 30 degrees, triangles at both ends. */
+.r3d { --h: calc(var(--bd) * 0.2887); bottom: calc(8 * var(--bh)); --delay: 2.25s; }
+.roof-slope {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: var(--w);
+  height: calc(var(--d) * 0.57735);
+  box-sizing: border-box;
+  transform-origin: 50% 100%;
+}
+.roof-front { transform: translateZ(calc(var(--d) / 2)) rotateX(60deg); }
+.roof-back { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)) rotateX(60deg); }
+.roof-gable {
+  position: absolute;
+  top: 0;
+  left: calc((var(--w) - var(--d)) / 2);
+  width: var(--d);
+  height: var(--h);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.roof-left { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+.roof-right { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
+.r3d.is-planned .roof-slope { border: 1.5px dashed var(--accent); background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.r3d.is-planned .roof-gable { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.r3d:not(.is-planned) .roof-slope { background: var(--stone-top); border: 1px solid var(--window); }
+.r3d:not(.is-planned) .roof-gable { background: var(--stone); }
+
+.campus.is-interactive .f3d { cursor: pointer; }
+.f3d.is-hover .face-front,
+.f3d.is-hover .face-right,
+.f3d.is-selected .face-front,
+.f3d.is-selected .face-right { outline: 3px solid var(--accent); outline-offset: -2px; }
+.f3d.is-planned.is-selected .face { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+
+.b3d-hint { margin: 12px 0 0; text-align: center; font-size: 0.875rem; color: var(--muted); }
+
+@media (max-width: 599px) {
+  .b3d-scene { --bw: 190px; --bd: 104px; --bh: 28px; height: 400px; padding-bottom: 60px; }
+  .b3d-scene--mini { --bw: 160px; --bd: 90px; --bh: 22px; height: 310px; padding-bottom: 50px; }
+}
+
+/* ---------- Load and reveal motion ----------
+   One assembly sequence for the building: the steps are laid, built floors are set
+   down from above one by one, the current floor grows inside its scaffolding, the
+   planned floors and the roof are traced in, while the model turns into its resting
+   angle. Opacity is animated on the faces only: opacity on a 3D group would flatten it. */
+@media (prefers-reduced-motion: no-preference) {
+  .b3d-body { animation: b3d-turn 2.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .b3d-scene--mini .b3d-body {
+    animation: b3d-turn 2.6s cubic-bezier(0.2, 0.7, 0.2, 1) both, b3d-sway 12s ease-in-out 2.6s infinite;
+  }
+  .b3d-plinth { animation: b3d-lay 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) var(--delay) both; }
+  .f3d.is-done { animation: b3d-place 0.6s cubic-bezier(0.25, 0.8, 0.3, 1) var(--delay) both; }
+  .f3d.is-current { animation: b3d-grow 0.8s cubic-bezier(0.3, 0.7, 0.3, 1) var(--delay) both; }
+  .f3d.is-planned,
+  .r3d { animation: b3d-settle 0.5s ease-out var(--delay) both; }
+  .b3d-plinth .face,
+  .f3d .face,
+  .r3d > span { animation: b3d-fade 0.35s ease var(--delay) both; }
+  .f3d.is-planned .face,
+  .r3d > span { animation-duration: 0.6s; }
+
+  /* Education: the selected semester's panel slides in. */
+  .campus.is-interactive .floor-panel:not([hidden]) { animation: panel-in 0.35s ease-out both; }
+
+  /* Projects: an opened drawing assembles; boxes first, then the arrows are drawn. */
+  .project-arch[open] .arch-group { animation: b3d-fade 0.4s ease both; }
+  .project-arch[open] .arch-node { animation: node-in 0.4s cubic-bezier(0.2, 0.8, 0.3, 1) 0.05s both; transform-box: fill-box; transform-origin: center; }
+  .project-arch[open] .arch-node.is-mine { animation-delay: 0.2s; }
+  .project-arch[open] .arch-edge line { stroke-dasharray: 1; animation: line-draw 0.5s ease-out 0.4s both; }
+  .project-arch[open] .arch-edge { animation: b3d-fade 0.4s ease 0.35s both; }
+
+  /* Activities: the timeline is drawn, then each milestone is marked in order. */
+  .milestones::before { animation: line-grow-y 0.9s cubic-bezier(0.3, 0.7, 0.3, 1) 0.1s both; transform-origin: top; }
+  .milestone-mark { animation: mark-in 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) var(--m) both; }
+  .milestone-when,
+  .milestone-text { animation: b3d-fade 0.4s ease var(--m) both; }
+  .milestone:nth-child(1) { --m: 0.25s; }
+  .milestone:nth-child(2) { --m: 0.37s; }
+  .milestone:nth-child(3) { --m: 0.49s; }
+  .milestone:nth-child(4) { --m: 0.61s; }
+  .milestone:nth-child(5) { --m: 0.73s; }
+  .milestone:nth-child(6) { --m: 0.85s; }
+  .milestone:nth-child(7) { --m: 0.97s; }
+  .milestone:nth-child(n+8) { --m: 1.09s; }
+
+  /* Progress: after unlocking, the line is drawn and the points follow. */
+  .chart-line { stroke-dasharray: 1; animation: line-draw 1s ease-out 0.1s both; }
+  .chart-point,
+  .chart-value { animation: b3d-fade 0.3s ease 0.9s both; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 960px) {
+  .milestones::before { animation-name: line-grow-x; transform-origin: left; }
+}
+@keyframes b3d-turn { from { transform: rotateY(-55deg); } to { transform: none; } }
+@keyframes b3d-sway { 0%, 100% { transform: none; } 50% { transform: rotateY(16deg); } }
+@keyframes b3d-lay { from { transform: translate3d(0, 14px, 0); } to { transform: none; } }
+@keyframes b3d-place { from { transform: translate3d(0, -110px, 0); } to { transform: none; } }
+@keyframes b3d-grow { from { transform: scaleY(0.02); } to { transform: none; } }
+@keyframes b3d-settle { from { transform: translate3d(0, -18px, 0); } to { transform: none; } }
+@keyframes b3d-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes panel-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes node-in { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
+@keyframes line-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes line-grow-y { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes line-grow-x { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes mark-in { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: none; } }

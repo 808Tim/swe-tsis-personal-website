@@ -1,6 +1,6 @@
 import { esc, each, num, icons } from './helpers.mjs';
 import { creditProgress } from './home.mjs';
-import { semesterList, termLabel, buildingSvg } from './building.mjs';
+import { semesterList, termLabel, buildingSvg, building3d } from './building.mjs';
 
 function subjectCard(ctx, id) {
   const { t, profile } = ctx;
@@ -59,7 +59,7 @@ export function education(ctx) {
     <p class="muted">${esc(t('education.buildingText'))}</p>
   </div>
   <div class="campus-stage">
-    <div class="campus-drawing">${buildingSvg(ctx, sems)}</div>
+    <div class="campus-drawing">${buildingSvg(ctx, sems)}${building3d(ctx, sems)}<p class="b3d-hint" hidden>${esc(t('education.rotateHint'))}</p></div>
     <nav class="floor-nav" aria-label="${esc(t('education.floorsLabel'))}" hidden>
       <ol class="floor-list">
         ${each(top, (s) => `<li><button type="button" class="floor-btn is-${s.status}" data-sem="${s.n}" aria-controls="sem-${s.n}" aria-pressed="false">

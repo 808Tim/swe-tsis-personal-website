@@ -53,7 +53,7 @@ export function archSvg(ctx, project) {
 
   const edges = each(arch.edges, (e) => {
     const p = edgePath(nodes[e.from], nodes[e.to]);
-    return `<g class="arch-edge"><line x1="${p.x1}" y1="${p.y1}" x2="${p.x2}" y2="${p.y2}" marker-end="url(#${marker})"/>
+    return `<g class="arch-edge"><line pathLength="1" x1="${p.x1}" y1="${p.y1}" x2="${p.x2}" y2="${p.y2}" marker-end="url(#${marker})"/>
       <text x="${p.lx}" y="${p.ly}" text-anchor="${p.anchor}">${esc(t(`projects.edges.${e.label}`))}</text></g>`;
   });
 

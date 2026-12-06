@@ -418,6 +418,37 @@ The floor buttons and the drawing are kept in sync: selecting either one shows t
 panel, and up/down arrow keys move between floors. The drawing itself is `role="img"` with a text
 alternative that states the progress in words.
 
+Addendum (later in iteration 3): the owner asked whether the building could be a real 3D model.
+A fourth option was added on top of the SVG instead of replacing it:
+
+| Option | Pros | Cons |
+|---|---|---|
+| **CSS 3D transforms: each floor is a box of five faces, turned by dragging (chosen)** | Real perspective and rotation with no library and no assets; colours and statuses are the same as in the SVG; runs in all three engines; the SVG stays as the fallback without JavaScript or without 3D support | Boxes only (no roof shapes or textures); the faces are drawn with CSS gradients |
+| WebGL (three.js) | Lighting, any shape | See above: library, asset, accessibility |
+
+`building.js` shows the 3D scene only when JavaScript runs and `CSS.supports('transform-style',
+'preserve-3d')` is true; otherwise the static SVG drawing stays. Rotation is written through
+`element.style.setProperty`, which the CSP allows (no inline style attributes in the HTML). A
+drag of more than 5 px does not count as a click on a floor. The floor buttons remain the
+keyboard path, and the scene keeps `role="img"` with the same text alternative.
+
+The 3D model also has a gable roof, two steps and an entrance with columns, like the flat
+drawing, and replaces the flat drawing in the Home hero (there it is decorative and sways
+slowly). Motion was revised at the owner's request ("objects should load, not just appear"):
+
+- Education and Home: one assembly sequence of about 2.5 s. The steps are laid, built floors are
+  set down from above one by one, the current floor grows inside its scaffolding, planned floors
+  and the roof are traced in, and the model turns into its resting angle. Opacity is animated on
+  the faces only, because opacity on a 3D group flattens it.
+- Projects: an opened architecture drawing assembles (boxes, then arrows drawn).
+- Activities: the timeline line is drawn and the milestones are marked in order.
+- Progress: after unlocking, the chart line is drawn and the points follow.
+- Education: the selected semester's panel slides in.
+
+All motion is inside `@media (prefers-reduced-motion: no-preference)`; with reduced motion every
+object is shown in its final state at once. Section-by-section fade-ins were deliberately not
+added: motion is kept for objects that are built or drawn.
+
 **DD-07 — One self-hosted typeface instead of system fonts**
 
 | Option | Pros | Cons |

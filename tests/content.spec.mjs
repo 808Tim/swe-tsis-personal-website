@@ -78,6 +78,10 @@ test.describe('TC-24 study-path building (FR-04, AC-06, AC-07)', () => {
     await page.goto(url('education', 'en'));
     await expect(page.locator('.building .floor')).toHaveCount(sems);
     await expect(page.locator('.floor-btn')).toHaveCount(sems);
+    // With JavaScript the 3D model replaces the flat drawing.
+    await expect(page.locator('.b3d-scene')).toBeVisible();
+    await expect(page.locator('.b3d .f3d')).toHaveCount(sems);
+    await expect(page.locator('.b3d-hint')).toHaveText(strings.en.education.rotateHint);
     // Nothing is selected at first; a hint invites the visitor to pick a floor.
     await expect(page.locator('.floor-btn[aria-pressed="true"]')).toHaveCount(0);
     await expect(page.locator('.floor-panel:visible')).toHaveCount(0);
@@ -92,10 +96,19 @@ test.describe('TC-24 study-path building (FR-04, AC-06, AC-07)', () => {
     await page.locator('.floor-btn[data-sem="2"]').click();
     await expect(page.locator('#sem-2')).toBeVisible();
     await expect(page.locator(`#sem-${latest}`)).toBeHidden();
-    await expect(page.locator('.building .floor[data-sem="2"]')).toHaveClass(/is-selected/);
+    await expect(page.locator('.b3d .f3d[data-sem="2"]')).toHaveClass(/is-selected/);
 
-    // Clicking a floor in the drawing selects it and moves focus to its button.
-    await page.locator('.building .floor[data-sem="7"] .f-front').click({ force: true });
+    // Dragging turns the model and does not select a floor.
+    const box = await page.locator('.b3d-scene').boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 2 + 120, box.y + box.height / 2, { steps: 6 });
+    await page.mouse.up();
+    await expect(page.locator('.b3d')).toHaveAttribute('style', /--ry/);
+    await expect(page.locator('#sem-2')).toBeVisible();
+
+    // Clicking a floor in the model selects it and moves focus to its button.
+    await page.locator('.b3d .f3d[data-sem="7"] .face-front').click({ force: true });
     await expect(page.locator('#sem-7')).toBeVisible();
     await expect(page.locator('.floor-btn[data-sem="7"]')).toBeFocused();
 
@@ -122,6 +135,8 @@ test.describe('TC-24 study-path building (FR-04, AC-06, AC-07)', () => {
     const page = await ctx.newPage();
     await page.goto(url('education', 'kk'));
     await expect(page.locator('.floor-nav')).toBeHidden();
+    await expect(page.locator('.building')).toBeVisible();
+    await expect(page.locator('.b3d-scene')).toBeHidden();
     await expect(page.locator('.floor-panel:visible')).toHaveCount(profile.study.totalSemesters);
     await ctx.close();
   });

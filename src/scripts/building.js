@@ -8,7 +8,7 @@
   var nav = root.querySelector('.floor-nav');
   var buttons = Array.prototype.slice.call(root.querySelectorAll('.floor-btn'));
   var panels = root.querySelectorAll('.floor-panel');
-  var floors = root.querySelectorAll('.building .floor');
+  var floors = root.querySelectorAll('.building .floor, .b3d .f3d');
   var hint = root.querySelector('.floor-hint');
 
   nav.hidden = false;
@@ -49,9 +49,49 @@
     });
   });
 
+  // 3D model: turn it by dragging (mouse, pen or finger). A drag is not a click.
+  var scene = root.querySelector('.b3d-scene');
+  var model = scene && scene.querySelector('.b3d');
+  var moved = false;
+  if (model && window.CSS && CSS.supports && CSS.supports('transform-style', 'preserve-3d')) {
+    scene.hidden = false;
+    root.querySelector('.campus-drawing').classList.add('is-3d');
+    root.querySelector('.b3d-hint').hidden = false;
+    var ry = -34;
+    var rx = -16;
+    var start = null;
+    var clamp = function (v, lo, hi) { return Math.max(lo, Math.min(hi, v)); };
+    var apply = function () {
+      model.style.setProperty('--ry', ry + 'deg');
+      model.style.setProperty('--rx', rx + 'deg');
+    };
+    scene.addEventListener('pointerdown', function (e) {
+      start = { x: e.clientX, y: e.clientY, ry: ry, rx: rx };
+      moved = false;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!start) return;
+      var dx = e.clientX - start.x;
+      var dy = e.clientY - start.y;
+      if (Math.abs(dx) + Math.abs(dy) > 5) {
+        moved = true;
+        scene.classList.add('is-dragging');
+      }
+      ry = clamp(start.ry + dx * 0.45, -120, 60);
+      rx = clamp(start.rx - dy * 0.25, -40, -4);
+      apply();
+    });
+    var stop = function () { start = null; scene.classList.remove('is-dragging'); };
+    window.addEventListener('pointerup', stop);
+    window.addEventListener('pointercancel', stop);
+  }
+
   each(floors, function (f) {
     var n = f.getAttribute('data-sem');
-    f.addEventListener('click', function () { select(n, true); });
+    f.addEventListener('click', function () {
+      if (moved) { moved = false; return; }
+      select(n, true);
+    });
     f.addEventListener('mouseenter', function () { hover(n, true); });
     f.addEventListener('mouseleave', function () { hover(n, false); });
   });

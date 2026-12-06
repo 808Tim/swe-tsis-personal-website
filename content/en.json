@@ -107,7 +107,8 @@
     "floorPlanned": "This semester is still ahead.",
     "floorsLabel": "Choose a semester",
     "seePath": "See the study path",
-    "floorHint": "Select a floor to see the subjects of that semester."
+    "floorHint": "Select a floor to see the subjects of that semester.",
+    "rotateHint": "Drag to turn the building."
   },
   "subjects": {
     "s1": {

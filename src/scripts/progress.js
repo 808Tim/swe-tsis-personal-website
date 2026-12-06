@@ -110,7 +110,7 @@
       svg.appendChild(el('text', { x: left - 10, y: y(g) + 4, class: 'chart-axis', 'text-anchor': 'end' }, g.toFixed(1)));
     }
     var points = list.map(function (s, i) { return x(i) + ',' + y(s.gpa); }).join(' ');
-    svg.appendChild(el('polyline', { points: points, class: 'chart-line' }));
+    svg.appendChild(el('polyline', { points: points, pathLength: 1, class: 'chart-line' }));
     list.forEach(function (s, i) {
       svg.appendChild(el('circle', { cx: x(i), cy: y(s.gpa), r: 5, class: 'chart-point' }));
       svg.appendChild(el('text', { x: x(i), y: y(s.gpa) - 12, class: 'chart-value', 'text-anchor': 'middle' }, s.gpa.toFixed(2)));

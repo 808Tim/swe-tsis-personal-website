@@ -94,3 +94,31 @@ export function buildingSvg(ctx, sems, { labels = true, className = 'building' }
     <text class="b-year" x="${X0 - 18}" y="${yRoof - 6}" text-anchor="end">${last}</text>` : ''}
   </svg>`;
 }
+
+// The same building as real 3D boxes (CSS 3D transforms). Each floor has front,
+// back, two side and top faces; a gable roof and two steps complete it.
+// On Education it starts hidden and building.js shows it instead of the flat
+// drawing (which stays for visitors without JavaScript); on Home it is decorative.
+const FACES = '<span class="face face-front"></span><span class="face face-back"></span><span class="face face-left"></span><span class="face face-right"></span><span class="face face-top"></span>';
+
+export function building3d(ctx, sems, { mini = false } = {}) {
+  const { t } = ctx;
+  const done = sems.filter((s) => s.status === 'done').length;
+  const current = sems.find((s) => s.status === 'current');
+  const caption = t('education.buildingCaption', { total: sems.length, done, current: current ? current.n : '' });
+  const last = sems[sems.length - 1];
+  const a11y = mini ? 'aria-hidden="true"' : `role="img" aria-label="${esc(caption)}" hidden`;
+  return `<div class="b3d-scene${mini ? ' b3d-scene--mini' : ''}" ${a11y}>
+      <div class="b3d">
+        <div class="b3d-body">
+          <div class="b3d-plinth b3d-plinth--low">${FACES}</div>
+          <div class="b3d-plinth">${FACES}</div>
+          ${each(sems, (s) => `<div class="f3d is-${s.status}" data-sem="${s.n}">${FACES}</div>`)}
+          <div class="r3d is-${last.status}">
+            <span class="roof-slope roof-front"></span><span class="roof-slope roof-back"></span>
+            <span class="roof-gable roof-left"></span><span class="roof-gable roof-right"></span>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}

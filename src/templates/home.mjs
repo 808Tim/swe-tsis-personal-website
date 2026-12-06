@@ -1,5 +1,5 @@
 import { esc, each, num, icons } from './helpers.mjs';
-import { semesterList, buildingSvg } from './building.mjs';
+import { semesterList, building3d } from './building.mjs';
 
 export function creditProgress(ctx) {
   const { t, profile } = ctx;
@@ -28,7 +28,7 @@ export function home(ctx) {
     </div>
   </div>
   <a class="hero-building" href="${esc(url('education', lang))}">
-    ${buildingSvg(ctx, semesterList(profile), { labels: false, className: 'building building--mini' })}
+    ${building3d(ctx, semesterList(profile), { mini: true })}
     <span>${esc(t('education.seePath'))}</span>
   </a>
 </section>
