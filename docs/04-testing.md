@@ -32,8 +32,8 @@ npm run check                             # release checks (no placeholders, rea
 
 ## 2. Test cases and results
 
-Result of the latest run (iteration 3, after the redesign, 6 December 2026): **142 passed,
-0 failed** (Chrome 85, Firefox 25, WebKit 25, screenshot generation 7). Log:
+Result of the latest run (iteration 3, after the redesign, 6 December 2026): **145 passed,
+0 failed** (Chrome 88, Firefox 25, WebKit 25, screenshot generation 7). Log:
 `evidence/test-logs/iteration-3-run.txt`. Static checks: passed in development mode.
 
 | TC | Description | Type | Spec / tool | Browsers | Result |
@@ -57,7 +57,7 @@ Result of the latest run (iteration 3, after the redesign, 6 December 2026): **1
 | TC-17 | Cross-browser run of all `@cross` tests | Auto | Playwright projects | C, F, W | Pass |
 | TC-18 | Live site: HTTPS, HTTP redirect, security headers, encoding, mobile layout, automated suite on the public URL | Manual + auto | Section 6 | C, owner's phone | Pass, with host limitations L-1 to L-4 |
 | TC-19 | Manual test with another person (five tasks) | Manual | Section 5 | Their device | Pending |
-| TC-20 | Education timeline and subjects per semester with descriptions and credits; project cards with technologies and safe external links; three labelled activity sections | Auto | `content.spec.mjs` | C | Pass |
+| TC-20 | Education timeline and subjects per semester with descriptions and credits; full curriculum of every semester with credit totals (240 in four years); project cards with technologies and safe external links; three labelled activity sections | Auto | `content.spec.mjs` | C | Pass |
 | TC-21 | No GPA value appears on any public page | Auto | `content.spec.mjs` | C | Pass |
 | TC-22 | No Content-Security-Policy violations or script errors on any page | Auto | `a11y.spec.mjs` | C | Pass |
 | TC-23 | Public pages and navigation work with JavaScript disabled; missing encrypted file shows a load error; without WebCrypto (plain HTTP) the progress page explains why | Auto | `responsive.spec.mjs`, `progress.spec.mjs` | C | Pass |

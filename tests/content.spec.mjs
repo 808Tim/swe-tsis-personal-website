@@ -30,6 +30,20 @@ test.describe('TC-20 content pages', () => {
       await expect(page.locator('progress').first()).toHaveAttribute('max', String(profile.credits.total));
     });
 
+    test(`every semester lists its curriculum with credit totals — ${lang} (AC-06)`, async ({ page }) => {
+      await page.goto(url('education', lang));
+      for (const [i, rows] of profile.curriculum.entries()) {
+        const plan = page.locator(`#sem-${i + 1} table.plan`);
+        await expect(plan.locator('caption')).toHaveText(strings[lang].education.planTitle);
+        await expect(plan.locator('tbody tr')).toHaveCount(rows.length);
+        const total = rows.reduce((sum, r) => sum + r.credits, 0);
+        await expect(plan.locator('tfoot td')).toHaveText(String(total));
+        await expect(plan.locator('tr.is-featured')).toHaveCount(rows.filter((r) => r.subject).length);
+      }
+      // The four years of the curriculum add up to 240 credits.
+      expect(profile.curriculum.flat().reduce((sum, r) => sum + r.credits, 0)).toBe(240);
+    });
+
     test(`project cards and safe external links — ${lang} (AC-08)`, async ({ page }) => {
       await page.goto(url('projects', lang));
       const cards = page.locator('.project-card');

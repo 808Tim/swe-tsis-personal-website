@@ -15,23 +15,49 @@ function subjectCard(ctx, id) {
 
 const STATUS_KEY = { done: 'statusDone', current: 'statusCurrent', planned: 'statusPlanned' };
 
+// Full plan of one semester from the curriculum (profile.json "curriculum").
+// Rows that are described above as subject cards are marked.
+function planTable(ctx, sem) {
+  const { t, profile } = ctx;
+  const rows = (profile.curriculum || [])[sem.n - 1] || [];
+  if (!rows.length) return '';
+  const total = rows.reduce((sum, r) => sum + r.credits, 0);
+  const body = each(rows, (r) => {
+    const subj = r.subject ? profile.subjects[r.subject] : null;
+    let name;
+    if (subj) name = t(`subjects.${r.subject}.name`);
+    else if (r.elective) name = t('education.elective', { n: r.elective });
+    else name = t(`courses.${r.key}`);
+    const meta = [subj ? subj.code : r.code, subj && r.elective ? t('education.electiveOf', { n: r.elective }) : '', t(`education.control.${r.control}`)]
+      .filter(Boolean).join(', ');
+    return `<tr class="${subj ? 'is-featured' : r.elective ? 'is-elective' : ''}">
+              <th scope="row"><span class="plan-name">${esc(name)}</span><span class="plan-meta">${esc(meta)}</span></th>
+              <td>${esc(r.credits)}</td>
+            </tr>`;
+  });
+  return `<table class="plan">
+          <caption>${esc(t('education.planTitle'))}</caption>
+          <thead><tr><th scope="col">${esc(t('education.planSubject'))}</th><th scope="col">${esc(t('education.planCredits'))}</th></tr></thead>
+          <tbody>${body}</tbody>
+          <tfoot><tr><th scope="row">${esc(t('education.planTotal'))}</th><td>${esc(total)}</td></tr></tfoot>
+        </table>`;
+}
+
 // One panel per semester. Without JavaScript all panels are shown in order;
 // building.js shows only the selected one.
 function panel(ctx, sem) {
   const { t } = ctx;
   const meta = `${termLabel(t, sem)}, ${t(`education.${STATUS_KEY[sem.status]}`)}`;
-  let body;
-  if (sem.subjects.length) {
-    body = `<ul class="subject-grid">${each(sem.subjects, (id) => subjectCard(ctx, id))}</ul>`;
-  } else {
-    const key = sem.status === 'done' ? 'floorNoSubjects' : sem.status === 'current' ? 'floorCurrent' : 'floorPlanned';
-    body = `<p class="muted">${esc(t(`education.${key}`))}</p>`;
-  }
+  const cards = sem.subjects.length
+    ? `<ul class="subject-grid">${each(sem.subjects, (id) => subjectCard(ctx, id))}</ul>` : '';
+  const note = sem.status === 'current' ? 'floorCurrent' : sem.status === 'planned' ? 'floorPlanned' : '';
   const cls = sem.subjects.length ? 'floor-panel semester' : 'floor-panel';
   return `<section class="${cls} is-${sem.status}" id="sem-${sem.n}" data-sem="${sem.n}" aria-labelledby="sem-${sem.n}-title">
         <h3 id="sem-${sem.n}-title">${esc(t('education.semester', { n: sem.n }))}</h3>
         <p class="floor-meta">${esc(meta)}</p>
-        ${body}
+        ${note ? `<p class="muted">${esc(t(`education.${note}`))}</p>` : ''}
+        ${cards}
+        ${planTable(ctx, sem)}
       </section>`;
 }
 
@@ -74,6 +100,7 @@ export function education(ctx) {
   <div class="floor-panels">
     ${each(sems, (s) => panel(ctx, s))}
   </div>
+  <p class="muted small plan-source">${esc(t('education.planSource'))}</p>
 </section>
 
 <div class="education-aside">

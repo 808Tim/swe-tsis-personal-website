@@ -102,13 +102,26 @@
     "statusPlanned": "planned",
     "fall": "Fall {y}",
     "spring": "Spring {y}",
-    "floorNoSubjects": "The subjects of this semester are not listed on this website.",
-    "floorCurrent": "This semester is in progress. Its subjects will appear here once it is completed.",
-    "floorPlanned": "This semester is still ahead.",
+    "floorCurrent": "This semester is in progress.",
+    "floorPlanned": "This semester is still ahead; the electives are not chosen yet.",
     "floorsLabel": "Choose a semester",
     "seePath": "See the study path",
     "floorHint": "Select a floor to see the subjects of that semester.",
-    "rotateHint": "Drag to turn the building."
+    "rotateHint": "Drag to turn the building.",
+    "planTitle": "Curriculum of the semester",
+    "planSubject": "Subject",
+    "planCredits": "Credits",
+    "planTotal": "Total",
+    "planSource": "Source: KBTU working curriculum, programme 6B06102, intake 2024.",
+    "elective": "Elective course {n}",
+    "electiveOf": "elective course {n}",
+    "control": {
+      "exam": "exam",
+      "pass": "pass/fail test",
+      "report": "report",
+      "defense": "defence",
+      "stateExam": "state exam"
+    }
   },
   "subjects": {
     "s1": {
@@ -275,5 +288,35 @@
   },
   "root": {
     "choose": "Choose a language"
+  },
+  "courses": {
+    "pp1": "Programming Principles 1",
+    "calc1": "Calculus 1",
+    "eng": "Foreign Language (English, levels A0–C1)",
+    "socpol": "Socio-Political Knowledge Module (political science, sociology, cultural studies, psychology)",
+    "linalg": "Linear Algebra for Engineers",
+    "ict": "Information and Communication Technology",
+    "pp2": "Programming Principles 2",
+    "calc2": "Calculus 2",
+    "histkz": "History of Kazakhstan",
+    "discrete": "Discrete Structures",
+    "stats": "Statistics",
+    "db": "Databases",
+    "physics1": "Physics 1",
+    "kazrus": "Kazakh (Russian) Language (A0–C2)",
+    "pe": "Physical Education",
+    "oop": "Object-Oriented Programming and Design",
+    "philosophy": "Philosophy",
+    "diffeq": "Differential Equations",
+    "swe": "Software Engineering",
+    "electrical": "Foundations of Electrical Engineering 1",
+    "compArch": "Computer Architecture",
+    "itnet": "IT Infrastructure and Computer Networks",
+    "electronics": "Electronics and Digital Design",
+    "cyber": "Cyber Security Fundamentals",
+    "iot": "Internet of Things and Embedded Systems",
+    "indIntern": "Industrial Internship",
+    "preIntern": "Pre-diploma Internship",
+    "final": "Final Attestation"
   }
 }

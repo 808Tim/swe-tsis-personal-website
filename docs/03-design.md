@@ -445,6 +445,11 @@ slowly). Motion was revised at the owner's request ("objects should load, not ju
 - Progress: after unlocking, the chart line is drawn and the points follow.
 - Education: the selected semester's panel slides in.
 
+Each semester panel also lists the full plan of that semester from the KBTU working
+curriculum (programme 6B06102, intake 2024) as a table with codes, credits, assessment and the
+total; the subjects described in cards are marked in it. The data is in `profile.json`
+(`curriculum`) and the course names in `content/*.json` (`courses`).
+
 All motion is inside `@media (prefers-reduced-motion: no-preference)`; with reduced motion every
 object is shown in its final state at once. Section-by-section fade-ins were deliberately not
 added: motion is kept for objects that are built or drawn.

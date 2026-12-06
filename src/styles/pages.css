@@ -204,6 +204,20 @@
 .subject-card h4 { margin-bottom: var(--space-1); }
 .subject-code { font-size: 0.8125rem; color: var(--muted); margin-bottom: var(--space-2); }
 .subject-card .credits { margin: 0; font-size: 0.875rem; font-weight: 600; color: var(--accent); }
+.floor-panel .subject-grid + .plan { margin-top: var(--space-5); }
+.plan { width: 100%; max-width: 760px; border-collapse: collapse; font-size: 0.9375rem; }
+.plan caption { text-align: left; font-weight: 650; font-size: 1.0625rem; margin-bottom: var(--space-2); }
+.plan th, .plan td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.plan thead th { font-size: 0.8125rem; font-weight: 600; color: var(--muted); border-bottom: 2px solid var(--text); }
+.plan td, .plan thead th:last-child { text-align: right; width: 5.5rem; font-variant-numeric: tabular-nums; }
+.plan tbody th { font-weight: 400; }
+.plan-name { display: block; }
+.plan-meta { display: block; font-size: 0.8125rem; color: var(--muted); margin-top: 2px; }
+.plan tr.is-featured th { box-shadow: inset 3px 0 0 var(--accent); }
+.plan tr.is-featured .plan-name { font-weight: 650; }
+.plan tr.is-elective .plan-name { color: var(--muted); }
+.plan tfoot th, .plan tfoot td { font-weight: 700; border-bottom: 0; border-top: 2px solid var(--text); }
+.plan-source { margin-top: var(--space-4); }
 
 .education-aside { display: grid; gap: var(--space-4); }
 .aside-block { padding: var(--space-5); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
@@ -390,14 +404,14 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  height: 500px;
-  padding-bottom: 84px;
+  height: 530px;
+  padding-bottom: 116px;
   perspective: 1100px;
   perspective-origin: 50% 30%;
 }
 .campus .b3d-scene { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .campus .b3d-scene.is-dragging { cursor: grabbing; }
-.b3d-scene--mini { --bw: 170px; --bd: 96px; --bh: 23px; width: 100%; height: 330px; padding-bottom: 54px; }
+.b3d-scene--mini { --bw: 170px; --bd: 96px; --bh: 23px; width: 100%; height: 370px; padding-bottom: 92px; }
 .b3d {
   position: relative;
   width: var(--bw);
@@ -506,17 +520,17 @@
 .r3d:not(.is-planned) .roof-gable { background: var(--stone); }
 
 .campus.is-interactive .f3d { cursor: pointer; }
-.f3d.is-hover .face-front,
-.f3d.is-hover .face-right,
-.f3d.is-selected .face-front,
-.f3d.is-selected .face-right { outline: 3px solid var(--accent); outline-offset: -2px; }
+.f3d.is-hover .face,
+.f3d.is-selected .face { outline: 3px solid var(--accent); outline-offset: -2px; }
 .f3d.is-planned.is-selected .face { background: color-mix(in srgb, var(--accent) 14%, transparent); }
 
 .b3d-hint { margin: 12px 0 0; text-align: center; font-size: 0.875rem; color: var(--muted); }
 
 @media (max-width: 599px) {
-  .b3d-scene { --bw: 190px; --bd: 104px; --bh: 28px; height: 400px; padding-bottom: 60px; }
-  .b3d-scene--mini { --bw: 160px; --bd: 90px; --bh: 22px; height: 310px; padding-bottom: 50px; }
+  .b3d-scene { --bw: 190px; --bd: 104px; --bh: 28px; height: 430px; padding-bottom: 90px; }
+  .plan td, .plan thead th:last-child { width: 3.5rem; }
+  .plan th, .plan td { padding: 10px 8px; }
+  .b3d-scene--mini { --bw: 160px; --bd: 90px; --bh: 22px; height: 350px; padding-bottom: 86px; }
 }
 
 /* ---------- Load and reveal motion ----------

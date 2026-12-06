@@ -215,5 +215,285 @@
       "key": "graduation",
       "status": "planned"
     }
+  ],
+  "curriculum": [
+    [
+      {
+        "key": "pp1",
+        "code": "CSCI 1103",
+        "credits": 6,
+        "control": "exam"
+      },
+      {
+        "key": "calc1",
+        "code": "MAT 1245",
+        "credits": 5,
+        "control": "exam"
+      },
+      {
+        "key": "eng",
+        "code": "LAN 1194–1199",
+        "credits": 5,
+        "control": "exam"
+      },
+      {
+        "key": "socpol",
+        "code": "HUM 1141",
+        "credits": 8,
+        "control": "exam"
+      },
+      {
+        "key": "linalg",
+        "code": "MATH 1203",
+        "credits": 5,
+        "control": "exam"
+      },
+      {
+        "key": "ict",
+        "code": "INFT 1101",
+        "credits": 5,
+        "control": "exam"
+      }
+    ],
+    [
+      {
+        "key": "pp2",
+        "code": "CSCI 1204",
+        "credits": 6,
+        "control": "exam"
+      },
+      {
+        "key": "calc2",
+        "code": "MAT 1246",
+        "credits": 5,
+        "control": "exam"
+      },
+      {
+        "key": "eng",
+        "code": "LAN 1194–1199",
+        "credits": 5,
+        "control": "exam"
+      },
+      {
+        "key": "histkz",
+        "code": "HUM 1101",
+        "credits": 5,
+        "control": "stateExam"
+      },
+      {
+        "key": "discrete",
+        "code": "CSCI 1102",
+        "credits": 5,
+        "control": "exam"
+      }
+    ],
+    [
+      {
+        "key": "stats",
+        "code": "STAT 2201",
+        "credits": 5,
+        "control": "exam"
+      },
+      {
+        "key": "db",
+        "code": "CSCI 2104",
+        "credits": 5,
+        "control": "exam"
+      },
+      {
+        "subject": "s1",
+        "credits": 5,
+        "control": "exam"
+      },
+      {
+        "key": "physics1",
+        "code": "FUN 1101–1106",
+        "credits": 5,
+        "control": "exam"
+      },
+      {
+        "key": "kazrus",
+        "code": "LAN 1115–1120, 1174–1176",
+        "credits": 5,
+        "control": "exam"
+      },
+      {
+        "key": "pe",
+        "code": "PHE 108",
+        "credits": 4,
+        "control": "pass"
+      }
+    ],
+    [
+      {
+        "subject": "s2",
+        "credits": 6,
+        "control": "exam"
+      },
+      {
+        "subject": "s3",
+        "credits": 6,
+        "control": "exam"
+      },
+      {
+        "key": "oop",
+        "code": "CSCI 2106",
+        "credits": 5,
+        "control": "exam"
+      },
+      {
+        "elective": 1,
+        "credits": 5,
+        "control": "exam",
+        "subject": "s4"
+      },
+      {
+        "key": "kazrus",
+        "code": "LAN 1115–1120, 1174–1176",
+        "credits": 5,
+        "control": "exam"
+      },
+      {
+        "key": "pe",
+        "code": "PHE 108",
+        "credits": 4,
+        "control": "pass"
+      }
+    ],
+    [
+      {
+        "key": "philosophy",
+        "code": "HUM 1102",
+        "credits": 5,
+        "control": "exam"
+      },
+      {
+        "key": "diffeq",
+        "code": "MATH 2111",
+        "credits": 4,
+        "control": "exam"
+      },
+      {
+        "key": "swe",
+        "code": "CSCI 2208",
+        "credits": 5,
+        "control": "exam"
+      },
+      {
+        "elective": 2,
+        "credits": 5,
+        "control": "exam"
+      },
+      {
+        "key": "electrical",
+        "code": "CEEN 2101",
+        "credits": 5,
+        "control": "exam"
+      },
+      {
+        "key": "compArch",
+        "code": "CSCI 3115",
+        "credits": 5,
+        "control": "exam"
+      }
+    ],
+    [
+      {
+        "elective": 3,
+        "credits": 5,
+        "control": "exam"
+      },
+      {
+        "key": "itnet",
+        "code": "INFT 2102",
+        "credits": 6,
+        "control": "exam"
+      },
+      {
+        "elective": 4,
+        "credits": 5,
+        "control": "exam"
+      },
+      {
+        "elective": 5,
+        "credits": 5,
+        "control": "exam"
+      },
+      {
+        "key": "electronics",
+        "code": "CEEN 2215",
+        "credits": 5,
+        "control": "exam"
+      },
+      {
+        "elective": 6,
+        "credits": 5,
+        "control": "exam"
+      }
+    ],
+    [
+      {
+        "key": "cyber",
+        "code": "INFT 3105",
+        "credits": 5,
+        "control": "exam"
+      },
+      {
+        "elective": 7,
+        "credits": 4,
+        "control": "exam"
+      },
+      {
+        "elective": 8,
+        "credits": 5,
+        "control": "exam"
+      },
+      {
+        "key": "iot",
+        "code": "ACEN 3134",
+        "credits": 5,
+        "control": "exam"
+      },
+      {
+        "elective": 9,
+        "credits": 5,
+        "control": "exam"
+      },
+      {
+        "elective": 10,
+        "credits": 5,
+        "control": "exam"
+      },
+      {
+        "key": "indIntern",
+        "code": "PRA 334",
+        "credits": 5,
+        "control": "report"
+      }
+    ],
+    [
+      {
+        "elective": 11,
+        "credits": 5,
+        "control": "exam"
+      },
+      {
+        "key": "preIntern",
+        "code": "PRA 437",
+        "credits": 8,
+        "control": "report"
+      },
+      {
+        "elective": 12,
+        "credits": 5,
+        "control": "exam"
+      },
+      {
+        "key": "final",
+        "code": "IA 1504",
+        "credits": 8,
+        "control": "defense"
+      }
+    ]
   ]
 }
