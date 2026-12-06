@@ -13,7 +13,9 @@ test.describe('TC-20 content pages', () => {
       const s = strings[lang];
       await page.goto(url('education', lang));
       const steps = page.locator('.timeline > li h3');
-      await expect(steps).toHaveText([s.education.university.name, ...s.education.schools.map((sc) => sc.name)]);
+      // Oldest first: schools from the earliest, then the university (the current stage).
+      await expect(steps).toHaveText([...s.education.schools.map((sc) => sc.name).reverse(), s.education.university.name]);
+      await expect(page.locator('.timeline > li.is-current h3')).toHaveText(s.education.university.name);
       await expect(page.locator('.timeline')).toContainText(s.education.university.major);
 
       const semesters = page.locator('section.semester');

@@ -68,19 +68,21 @@ export function education(ctx) {
 
   return `<h1 class="page-title">${esc(t('pages.education.title'))}</h1>
 
-<section class="university" aria-labelledby="timeline-title">
+<section class="university milestones-section" aria-labelledby="timeline-title">
   <h2 id="timeline-title" class="visually-hidden">${esc(t('education.timelineTitle'))}</h2>
-  <ol class="timeline">
-    <li>
-      <h3>${esc(t('education.university.name'))}</h3>
-      <p>${esc(t('education.university.major'))}</p>
-      <p class="muted">${esc(t('education.university.years'))}</p>
-    </li>
-    ${each(t('education.schools'), (sc) => `<li>
-      <h3>${esc(sc.name)}</h3>
-      <p>${esc(t('education.schoolLabel'))}</p>
-      <p class="muted">${esc(sc.years)}</p>
+  <ol class="milestones timeline">
+    ${each([...t('education.schools')].reverse(), (sc) => `<li class="milestone is-done">
+      <span class="milestone-mark" aria-hidden="true"></span>
+      <h3 class="milestone-name">${esc(sc.name)}</h3>
+      <p class="milestone-text">${esc(t('education.schoolLabel'))}</p>
+      <p class="milestone-years">${esc(sc.years)}</p>
     </li>`)}
+    <li class="milestone is-current">
+      <span class="milestone-mark" aria-hidden="true"></span>
+      <h3 class="milestone-name">${esc(t('education.university.name'))}</h3>
+      <p class="milestone-text">${esc(t('education.university.major'))}</p>
+      <p class="milestone-years">${esc(t('education.university.years'))}</p>
+    </li>
   </ol>
 </section>
 

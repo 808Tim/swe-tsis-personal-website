@@ -74,7 +74,7 @@ Academic grades (GPA) are shown only behind a password, protected by encryption.
 | FR-01 | The Home page shows the owner's name, a one-line headline (major, KBTU), a short introduction, future plans and links to all sections. | Must |
 | FR-02 | Every page offers a language switcher (KK / RU / EN) that opens **the same page** in the chosen language. | Must |
 | FR-03 | Opening the site root selects the language from the browser (`kk`, `ru`, `en`), otherwise Kazakh; a language chosen by the visitor is remembered and used next time. | Should |
-| FR-04 | The Education page shows KBTU, the major and the years of study, followed by the previous schools with their years, as a timeline. | Must |
+| FR-04 | The Education page shows a timeline from the earliest school to KBTU: the previous schools with their years, then KBTU with the major and the years of study. | Must |
 | FR-05 | The Education page lists completed subjects with a short accurate description and credits, grouped by semester, and shows credit progress **without grades**. | Must |
 | FR-06 | The Projects page shows project cards (title, description, technologies, safe external link). | Must |
 | FR-07 | The Activities page presents hobbies, achievements and extracurricular activities. | Must |

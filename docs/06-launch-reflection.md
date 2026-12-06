@@ -25,7 +25,7 @@
 | First launch | 5 December 2026 |
 | Final release upload | 6 December 2026 (iteration 3: study-path building, curriculum, motion) |
 | Repository | https://github.com/808Tim/swe-tsis-personal-website (public) |
-| Release tag | `v1.0.0` on the final commit; the commit identifier is recorded in `04_Demo.txt` |
+| Release tag | `v1.0.1` on the final commit (`v1.0.0` was the first release on 6 December 2026; `v1.0.1` adds the education timeline layout); the commit identifier is recorded in `04_Demo.txt` |
 | Screenshots | `evidence/screenshots/live/` (every page in three languages, desktop and mobile, dark theme, 404) |
 | Live test log | `evidence/test-logs/live-run.txt` |
 

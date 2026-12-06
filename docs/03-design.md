@@ -132,7 +132,7 @@ Every page is assembled from the same components:
 | `Timeline` | University, major and years | Education |
 | `Building` (`building.mjs`, `building.js`) | SVG study-path building, floor buttons, one panel per semester | Education (full), Home (small, not interactive) |
 | `ArchDiagram` (`arch.mjs`) | Project architecture drawing: components, connections, container, owner's part. Built twice from the same data: wide (left to right) for screens of 600 px and more, tall (top to bottom) for phones, so it fits without sideways scrolling (DEF-21) | Projects (inside `<details>`) |
-| `Milestones` | Ordered timeline of dated milestones with done / now / planned marks | Activities |
+| `Milestones` | Ordered timeline of dated milestones with done / now / planned marks; the same component shows the schools and KBTU, oldest first, with KBTU marked as the current stage | Activities, Education |
 | `SubjectCard` | Name, description, credits | Education |
 | `ProgressBar` | Completed / total credits | Education, Home sidebar (`role="progressbar"` with values) |
 | `ProjectCard` | Title, description, tags, link | Projects |
