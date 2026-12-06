@@ -35,12 +35,12 @@ Translation: every text item exists as the same key in `content/kk.json`, `conte
 
 | Item | Source | Owner | Licence / permission |
 |---|---|---|---|
-| Monogram avatar (initials in a circle) | Drawn in CSS/SVG for this site | Owner | Original work |
+| Monogram avatar (initials in a square) | Drawn in CSS/SVG for this site | Owner | Original work |
 | Favicon (monogram) | Created for this site (SVG) | Owner | Original work |
 | UI icons (menu, sun/moon, external link, mail, lock, code) | Drawn as simple SVG paths for this site | Owner | Original work |
 | Link icons for GitHub / LinkedIn / Telegram | **Not used** — text labels with a generic link icon instead | — | Avoids trademark/brand-guideline issues |
 | Open Graph preview image | Generated from the site's own colours and name | Owner | Original work |
-| Fonts | System font stack (Segoe UI, Roboto, -apple-system, Arial…) installed on the visitor's device | Device vendors | No font files are distributed |
+| Fonts | Geologica (iteration 3), self-hosted woff2 files | The Geologisk Project Authors | SIL Open Font License 1.1; licence shipped as `assets/fonts/OFL.txt`; no request to Google |
 | Photographs | **None** | — | Decision D-05 |
 | Certificates, diplomas, transcripts | **None** | — | Assignment rule: no documents |
 | Third-party libraries in the published site | **None** | — | Zero runtime dependencies |

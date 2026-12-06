@@ -16,6 +16,8 @@ for (const [device, viewport] of Object.entries(SIZES)) {
         await page.goto(url(id, lang));
         await page.screenshot({ path: path.join(OUT, `${device}-${lang}-${id}.png`), fullPage: true });
       }
+      // The live site holds real data behind the owner's password: no unlocked screenshot there.
+      if (process.env.BASE_URL) { await ctx.close(); return; }
       await page.goto(url('progress', lang));
       await page.fill('#vault-password', PASSWORD);
       await page.locator('.vault-form button[type="submit"]').click();

@@ -27,7 +27,7 @@
   },
   "profile": {
     "name": "Timur Ivanov",
-    "headline": "Computer Engineering and Software · KBTU · 3rd year",
+    "headline": "Computer Engineering and Software, KBTU, 3rd year",
     "intro": "I study Computer Engineering and Software at KBTU. I am most interested in machine learning and web development: I have trained a model and deployed it as an API in Docker, and worked in a team on a full-stack web application. In my free time I play basketball."
   },
   "pages": {
@@ -73,7 +73,7 @@
     "creditsLabel": "Credits completed",
     "projectsCount": "Projects: {n}",
     "activitiesCount": "Activities: {n}",
-    "languages": "Languages: Kazakh · Russian · English",
+    "languages": "Languages: Kazakh, Russian, English",
     "exploreTitle": "Explore"
   },
   "education": {
@@ -93,7 +93,20 @@
     "perSemester": "Credits per semester",
     "lockedTitle": "Academic progress",
     "lockedText": "GPA is private and available with a password only.",
-    "lockedCta": "Open page"
+    "lockedCta": "Open page",
+    "buildingTitle": "Semesters",
+    "buildingText": "Each floor is one semester. Built floors are completed, the floor in scaffolding is the current one, and the outlined floors are still ahead. Select a floor to see its subjects.",
+    "buildingCaption": "Building with {total} floors, one per semester: {done} floors built, floor {current} under construction, the rest drawn as outlines.",
+    "statusDone": "completed",
+    "statusCurrent": "in progress",
+    "statusPlanned": "planned",
+    "fall": "Fall {y}",
+    "spring": "Spring {y}",
+    "floorNoSubjects": "The subjects of this semester are not listed on this website.",
+    "floorCurrent": "This semester is in progress. Its subjects will appear here once it is completed.",
+    "floorPlanned": "This semester is still ahead.",
+    "floorsLabel": "Choose a semester",
+    "seePath": "See the study path"
   },
   "subjects": {
     "s1": {

@@ -72,7 +72,7 @@ export function layout(ctx, { pageId, body, scripts = [] }) {
     `<link rel="alternate" hreflang="x-default" href="${esc(profile.siteUrl + '/')}">`,
     `<link rel="canonical" href="${esc(profile.siteUrl + url(pageId, lang))}">`,
   ].join('\n  ');
-  const allScripts = ['nav.js', 'lang-memory.js', 'reveal.js', ...scripts];
+  const allScripts = ['nav.js', 'lang-memory.js', ...scripts];
 
   return `<!DOCTYPE html>
 <html lang="${lang}">

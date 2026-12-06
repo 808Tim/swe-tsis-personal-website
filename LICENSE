@@ -24,3 +24,6 @@ SOFTWARE.
 
 The MIT licence above applies to the source code only. Personal texts, data
 and descriptions in content/ are © the author, all rights reserved.
+The Geologica font files in src/assets/fonts/ are not covered by the MIT
+licence: they are distributed under the SIL Open Font License 1.1, see
+src/assets/fonts/OFL.txt.

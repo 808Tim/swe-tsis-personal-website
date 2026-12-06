@@ -32,8 +32,9 @@ npm run check                             # release checks (no placeholders, rea
 
 ## 2. Test cases and results
 
-Result of the latest run (iteration 2 after the agentic review, 5 December 2026): **131 passed,
-0 failed** (Chrome 80, Firefox 22, WebKit 22, screenshot generation 7). Static checks: passed in development mode.
+Result of the latest run (iteration 3, after the redesign, 6 December 2026): **136 passed,
+0 failed** (Chrome 83, Firefox 23, WebKit 23, screenshot generation 7). Log:
+`evidence/test-logs/iteration-3-run.txt`. Static checks: passed in development mode.
 
 | TC | Description | Type | Spec / tool | Browsers | Result |
 |---|---|---|---|---|---|
@@ -54,12 +55,13 @@ Result of the latest run (iteration 2 after the agentic review, 5 December 2026)
 | TC-15 | Tampered ciphertext is rejected (AES-GCM integrity); salt, IV and ciphertext differ on every encryption; 600 000 PBKDF2 iterations | Auto | `progress.spec.mjs` | C | Pass |
 | TC-16 | Unknown URL returns status 404 and a page in three languages with links to each Home page | Auto | `navigation.spec.mjs` | C, F, W | Pass |
 | TC-17 | Cross-browser run of all `@cross` tests | Auto | Playwright projects | C, F, W | Pass |
-| TC-18 | Live site: HTTPS, HTTP redirect, security headers, encoding, mobile layout, TC-11 to TC-13 on the public URL | Manual | Section 6 | Phone and desktop | Pending deployment |
+| TC-18 | Live site: HTTPS, HTTP redirect, security headers, encoding, mobile layout, automated suite on the public URL | Manual + auto | Section 6 | C, owner's phone | Pass, with host limitations L-1 to L-4 |
 | TC-19 | Manual test with another person (five tasks) | Manual | Section 5 | Their device | Pending |
 | TC-20 | Education timeline and subjects per semester with descriptions and credits; project cards with technologies and safe external links; three labelled activity sections | Auto | `content.spec.mjs` | C | Pass |
 | TC-21 | No GPA value appears on any public page | Auto | `content.spec.mjs` | C | Pass |
 | TC-22 | No Content-Security-Policy violations or script errors on any page | Auto | `a11y.spec.mjs` | C | Pass |
 | TC-23 | Public pages and navigation work with JavaScript disabled; missing encrypted file shows a load error; without WebCrypto (plain HTTP) the progress page explains why | Auto | `responsive.spec.mjs`, `progress.spec.mjs` | C | Pass |
+| TC-24 | Study-path building: floor buttons and drawing select a semester and stay in sync; one panel shown at a time; arrow keys move between floors; statuses match the plan (built, scaffolding, outline); without JavaScript the drawing is static and all panels are listed | Auto | `content.spec.mjs` | C, F, W | Pass |
 
 C = Chrome, F = Firefox, W = WebKit.
 
@@ -74,7 +76,7 @@ Enter moves to the main content. Buttons and form fields are still reached by Ta
 | FR-01 | AC-01, AC-02 | TC-01 | Pass |
 | FR-02 | AC-03 | TC-02, TC-03 | Pass |
 | FR-03 | AC-04, AC-05 | TC-03 (root detection) | Pass |
-| FR-04 | AC-06 | TC-20 | Pass |
+| FR-04 | AC-06 | TC-20, TC-24 | Pass |
 | FR-05 | AC-07 | TC-20, TC-21 | Pass |
 | FR-06 | AC-08 | TC-20, TC-06 | Pass (link targets are placeholders until real project URLs are added; re-check in TC-18) |
 | FR-07 | AC-09 | TC-20 | Pass |
@@ -84,12 +86,12 @@ Enter moves to the main content. Buttons and form fields are still reached by Ta
 | FR-12 | AC-20 | `responsive.spec.mjs` AC-20 test | Pass |
 | FR-13 | AC-19 | TC-16 | Pass |
 | FR-14 | AC-16, AC-17 | TC-05, AC-16 mobile test, TC-10 | Pass |
-| NFR-01 (responsive) | AC-16 | TC-05, TC-18 | Pass (auto); live pending |
+| NFR-01 (responsive) | AC-16 | TC-05, TC-18 | Pass |
 | NFR-03 (accessibility) | AC-17, AC-18 | TC-09, TC-10 | Pass |
 | NFR-05 (security, privacy) | AC-13, AC-14 | TC-11, TC-14, TC-15, TC-21, TC-22 | Pass |
-| NFR-10 (graceful degradation) | none | TC-23 | Pass |
+| NFR-10 (graceful degradation) | none | TC-23 | Pass locally; on the live host JavaScript is required by InfinityFree (L-1) |
 | Translation completeness | AC-03 | TC-04 | Pass (dev mode) |
-| Deployment | none | TC-18 | Pending |
+| Deployment | none | TC-18 | Pass (limitations L-1 to L-4) |
 
 The AC-16 mobile test also checks that the header stays on one row and that the menu button,
 theme toggle, language links, navigation links, buttons and footer links are at least 44 px high.
@@ -105,6 +107,7 @@ theme toggle, language links, navigation links, buttons and footer links are at 
 | DEF-05 | TC-12 (first run) | Empty password showed the browser's untranslated bubble because of `required`; the translated message was never shown | Script sets `noValidate` on the vault form, as the contact form already did | TC-12 |
 | DEF-06 | TC-16 and TC-10 (first run) | Test defects, not site defects: an ambiguous `[lang] h1` locator matched the whole document; WebKit Tab behaviour | Locator scoped to `.nf-block`; WebKit branch described in note 1 | TC-16, TC-10 |
 | DEF-07 to DEF-18 | Agentic review | Twelve findings R-1 to R-12, for example: real data accepted with the public development password, tests able to copy real GPA into screenshots, touch targets narrower than 44 px, language links without their visible text in the accessible name, silent failure on plain HTTP | See `docs/05-ai-review.md` for each decision and change | Run after review: 131 passed |
+| DEF-19 | Owner review after launch | The design looked generic (LinkedIn-like cards, system fonts); the owner expected a more distinctive site | Iteration 3: interactive study-path building, drawing palette, Geologica font, reveal animation removed (`docs/03-design.md` 3.7, DD-06, DD-07) | TC-24, axe in both themes, 136 passed |
 
 ## 5. Manual test with another person (TC-19)
 
@@ -138,23 +141,43 @@ Findings and the changes made because of them are added to section 4.
 
 ## 6. Live checks after deployment (TC-18)
 
+Live site: https://swe-tsis.freedev.app/ (InfinityFree free subdomain). Checked on 5 December 2026
+with Google Chrome through Playwright (scripted) and by the owner on a phone.
+
 | Check | How | Expected | Result |
 |---|---|---|---|
-| HTTPS | Open `https://<subdomain>/` | Valid certificate, padlock | Pending |
-| Redirect | Open `http://<subdomain>/` | 301 to the HTTPS address | Pending |
-| Headers | Browser developer tools, Network tab, response headers | CSP, `X-Content-Type-Options`, `Referrer-Policy` present | Pending |
-| Encoding | Open `/kk/` | Kazakh letters (ә, ғ, қ, ң, ө, ұ, ү, һ, і) display correctly | Pending |
-| Root language | Open `/` in a browser set to Russian | Russian Home page | Pending |
-| 404 | Open `/no-such-page/` | Three-language 404 page | Pending |
-| Directory listing | Open `/assets/` | No file list (403 or 404) | Pending |
-| Encrypted page | TC-11 to TC-13 on the live URL | Same results as locally | Pending |
-| Mobile | Owner's phone, all pages | No horizontal scroll, menu works | Pending |
-| Raw files | Open `/private/gpa.json` and `/.env` | 404 | Pending |
+| HTTPS | Open `https://swe-tsis.freedev.app/` | Valid certificate | Pass (InfinityFree's system-wide certificate for free subdomains; custom certificates are not offered for them) |
+| Redirect | Open `http://swe-tsis.freedev.app/en/` | Redirect to HTTPS | Pass (307 from the host to `https://…/en/`) |
+| Headers | Response headers of `/en/` | CSP, `X-Content-Type-Options`, `X-Frame-Options` | Pass (`.htaccess` headers are applied) |
+| Encoding | Open `/kk/` | Kazakh letters display correctly | Pass (screenshots in `evidence/screenshots/live/`) |
+| Root language | Open `/` with browser language Russian, then German | `/ru/`, then `/kk/` | Pass |
+| 404 | Open `/no-such-page/` | Three-language 404 page with status 404 | Pass |
+| Directory listing | Open `/assets/` | No file list | Pass (403) |
+| Raw files | Open `/private/gpa.json`, `/.env`, `/.htaccess` | Not served | Pass (404 for `private/`; the host refuses dot-files) |
+| Encrypted file | Open `/assets/data/progress.enc.json` | Only ciphertext is served | Pass |
+| Automated suite on the live URL | `BASE_URL=https://swe-tsis.freedev.app npx playwright test --project=chrome` | Same results as locally | 76 passed, 4 skipped, 0 failed (`evidence/test-logs/live-run.txt`) |
+| Encrypted page with the real password | Owner on a phone: wrong password, then the real one, then Lock | Error, then chart and table, then hidden | Pending (owner; the password is never given to tools or other people) |
+| Mobile | Owner's phone, all pages | No horizontal scroll, menu works | Pass in the automated 375 px run; owner's phone check pending |
 
-The automated suite also runs against the live site:
-`BASE_URL=https://<subdomain> npx playwright test --project=chrome`. TC-14 still inspects the local
-`dist/` folder, which is the same build that was uploaded. The output is saved in
-`evidence/test-logs/live-run.txt`.
+Skipped on the live site, with reasons recorded in the tests:
+
+- TC-13 and the unlocked axe scan: the live data is protected by the owner's private password,
+  which tests do not have. Both pass locally on the fake data.
+- TC-15: needs the development password; it tests the encryption code, which is identical locally.
+- The two "without JavaScript" tests: see limitation L-1.
+
+Differences found on the live host:
+
+- **L-1. JavaScript required on the first visit.** InfinityFree answers the first request with
+  its own anti-bot page that sets a cookie with JavaScript and reloads (`?i=1` in the address).
+  Without JavaScript a visitor cannot reach the site at all, so NFR-10 (content without
+  JavaScript) holds locally but not on this host. This cannot be changed on the free plan.
+- **L-2. Non-browser clients are blocked.** `curl` and similar tools get an empty response.
+  Live checks therefore use a real browser.
+- **L-3. The first response of every new visitor is the host's page.** The real status code
+  (for example 404) arrives after the reload; TC-16 reloads once on the live site.
+- **L-4. HTTP to HTTPS redirect is 307 from the host** instead of the 301 configured in
+  `.htaccess`; the result for visitors is the same.
 
 ## 7. Security review
 

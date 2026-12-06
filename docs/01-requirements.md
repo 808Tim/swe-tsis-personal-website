@@ -95,7 +95,7 @@ Academic grades (GPA) are shown only behind a password, protected by encryption.
 | NFR-03 | Accessibility | WCAG 2.1 level AA: 0 serious/critical axe-core violations; full keyboard operation with visible focus; text contrast ≥ 4.5:1; meaningful alt text; animations disabled under `prefers-reduced-motion`. |
 | NFR-04 | Privacy | No private identifiers, address, phone number, documents or public grades; no analytics, tracking cookies or third-party requests added by the owner. |
 | NFR-05 | Security | HTTPS only (HTTP redirected); Content-Security-Policy restricting scripts to the own origin; no secrets in the repository or build output; GPA stored only as AES-256-GCM ciphertext with a PBKDF2-SHA256 (600 000 iterations) key from a random ≥ 16-character password. |
-| NFR-06 | Performance | Lighthouse Performance ≥ 90 on mobile for every public page; no web fonts or frameworks; total transferred size of a public page ≤ 300 KB excluding hosting-injected scripts. |
+| NFR-06 | Performance | Lighthouse Performance ≥ 90 on mobile for every public page; no frameworks; at most one self-hosted typeface (about 60 KB); total transferred size of a public page ≤ 300 KB excluding hosting-injected scripts. |
 | NFR-07 | Maintainability | All visible text lives in `content/*.json`, separate from templates and styles; zero runtime dependencies; one command builds, one command checks, one command tests. |
 | NFR-08 | Localisation quality | All three languages have identical keys and no empty values; pages are UTF-8 with the correct `lang` attribute; Kazakh-specific letters (ә ғ қ ң ө ұ ү һ і) render correctly on the deployed site. |
 | NFR-09 | Compatibility | Works in current Chrome, Edge, Firefox and Safari (desktop) and Chrome / Safari on mobile. |
@@ -184,7 +184,7 @@ Academic grades (GPA) are shown only behind a password, protected by encryption.
 | B-09 | Encrypted Academic progress page | FR-11, NFR-05 | Should | 1 |
 | B-10 | Root language detection and memory | FR-03 | Should | 1 |
 | B-11 | 404 page, `.htaccess` (HTTPS redirect, headers) | FR-13, NFR-05 | Should | 2 |
-| B-12 | Theme switcher and reveal animations | FR-12 | Could | 2 |
+| B-12 | Theme switcher and reveal animations (reveal replaced by the building animation in iteration 3) | FR-12 | Could | 2 |
 | B-13 | Automated checks (`check`) and Playwright + axe test suite | NFR-03, NFR-08 | Must | 2 |
 | B-14 | Agentic code review and fixes | all | Must | 2 |
 | B-15 | Manual test with another person and fixes | NFR-02 | Must | 2 |

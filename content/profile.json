@@ -1,5 +1,5 @@
 {
-  "siteUrl": "https://⟦SUBDOMAIN⟧",
+  "siteUrl": "https://swe-tsis.freedev.app",
   "initials": "TI",
   "email": "t_ivanov@kbtu.kz",
   "links": [
@@ -78,5 +78,10 @@
         "SQLite"
       ]
     }
-  ]
+  ],
+  "study": {
+    "startYear": 2024,
+    "totalSemesters": 8,
+    "current": 5
+  }
 }

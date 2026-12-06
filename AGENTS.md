@@ -6,7 +6,8 @@ Source of truth for behaviour: `docs/01-requirements.md` (FR, NFR, US, AC IDs) a
 `docs/03-design.md` (architecture, URL scheme, tokens, design decisions).
 
 Out of scope — do not add: server code (PHP, Node server), databases, frameworks, runtime npm
-packages, analytics, cookies, third-party scripts/fonts/CDNs, photos, documents.
+packages, analytics, cookies, third-party scripts/CDNs, photos, documents. Fonts: only the
+self-hosted Geologica files in `src/assets/fonts/` (OFL, licence file included).
 
 ## Repository map
 ```
@@ -16,7 +17,7 @@ src/templates/      *.mjs template functions → HTML strings (esc() every value
 src/styles/         tokens.css base.css components.css pages.css → dist/assets/css/site.css
 src/scripts/        browser scripts (progressive enhancement)
 src/static/         .htaccess robots.txt
-src/assets/         favicon.svg
+src/assets/         favicon.svg · fonts/ (Geologica woff2 + OFL.txt)
 tools/              build.mjs encrypt.mjs check.mjs serve.mjs
 docs/               engineering documents, diagrams (*.mmd), wireframes (*.svg)
 evidence/           AI prompts, first output snapshot, screenshots, test logs

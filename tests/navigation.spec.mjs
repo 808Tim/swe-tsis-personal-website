@@ -53,7 +53,9 @@ test('TC-06 every internal link and asset returns 200 (DoD: no broken links)', a
 });
 
 test('TC-16 unknown URL shows the 404 page in three languages (AC-19) @cross', async ({ page }) => {
-  const res = await page.goto('/does-not-exist/');
+  let res = await page.goto('/does-not-exist/');
+  // On InfinityFree the first answer is the host's anti-bot page (200); the reload returns the real response.
+  if (process.env.BASE_URL) res = await page.reload();
   expect(res.status()).toBe(404);
   for (const lang of LANGS) {
     await expect(page.locator(`.nf-block[lang="${lang}"] h1`)).toHaveText(strings[lang].pages.notFound.title);

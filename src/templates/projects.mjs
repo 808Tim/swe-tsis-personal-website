@@ -5,7 +5,7 @@ export function projects(ctx) {
   return `<h1 class="page-title">${esc(t('pages.projects.title'))}</h1>
 <p class="lead">${esc(t('projects.intro'))}</p>
 <ul class="card-grid">
-  ${each(profile.projects, (p) => `<li class="card project-card reveal">
+  ${each(profile.projects, (p) => `<li class="card project-card">
     <h2>${esc(t(`projects.items.${p.id}.title`))}</h2>
     <p>${esc(t(`projects.items.${p.id}.desc`))}</p>
     <p class="visually-hidden">${esc(t('projects.tech'))}:</p>

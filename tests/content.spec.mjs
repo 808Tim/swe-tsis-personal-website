@@ -70,3 +70,54 @@ test('TC-21 no grade or GPA value appears on any public page (AC-07)', async ({ 
     }
   }
 });
+
+test.describe('TC-24 study-path building (FR-04, AC-06, AC-07)', () => {
+  test('floors select a semester; drawing and buttons stay in sync; panels follow @cross', async ({ page }) => {
+    const sems = profile.study.totalSemesters;
+    await page.goto(url('education', 'en'));
+    await expect(page.locator('.building .floor')).toHaveCount(sems);
+    await expect(page.locator('.floor-btn')).toHaveCount(sems);
+    // Default: the latest semester with listed subjects.
+    const latest = String(Math.max(...profile.semesters.map((s) => s.n)));
+    await expect(page.locator(`.floor-btn[data-sem="${latest}"]`)).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator(`#sem-${latest}`)).toBeVisible();
+    await expect(page.locator('.floor-panel:visible')).toHaveCount(1);
+
+    // Button selects; panel and drawing follow.
+    await page.locator('.floor-btn[data-sem="2"]').click();
+    await expect(page.locator('#sem-2')).toBeVisible();
+    await expect(page.locator(`#sem-${latest}`)).toBeHidden();
+    await expect(page.locator('.building .floor[data-sem="2"]')).toHaveClass(/is-selected/);
+
+    // Clicking a floor in the drawing selects it and moves focus to its button.
+    await page.locator('.building .floor[data-sem="7"] .f-front').click({ force: true });
+    await expect(page.locator('#sem-7')).toBeVisible();
+    await expect(page.locator('.floor-btn[data-sem="7"]')).toBeFocused();
+
+    // Arrow keys move between floors.
+    await page.keyboard.press('ArrowDown');
+    await expect(page.locator('.floor-btn[data-sem="6"]')).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#sem-6')).toBeVisible();
+  });
+
+  test('statuses match the study plan: built, scaffolding, outline', async ({ page }) => {
+    const { current, totalSemesters } = profile.study;
+    await page.goto(url('education', 'ru'));
+    await expect(page.locator('.building .floor.is-done')).toHaveCount(current - 1);
+    await expect(page.locator('.building .floor.is-current')).toHaveCount(1);
+    await expect(page.locator('.building .floor.is-current .scaffold')).toHaveCount(1);
+    await expect(page.locator('.building .floor.is-planned')).toHaveCount(totalSemesters - current);
+    await expect(page.locator('.building title')).not.toBeEmpty();
+  });
+
+  test('without JavaScript the drawing is static and every semester panel is listed', async ({ browser }) => {
+    test.skip(Boolean(process.env.BASE_URL), 'InfinityFree needs JavaScript on the first visit (L-1)');
+    const ctx = await browser.newContext({ javaScriptEnabled: false });
+    const page = await ctx.newPage();
+    await page.goto(url('education', 'kk'));
+    await expect(page.locator('.floor-nav')).toBeHidden();
+    await expect(page.locator('.floor-panel:visible')).toHaveCount(profile.study.totalSemesters);
+    await ctx.close();
+  });
+});

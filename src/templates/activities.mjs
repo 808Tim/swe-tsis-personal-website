@@ -2,7 +2,7 @@ import { esc, each } from './helpers.mjs';
 
 export function activities(ctx) {
   const { t } = ctx;
-  const block = (id, titleKey, listKey) => `<section class="card reveal" aria-labelledby="${id}">
+  const block = (id, titleKey, listKey) => `<section class="card" aria-labelledby="${id}">
     <h2 id="${id}">${esc(t(titleKey))}</h2>
     <ul class="bullet-list">${each(t(listKey), (item) => `<li>${esc(item)}</li>`)}</ul>
   </section>`;

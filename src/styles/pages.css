@@ -19,68 +19,195 @@
   .three-col { grid-template-columns: repeat(3, 1fr); }
 }
 
-/* ---------- Home: profile card ---------- */
-.profile-card { padding: 0; overflow: hidden; }
+/* ---------- Home ---------- */
+.hero {
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+  padding: var(--space-5) 0 var(--space-7);
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--border);
+}
+.hero-name {
+  font-size: clamp(2.6rem, 1.5rem + 4.6vw, 4.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  margin-bottom: var(--space-4);
+}
+.headline { font-size: 1.125rem; font-weight: 500; max-width: 42ch; margin-bottom: var(--space-4); }
+.hero-intro { color: var(--muted); font-size: 1.0625rem; max-width: 60ch; }
+.hero-building {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-4) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+.hero-building:hover span { text-decoration: underline; }
+.building--mini { width: 100%; max-width: 340px; height: auto; }
 
-.profile-cover {
-  height: 120px;
-  background: linear-gradient(120deg, var(--cover-from), var(--cover-to));
+.home-sections { display: grid; gap: var(--space-6); }
+.home-block { border-top: 2px solid var(--text); padding-top: var(--space-4); }
+
+@media (min-width: 960px) {
+  .hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .home-sections { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-.profile-body { padding: 0 var(--space-5) var(--space-5); }
-.profile-body .monogram--large { margin-top: -56px; margin-bottom: var(--space-3); }
-.profile-body h1 { margin-bottom: var(--space-1); }
-.headline { color: var(--muted); font-size: 1.0625rem; }
-
-@media (max-width: 599px) {
-  .profile-cover { height: 88px; }
-  .profile-body .monogram--large { width: 88px; height: 88px; margin-top: -44px; font-size: 1.6rem; }
-}
-
-/* ---------- Education ---------- */
-.timeline { list-style: none; position: relative; padding-left: var(--space-6); }
-.timeline::before {
-  content: "";
-  position: absolute;
-  left: 9px;
-  top: 6px;
-  bottom: 6px;
-  width: 3px;
-  background: var(--border);
-  border-radius: 2px;
-}
-.timeline li { position: relative; padding-bottom: var(--space-5); }
-.timeline li:last-child { padding-bottom: 0; }
-.timeline li::before {
-  content: "";
-  position: absolute;
-  left: calc(-1 * var(--space-6) + 3px);
-  top: 4px;
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  background: var(--surface);
-  border: 3px solid var(--accent);
-}
+/* ---------- Education: university and the study-path building ---------- */
+.timeline { list-style: none; margin-bottom: var(--space-6); max-width: 68ch; }
+.timeline h3 { font-size: 1.25rem; margin-bottom: var(--space-1); }
 .timeline p { margin-bottom: var(--space-1); }
 
-.semester + .semester { margin-top: var(--space-5); }
-.subject-grid { display: grid; gap: var(--space-3); list-style: none; }
-@media (min-width: 600px) {
-  .subject-grid { grid-template-columns: repeat(2, 1fr); }
+.campus { margin-bottom: var(--space-7); }
+.campus-head { max-width: 68ch; margin-bottom: var(--space-4); }
+.campus-stage {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
-.subject-card {
+.campus-drawing .building { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+
+@media (min-width: 960px) {
+  .campus.is-interactive .campus-stage { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: center; }
+}
+
+/* Building drawing: stone = completed, scaffold = in progress, blueprint outline = ahead. */
+.building .f-front,
+.building .f-side,
+.building .f-top,
+.building .plinth rect { stroke: var(--window); stroke-width: 1; stroke-linejoin: round; }
+.building .f-front { fill: var(--stone); }
+.building .f-side { fill: var(--stone-side); }
+.building .f-top,
+.building .plinth rect { fill: var(--stone-top); }
+.building .f-win { fill: var(--window); }
+.building .f-col { fill: var(--stone-top); stroke: var(--window); stroke-width: 0.75; }
+
+.building .is-current .f-front,
+.building .is-current .f-side,
+.building .is-current .f-top { fill-opacity: 0.45; }
+.building .is-current .f-win,
+.building .is-current .f-col { opacity: 0.35; }
+.building .scaffold line { stroke: var(--scaffold); stroke-width: 2.5; stroke-linecap: round; }
+
+.building .is-planned .f-front,
+.building .is-planned .f-side,
+.building .is-planned .f-top { fill: transparent; stroke: var(--accent); stroke-dasharray: 5 4; }
+.building .is-planned .f-win,
+.building .is-planned .f-col { fill: none; stroke: var(--accent); stroke-width: 0.75; stroke-dasharray: 3 3; opacity: 0.55; }
+.building .roof { fill: none; stroke: var(--accent); stroke-width: 1.25; stroke-dasharray: 5 4; }
+.building .f-num,
+.building .b-year { fill: var(--muted); font-family: var(--font); font-size: 14px; font-weight: 600; }
+
+.campus.is-interactive .floor { cursor: pointer; }
+.building .floor.is-hover .f-front,
+.building .floor.is-selected .f-front { stroke: var(--accent); stroke-width: 3; stroke-dasharray: none; }
+.building .floor.is-planned.is-selected .f-front { fill: var(--accent-soft); }
+.building .floor.is-selected .f-num { fill: var(--accent); }
+
+/* The one orchestrated moment: completed floors rise in order, then the scaffold
+   is drawn and the planned outlines appear. Skipped when motion is reduced. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .campus .plinth,
+  .js .campus .floor.is-done { animation: floor-rise 0.55s cubic-bezier(0.2, 0.75, 0.25, 1) both; }
+  .js .campus .floor[data-sem="1"] { animation-delay: 0.15s; }
+  .js .campus .floor[data-sem="2"] { animation-delay: 0.3s; }
+  .js .campus .floor[data-sem="3"] { animation-delay: 0.45s; }
+  .js .campus .floor[data-sem="4"] { animation-delay: 0.6s; }
+  .js .campus .floor[data-sem="5"] { animation-delay: 0.75s; }
+  .js .campus .floor[data-sem="6"] { animation-delay: 0.9s; }
+  .js .campus .floor[data-sem="7"] { animation-delay: 1.05s; }
+  .js .campus .floor.is-current { animation: floor-fade 0.4s ease both; animation-delay: 0.75s; }
+  .js .campus .scaffold line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: scaffold-draw 0.6s ease forwards; animation-delay: 0.95s; }
+  .js .campus .floor.is-planned,
+  .js .campus .roof { animation: floor-fade 0.6s ease both; animation-delay: 1.25s; }
+}
+@keyframes floor-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes floor-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scaffold-draw { to { stroke-dashoffset: 0; } }
+
+/* Floor buttons, top floor first, mirroring the drawing. */
+.floor-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.floor-btn {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  column-gap: var(--space-3);
+  align-items: center;
+  min-height: var(--tap);
+  padding: var(--space-2) var(--space-3);
   border: 1px solid var(--border);
   border-radius: var(--radius-small);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.floor-swatch { grid-row: span 2; width: 20px; height: 14px; border-radius: 2px; }
+.floor-btn.is-done .floor-swatch { background: var(--stone); border: 1px solid var(--window); }
+.floor-btn.is-current .floor-swatch { border: 1px solid var(--scaffold); background: repeating-linear-gradient(45deg, var(--scaffold) 0 3px, transparent 3px 6px); }
+.floor-btn.is-planned .floor-swatch { border: 2px dashed var(--accent); }
+.floor-name { font-weight: 600; line-height: 1.3; }
+.floor-term { font-size: 0.8125rem; color: var(--muted); line-height: 1.3; }
+.floor-btn:hover,
+.floor-btn.is-hover { border-color: var(--accent); }
+.floor-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 4px 0 0 var(--accent); }
+
+/* Semester panels (all listed without JavaScript; one at a time with it). */
+.floor-panels { margin-top: var(--space-5); }
+.floor-panel {
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--stone);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.floor-panel + .floor-panel { margin-top: var(--space-4); }
+.floor-panel.is-current { border-left-color: var(--scaffold); }
+.floor-panel.is-planned { border-left: 4px dashed var(--accent); }
+.floor-panel h3 { font-size: 1.375rem; margin-bottom: var(--space-1); }
+.floor-meta { color: var(--muted); margin-bottom: var(--space-4); }
+.floor-panel > :last-child { margin-bottom: 0; }
+
+.subject-grid { display: grid; gap: var(--space-3); list-style: none; }
+.subject-card {
   padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--stone);
+  border-radius: var(--radius-small);
+  background: var(--bg);
 }
 .subject-card h4 { margin-bottom: var(--space-1); }
-.subject-card .muted { font-size: 0.8125rem; margin-bottom: var(--space-2); }
+.subject-code { font-size: 0.8125rem; color: var(--muted); margin-bottom: var(--space-2); }
 .subject-card .credits { margin: 0; font-size: 0.875rem; font-weight: 600; color: var(--accent); }
 
-.semester-bars { list-style: none; }
-.semester-bars li { margin-bottom: var(--space-3); font-size: 0.875rem; }
-.semester-bars span { display: block; margin-bottom: var(--space-1); }
+.education-aside { display: grid; gap: var(--space-4); }
+.aside-block { padding: var(--space-5); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.aside-block h2 { display: flex; align-items: center; gap: var(--space-2); }
+.aside-block > :last-child { margin-bottom: 0; }
+
+@media (min-width: 600px) {
+  .subject-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 960px) {
+  .subject-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .education-aside { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 /* ---------- Contact ---------- */
 #privacy:focus { outline: none; }
@@ -127,7 +254,23 @@
   padding-bottom: var(--space-6);
 }
 .chooser { max-width: 560px; width: 100%; text-align: center; }
-.chooser .monogram--large { margin-bottom: var(--space-4); border-color: var(--accent-soft); }
+.chooser .monogram--large { margin-bottom: var(--space-4); }
 .chooser-list { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); list-style: none; margin-top: var(--space-4); }
 .error-code { font-size: 4rem; font-weight: 800; color: var(--accent); margin: 0; line-height: 1; }
 .nf-block + .nf-block { border-top: 1px solid var(--border); padding-top: var(--space-4); margin-top: var(--space-4); }
+
+/* Phones: floor buttons in two columns (8 7 / 6 5 / ...), term text kept for screen readers. */
+@media (max-width: 599px) {
+  .campus-stage { padding: var(--space-4) var(--space-3); }
+  .floor-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .floor-btn { grid-template-columns: 20px 1fr; }
+  .floor-swatch { grid-row: auto; }
+  .floor-term {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}

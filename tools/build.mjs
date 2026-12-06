@@ -29,7 +29,7 @@ export const PAGES = {
   progress: 'progress/',
 };
 const TEMPLATES = { home, education, projects, activities, contact, progress };
-const PAGE_SCRIPTS = { contact: ['contact-form.js'], progress: ['progress.js'] };
+const PAGE_SCRIPTS = { education: ['building.js'], contact: ['contact-form.js'], progress: ['progress.js'] };
 const CSS_FILES = ['tokens.css', 'base.css', 'components.css', 'pages.css'];
 
 export const url = (pageId, lang) => `/${lang}/${PAGES[pageId]}`;

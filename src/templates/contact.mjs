@@ -19,7 +19,7 @@ export function contact(ctx) {
 <p class="lead">${esc(t('contact.intro'))}</p>
 <div class="layout-grid">
   <div class="main-col">
-    <section class="card reveal" aria-labelledby="form-title">
+    <section class="card" aria-labelledby="form-title">
       <h2 id="form-title">${esc(t('contact.formTitle'))}</h2>
       <form class="contact-form" action="mailto:${esc(profile.email)}" method="post" enctype="text/plain"
         data-mailto="${esc(profile.email)}"
@@ -47,7 +47,7 @@ export function contact(ctx) {
   </div>
 
   <aside class="side-col">
-    <section class="card reveal" aria-labelledby="links-title">
+    <section class="card" aria-labelledby="links-title">
       <h2 id="links-title">${esc(t('contact.linksTitle'))}</h2>
       <ul class="link-list">
         <li><a href="mailto:${esc(profile.email)}">${icons.mail}<span>${esc(t('contact.emailLabel'))}: ${esc(profile.email)}</span></a></li>
@@ -55,7 +55,7 @@ export function contact(ctx) {
       </ul>
     </section>
 
-    <section id="privacy" class="card reveal" aria-labelledby="privacy-title" tabindex="-1">
+    <section id="privacy" class="card" aria-labelledby="privacy-title" tabindex="-1">
       <h2 id="privacy-title">${esc(t('privacy.title'))}</h2>
       <p>${esc(t('privacy.text'))}</p>
     </section>

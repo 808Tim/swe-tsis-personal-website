@@ -53,7 +53,7 @@ flowchart TD
 | Page | File | Shows |
 |---|---|---|
 | Home | [`wireframes/home.svg`](wireframes/home.svg) | Desktop: header, cover + profile card, About, Plans, sidebar (Highlights, Explore). Mobile: one column, menu button. |
-| Education | [`wireframes/education.svg`](wireframes/education.svg) | Timeline (KBTU; the school was later omitted at the owner's decision), subject cards grouped by semester, credit progress, link to the locked page. |
+| Education | [`wireframes/education.svg`](wireframes/education.svg) | Timeline (KBTU; the school was later omitted at the owner's decision), subject cards grouped by semester, credit progress, link to the locked page. Iteration 3 replaced the semester list with the interactive building (DD-06). |
 | Academic progress | [`wireframes/progress.svg`](wireframes/progress.svg) | Locked state (password form, live error area) and unlocked state (SVG chart + data table, Lock button), desktop and mobile. |
 
 Projects, Activities and Contact reuse the same layout: header, a single main column of cards
@@ -127,9 +127,10 @@ Every page is assembled from the same components:
 | `SkipLink` | "Skip to content" | First focusable element (AC-17) |
 | `Header` | Monogram + name, `NavMenu`, `LangSwitcher`, `ThemeToggle` | Sticky; current page has `aria-current="page"` |
 | `LangSwitcher` | KK · RU · EN links to the same page | Current language marked `aria-current="true"` |
-| `ProfileCard` | Cover, monogram, name, headline, call-to-action buttons | Home |
+| `Hero` | Large name, headline, introduction, call-to-action buttons, small building drawing linking to Education (iteration 3; replaced `ProfileCard`) | Home |
 | `Card` / `Section` | Heading + content | Shared by all pages |
-| `Timeline` | Ordered list of education steps | Education |
+| `Timeline` | University, major and years | Education |
+| `Building` (`building.mjs`, `building.js`) | SVG study-path building, floor buttons, one panel per semester | Education (full), Home (small, not interactive) |
 | `SubjectCard` | Name, description, credits | Education |
 | `ProgressBar` | Completed / total credits | Education, Home sidebar (`role="progressbar"` with values) |
 | `ProjectCard` | Title, description, tags, link | Projects |
@@ -317,23 +318,39 @@ sequenceDiagram
 
 ## 3.7 Visual design system
 
-LinkedIn-like structure (cover, profile card, content cards on a light grey canvas) with an original
-colour scheme. All values are CSS custom properties in `src/styles/tokens.css`.
+**Iteration 3 redesign.** The first version used a LinkedIn-like layout (cover, profile card,
+identical cards on a grey canvas, emerald accent, system fonts). The owner judged it too generic,
+so the visual system was rebuilt around one idea taken from the subject itself: **the degree as a
+building under construction**. The palette is that of an architectural drawing, and each colour
+carries meaning on the Education page.
 
-| Token | Light | Dark | Use |
+| Token | Light | Dark | Meaning and use |
 |---|---|---|---|
-| `--bg` | `#F3F2EF` | `#0B1220` | Page canvas |
-| `--surface` | `#FFFFFF` | `#111827` | Cards |
-| `--text` | `#1F2937` | `#E5E7EB` | Body text |
-| `--muted` | `#4B5563` | `#9CA3AF` | Secondary text |
-| `--accent` | `#0F766E` | `#2DD4BF` | Links, buttons, chart line |
-| `--accent-strong` | `#115E59` | `#5EEAD4` | Hover / active |
-| `--border` | `#E5E7EB` | `#1F2937` | Card borders |
-| `--danger` | `#B91C1C` | `#FCA5A5` | Validation errors |
+| `--bg` | `#F2F4F7` | `#0E1626` | Drawing paper (light), blueprint at night (dark) |
+| `--surface` | `#FFFFFF` | `#142036` | Panels |
+| `--text` | `#172033` | `#E6EBF5` | Ink: body text and rules |
+| `--muted` | `#4A5568` | `#A6B2C8` | Secondary text |
+| `--accent` | `#2346B8` | `#8FB0FF` | Blueprint line: links, buttons, planned floors |
+| `--grid` | `#E3E8F1` | `#18243C` | Drawing grid behind the building |
+| `--stone` | `#CDB894` | `#B9A27C` | Built floor: completed semester |
+| `--scaffold` | `#D99A12` | `#F0B43A` | Scaffolding: current semester |
+| `--danger` | `#B42318` | `#FDA29B` | Validation errors |
 
-All text/background pairs are chosen to meet ≥ 4.5:1 contrast (verified by axe in tests).
-Typography: system font stack, 16 px base, 1.6 line height. Motion: short fade/slide-in on scroll
-(`IntersectionObserver`), disabled under `prefers-reduced-motion: reduce`.
+All text/background pairs meet at least 4.5:1 contrast (verified by axe in light and dark themes).
+
+Typography: one family, **Geologica** (SIL Open Font License), served from this site in three
+subsets (Latin, Cyrillic, Cyrillic Extended for the Kazakh letters ә ғ қ ң ө ұ ү һ і). Body 16 px at
+weight 350 and line height 1.65; headings 650 to 700 with negative tracking; the name on Home is
+set large (up to 76 px) as the typographic hero. Several candidate typefaces were rejected because
+they lack Kazakh letters (checked glyph by glyph): Unbounded, Manrope, Jost, Wix Madefor Display.
+
+Motion: a single orchestrated moment. On the Education page the completed floors rise one after
+another, then the scaffold is drawn and the planned outlines appear (about 1.5 s). Nothing moves
+when `prefers-reduced-motion: reduce` is set. The earlier fade-in of every card on scroll was
+removed.
+
+Removed template habits: uppercase labels, "A · B · C" meta strings, arrows after link text,
+drop shadows under identical cards, pill buttons.
 
 ---
 
@@ -387,6 +404,28 @@ limitation.
 
 ---
 
+**DD-06 — Study path drawn as an interactive building (iteration 3)**
+
+| Option | Pros | Cons |
+|---|---|---|
+| **SVG building generated at build time, one floor per semester (chosen)** | Shows real progress (built, in progress, planned) instead of decorating; works without JavaScript as a static drawing with all semester panels listed; no libraries; small (a few KB of SVG); fully keyboard accessible through a list of semester buttons | Stylised, not a photo-real model of the KBTU building; geometry is hand-coded |
+| 3D model with WebGL (three.js) | Impressive, rotatable | Large runtime library (against "no runtime packages"), needs a 3D asset, poor without JavaScript, hard to make accessible, heavy on phones |
+| Photo or image of the university | Recognisable | Copyright of photos and the university's brand; carries no information about progress |
+
+The floor buttons and the drawing are kept in sync: selecting either one shows the semester's
+panel, and up/down arrow keys move between floors. The drawing itself is `role="img"` with a text
+alternative that states the progress in words.
+
+**DD-07 — One self-hosted typeface instead of system fonts**
+
+| Option | Pros | Cons |
+|---|---|---|
+| **Geologica, self-hosted, three subsets (chosen)** | Distinct identity; full Kazakh coverage; no third-party request (CSP `font-src 'self'` via `default-src`); about 53 KB in total | Adds a download; licence file must ship with the font |
+| System fonts (iteration 1) | Zero bytes | Different look on every device; generic |
+| Google Fonts CDN | Easy | Sends visitor IP addresses to a third party; breaks the privacy statement and CSP |
+
+---
+
 ## 3.9 Reuse and licences
 
 | Reused item | Where | Licence | Published with the site? |
@@ -396,8 +435,8 @@ limitation.
 | Playwright | Tests, screenshots | Apache-2.0 | No (devDependency) |
 | @axe-core/playwright | Accessibility tests | MPL-2.0 | No (devDependency) |
 | Mermaid | Diagram sources in this document | MIT | No |
-| System fonts | Typography | Installed on the visitor's device | No files distributed |
+| Geologica typeface (The Geologisk Project Authors) | Typography | SIL Open Font License 1.1 | Yes: `assets/fonts/*.woff2` with `assets/fonts/OFL.txt` |
 
-All icons, the monogram, the favicon, the cover and the Open Graph image are original works created for
+All icons, the monogram, the favicon and the building drawing are original works created for
 this project. Project code is released under the MIT licence (`LICENSE`); personal texts are
 © the owner, all rights reserved.

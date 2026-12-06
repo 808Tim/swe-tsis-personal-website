@@ -61,3 +61,4 @@ scripts in `src/scripts/`.
 ## Licence
 
 Code: MIT (see [`LICENSE`](LICENSE)). Personal texts and data: © the author, all rights reserved.
+Font: Geologica, SIL Open Font License 1.1 (`src/assets/fonts/OFL.txt`).

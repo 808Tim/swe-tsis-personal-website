@@ -24,11 +24,14 @@ test.describe('TC-09 axe: no serious or critical violations (AC-18)', () => {
   }
 
   test('unlocked progress page, contact form with errors, root and 404', async ({ page }) => {
-    await page.goto(url('progress', 'en'));
-    await page.fill('#vault-password', PASSWORD);
-    await page.locator('.vault-form button[type="submit"]').click();
-    await expect(page.locator('.vault-result')).toBeVisible({ timeout: 15_000 });
-    expect(serious(await new AxeBuilder({ page }).withTags(TAGS).analyze())).toEqual([]);
+    // The live site holds real data behind the owner's password, so the unlocked state is scanned locally only.
+    if (!process.env.BASE_URL) {
+      await page.goto(url('progress', 'en'));
+      await page.fill('#vault-password', PASSWORD);
+      await page.locator('.vault-form button[type="submit"]').click();
+      await expect(page.locator('.vault-result')).toBeVisible({ timeout: 15_000 });
+      expect(serious(await new AxeBuilder({ page }).withTags(TAGS).analyze())).toEqual([]);
+    }
 
     await page.goto(url('contact', 'kk'));
     await page.locator('.contact-form button[type="submit"]').click();
